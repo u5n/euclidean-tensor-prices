@@ -1,0 +1,660 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1.20in,headheight=15pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,tabularx,xcolor,fancyhdr,graphicx}
+\usepackage[unicode,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{153552}
+\definecolor{sea}{HTML}{006961}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,pdfauthor={Haozun Huang}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{ink}\textsc{Haozun Huang}}
+\fancyhead[R]{\small\color{ink}\shorttitle}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\emergencystretch}{1.6em}
+\raggedbottom
+\clubpenalty=8000\widowpenalty=8000\displaywidowpenalty=5000
+\newtheorem{lem}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem*{cor}{Corollary G1}
+\theoremstyle{definition}
+\newtheorem{defn}{Definition}[section]
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
+\newcommand{\set}[1]{\left\{#1\right\}}
+\newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
+\newcommand{\topmatter}[1]{\thispagestyle{plain}
+\begin{center}
+{\color{ink}\LARGE\bfseries #1\par}
+\vspace{13pt}{\large Haozun Huang}\par
+\smallskip{\small\href{https://orcid.org/0009-0001-3656-0400}{ORCID 0009-0001-3656-0400}}\par
+\end{center}\vspace{4pt}}
+\newcommand{\disclosure}{\heading{AI disclosure}Haozun Huang led the problem design and assumes responsibility for the statements, proofs, references and accompanying software. OpenAI Codex assisted with mathematical derivations, drafting and editing, computational checks and Lean formalization.}
+\newtheorem*{thma}{Theorem A}
+\newtheorem*{thmc}{Theorem C}
+\newtheorem*{thmd}{Theorem D}
+\newtheorem*{thme}{Theorem E}
+\newtheorem*{thmwide}{Theorem E+}
+\newtheorem{prop}{Proposition}[section]
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dac}{\mathrm{AC}^0[2]}
+\newcommand{\NOF}{\mathrm{NOF}}
+\newcommand{\Dnof}{\mathrm{D}_{\NOF}}
+\newcommand{\Rnof}{\mathrm{R}_{1/3}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\shorttitle}{Integral orbits and Boolean complexity}
+\hypersetup{pdftitle={Integral Orbits, Halfspace Depth, and Natural-Property Barriers for Euclidean Tensor Prices in NOF and Boolean Complexity},pdfsubject={Communication complexity and Boolean circuit lower-bound methods},pdfkeywords={number on forehead, tensor prices, halfspace depth, natural proofs, integral orbits}}
+\begin{document}
+\topmatter{Integral Orbits, Halfspace Depth, and\\[3pt] Natural-Property Barriers for Euclidean Tensor\\[3pt] Prices in NOF and Boolean Complexity}
+
+\begin{abstract}
+A coefficient tensor can be expensive to prepare geometrically even when membership in its support has a two-bit number-on-forehead protocol. We characterize equality of two geometric bounds for information-set tensors by halfspace depth. We then give integral changes of basis fixing the constant tensor that preserve every local-linear invariant, simultaneously over all fields and affine encodings. A two-bit table shares its orbit with a table restricting to any prescribed communication problem. One linear-size monotone formula shares its orbit with a restriction-universal family. Finally, for every sufficiently large $N$, one polynomial-size depth-four parity circuit agrees with almost every truth table on a tuple of augmented integral row orbits for all cuts up to $N/2-\tfrac12\log_2 N-O(1)$ bits. In this observation model usefulness against small parity circuits forces doubly exponentially small density. This conclusion needs neither a constructivity bound nor a hardness assumption.
+\end{abstract}
+
+\section{Introduction}
+A table of zeros and ones can describe two very different tasks. In one, each slot has a variable for every possible symbol and the table specifies which products occur in a polynomial. In the other, the input is a single tuple of symbols and the task is to return its entry. Methods from the asymptotic spectrum of tensors furnish lower bounds for the first task \cite{price,grid,zr}. Which information needed for the second task survives in those methods?
+
+Consider the indicator of an evaluation code. With half the coordinates one can recover the whole word. This is the information-set property behind a large lower bound for the price of the coefficient tensor \cite{zr}. It also allows two players, each missing just one coordinate, to decide membership by writing one bit apiece. Thus the very recovery mechanism used in pricing can certify cheap communication. This paper asks how far the obstruction extends when the proposed lower-bound rule is allowed to change the placement, the field, the encoding and its final computation.
+
+\subsection{Input conventions}
+A Boolean $k$-table is a map $T:\prod_{i=1}^k\Sigma_i\to\{0,1\}$. We identify it with its coefficient vector in $\bigotimes_i K^{\Sigma_i}$ over a field $K$ in the displayed bases. Write $J$ for the all-ones tensor of the same format and $\one$ for a constant vector. A \emph{leg} is one local factor, whose alphabet may itself be a product. An input partition specifies which coordinates form each communication block. We state when a block contains several independently positioned legs.
+
+In the blackboard number-on-forehead (NOF) model, player $i$ sees all blocks except block $i$. The transcript determines the next speaker and the answer. We write $\Dnof$ for worst-case deterministic bit cost, and $\Rnof$ for worst-case public-coin bit cost with error at most $1/3$ on each input. In the latter convention the public coins are available to the output rule. A cylinder in direction $i$ is independent of block $i$. A deterministic leaf is an intersection of cylinders, obtained by grouping the message requirements of each speaker along its path.
+
+We use nonuniform $\dac$ circuits with unbounded fan-in AND, OR and parity, Boolean constants and input literals. For formulas and fan-in-two lower bounds we count internal gates. A property of $N$-bit functions has density equal to its fraction among the $2^{2^N}$ truth tables. A large property in the natural-proofs sense has density at least $2^{-O(N)}$ \cite{rr}. We ask whether the property can exclude the indicated small circuits at the same lengths.
+
+\subsection{Three ways in which information is lost}
+\heading{Maximization}
+Section~\ref{depth} studies a code whose projection to any half of its slots is bijective. At every placement with a point of halfspace depth at least $1/2$, its indicator attains the universal one-center price bound. The same table works at all such placements. This rules out coordinatewise nondecreasing estimators based only on these observations. It leaves room for a rule that rejects the maximum.
+
+\heading{Equality under one change of basis}
+Sections~\ref{communication} and \ref{formula} eliminate the monotonicity requirement. Two tables $G,H$ of local alphabet sizes $n_i$ are jointly equivalent here when there are integer matrices satisfying
+\begin{equation}\label{joint}
+ H=(U_1\otimes\cdots\otimes U_k)G,\qquad
+ U_i\in\GL_{n_i}(\Z),\qquad U_i\one=\one .
+\end{equation}
+These matrices have integer inverses. They preserve $J$ and carry $aJ+bG$ to $aJ+bH$ for every pair of scalars after reduction to any field. The same identities of matrices hold over any commutative ring with identity. We invoke spectral prices only where they are defined. At each placement the forward and inverse local maps give equality of prices. Consequently any decision rule, even a nonlinear one inspecting many fields and encodings jointly, has identical input on the two tables.
+
+Theorem C constructs a two-bit $G$ and a jointly equivalent $H$ containing a prescribed $f$ on a slice. For some $f$ the randomized cost of $H$ exceeds $m-5$ bits when the core has $m$ bits per player, even with many players. The smallest possible maximum local alphabet for this joint-orbit separation is three. Theorem D fixes the same $2m+1$-gate monotone formula for every Boolean core on $2m$ bits and changes only its first leg.
+
+\heading{Equality for almost every table}
+A large family in one product orbit could still be sparse in the full truth-table space. Section~\ref{density} treats a different measurement. Let $S\subseteq[N]$, $n=2^{|S|}$ and $l=2^{N-|S|}$. Write $T_S$ for the ordered $n$ by $l$ matrix with the bits of $S$ indexing rows, in a fixed order. Define
+\begin{equation}\label{obs}
+ A_S(T)=\begin{pmatrix}\one_l^{\,t}\\T_S\end{pmatrix},\qquad
+ \mathcal O_{\mathcal S}(T)=
+ \left(\{A_S(T)U:U\in\GL_l(\Z)\}\right)_{S\in\mathcal S}.
+\end{equation}
+The right change may depend on $S$. The augmented row forces $\one_l^{\,t}U=\one_l^{\,t}$ whenever one displayed representative is carried to another. An allowed observation can be the entire tuple, including the row ordering within each class.
+
+For each $S$ this covers arbitrary pins and grouping on the row side, arbitrary placement of the remaining row legs, and all fields and affine encodings, provided the complement stays together at one site. Indeed the same right matrix acts on every row and fixes the constant row. It commutes with fixed linear processing on the left. In column-vector tensor conventions the complementary action is the transpose. Even a choice of the next allowed query based on earlier answers cannot distinguish equal tuples.
+
+Theorem E gives a quadratic-wire witness for a linear range of cut sizes. Theorem E+ reaches every $|S|\le s$ for
+\[
+ s=\left\lfloor\frac{N-\lceil\log_2 N\rceil-18}{2}\right\rfloor .
+\]
+One depth-four polynomial-size parity circuit agrees on the tuple with a fraction at least $1-2^{-\Omega(2^{N-s})}$ of all tables. A rule may accept that circuit or reject almost everyone. Section~\ref{verification} gives finite certificates and the exact scope of the formal checks.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.16}
+\begin{tabularx}{\linewidth}{@{}p{.125\linewidth}>{\raggedright\arraybackslash}p{.375\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Result}&\textbf{What the rule receives}&\textbf{What the example keeps hidden}\\
+\midrule
+A & Prices at all half-depth placements, with a nondecreasing rule & A maximum is achieved by the same two-bit indicator everywhere.\\
+C & One product orbit of the table and the constant, in a fixed enlarged format & Communication on a wildcard restriction can be arbitrarily expensive.\\
+D & One product orbit allowing a change only on the first leg & One control slice ranges over all functions of the data bits.\\
+E, E+ & Ordered augmented row orbits, independently at each permitted cut & One small circuit has the observation of almost every table.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Position relative to existing methods}
+The distinction between a tensor problem and a communication problem already appears in work on matrix multiplication and NOF \cite{alman}. Our witnesses use total Boolean tables and the transcript convention above. The quantitative large-party separation below comes from counting. Results comparing randomized and nondeterministic communication \cite{wang} or studying direct sum for multiple copies \cite{chen} address different comparisons.
+
+The pricing argument uses the Euclidean theorem of OpenAI \cite{price} and the information-set interpolation of Zhu and Ren \cite[Lemmas 3.5--3.6]{zr}. Zhou \cite[Sections 3--4]{zhou} develops the underlying geometric comparisons, including median and matching costs, and spectral relocation. Our equality criterion concerns two explicit bounds for one table. It does not characterize the full spectrum. Pairwise wires and shared labels in planar configurations are also studied by Notik \cite{notik}. The consequences for Boolean membership depend on the specific code and protocol.
+
+An exact simulation in a restricted circuit model can retain far more information than \eqref{joint} or \eqref{obs}. The examples here leave such simulations, including the type used in \cite{weis,tomar}, open to their own analyses. The explicit monotone application in Section~\ref{formula} imports a known lower bound \cite{ckr}. The random-matrix step of Section~\ref{density} has precedents with substantially more general distributions and shapes \cite{np,nw}. We give an elementary rectangular estimate because the constant row and the simultaneous failure probability matter here.
+
+\section{Information sets and halfspace depth}\label{depth}
+Fix $d=2r\ge4$ and an alphabet $\Sigma$ of size $q\ge2$. Suppose $C\subseteq\Sigma^d$ projects bijectively to $\Sigma^r$ on every $r$ coordinates. This is the index-one orthogonal-array condition, also called the MDS property here. Let $T$ be supported on $C$ with arbitrary nonzero coefficients over $K$. Communication statements use its Boolean indicator. Put $w=\log_2 q$.
+
+\subsection{Euclidean price and the geometric bounds}
+Use a compatible jointly convex Euclidean price, denoted $\mathcal H(T;x)$ at terminal positions $x_1,\ldots,x_d$ in a finite-dimensional Euclidean space. We use \cite[Theorems 1.1, 5.3 and 6.1]{price}. A local linear map cannot increase price, independent products add, and sharing one $q$-label on sites $V$ costs $wW(V)$, where
+\[
+ W(V)=\sqrt{2\pi}\,\E\max_{v\in V}\ip{g}{v}
+\]
+for a standard Gaussian in the span. Co-located registers can be processed together. A two-site wire thus costs $w$ times the distance. Define
+\[
+ M(x)=\min_z\sum_{i=1}^{2r}\norm{x_i-z},\qquad
+ L(x)=\sqrt{\pi/2}\,\E\min_{\alpha\in\R}
+                  \sum_{i=1}^{2r}|\ip{g}{x_i}-\alpha|.
+\]
+Depth at least $1/2$ at $z$ means every open halfspace bounded by a hyperplane through $z$ contains at most $r$ points, counting multiplicities.
+
+\begin{thma}[extremality and its geometric criterion]
+For every placement,
+\begin{equation}\label{bounds}
+ w\max_P\sum_{ij\in P}\norm{x_i-x_j}
+ \le wL(x)\le\mathcal H(T;x)\le wM(x),
+\end{equation}
+where $P$ ranges over perfect matchings. The last bound applies to every tensor of the format. Equality $L(x)=M(x)$ holds exactly when there is a point of depth at least $1/2$. At all such placements the single MDS indicator maximizes the price. Its deterministic transcript cost is two bits. For $q=2^m\ge d$ one can choose it in $\dac$ with $O((dm)^2)$ wires.
+\end{thma}
+
+All collinear placements and all placements supported on two sites meet the depth condition, including unbalanced multiplicities. When $L<M$, equality of either bound with the actual price is left undecided.
+
+\begin{proof}[Proof of the price inequalities]
+Prepare the whole tensor at one point and send each leg over an independent wire. Minimization gives the upper bound. In any scalar projection, the sum of the largest $r$ values minus the sum of the smallest $r$ equals the sum of the absolute deviations from any median. Triangle inequality bounds every projected matching by this quantity. Integrating and using $\E|\ip{g}{u}|=\sqrt{2/\pi}\norm u$ proves the first inequality.
+
+For the central inequality let $\mathcal I=\binom{[d]}r$, $v_I=r^{-1}\sum_{i\in I}x_i$ and $V=\{v_I:I\in\mathcal I\}$. The sum of the largest $r$ projections equals $r\max_I\ip{g}{v_I}$. Symmetry of $g$ shows that $rW(V)=L(x)$. We first assume that all centroids are distinct.
+
+Following the information-set argument of \cite{zr}, replace every word by the tuple of its copies in slots $(I,i)$ for $I\in\mathcal I$, $i\in I$, keeping its coefficient. Call this tensor $D$. At $X_{I,i}=x_i$ the operation is local copying of basis vectors. At $B_{I,i}=v_I$ each group can reconstruct the word from its tuple and conversely recover its tuple from that word. These bijections and a diagonal rescaling at one group identify $D$ with a shared label of size $q^r$. Hence
+\[
+ \mathcal H(D;X)\le\mathcal H(T;x),\qquad \mathcal H(D;B)=rwW(V).
+\]
+
+Fix $a=(I,i)$. Move just that occurrence to $v_I+t(v_I-x_i)$ for $t>0$, obtaining a list $B^a$. Write $V^a$ for $V$ with $v_I$ \emph{replaced} by the moved site. Then
+\[
+ \mathcal H(D;B^a)\le w W(V^a)+(r-1)w W(V).
+\]
+Share the symbol at $i$ on $V^a$ and the other $r-1$ symbols of $I$ on $V$. The displaced site and $v_I$ output their own registers. Every other group has all of $I$ and can reconstruct its tuple. One of those other groups inserts the coefficient. The procedure is linear on the basis and produces exactly the weighted sum.
+
+With $\mathcal J=\{(I,i):i\in I\}$ we have $tX+\sum_{a\in\mathcal J}B^a=(t+|\mathcal J|)B$. Joint convexity in the list of positions gives
+\[
+ \mathcal H(T;x)\ge rwW(V)
+     -w\sum_{a\in\mathcal J}\frac{W(V^a)-W(V)}{t}.
+\]
+Almost surely $g$ exposes a unique centroid $v_I$. For small positive $t$ the difference quotients for losing centroids vanish pointwise. The winning terms sum, before Gaussian averaging and normalization, to $\ip{g}{\sum_{i\in I}(v_I-x_i)}=0$. Each quotient of maxima is bounded in absolute value by $|\ip{g}{v_I-x_i}|$ for its moved occurrence. Dominated convergence gives the desired inequality.
+
+Generic arbitrarily small perturbations separate the centroids because each coincidence is a proper linear constraint. One may adjoin one Euclidean coordinate if necessary. Moving the original legs costs at most $w\sum_i\norm{\Delta x_i}$ in either direction. This estimate and continuity of the finite Gaussian maximum extend the conclusion to coincidences, including a single common site.
+\end{proof}
+
+\subsection{When the scalar medians have a common lift}
+If $z$ has depth at least $1/2$, then $\ip{g}{z}$ is a scalar median for every $g$. Integrating gives $L(x)=\sum_i\norm{x_i-z}\ge M(x)$, so the bounds agree. Conversely choose a minimizer $z$ for $M$, which exists by continuity and coercivity. If $L=M$, the nonnegative projected excess
+\[
+ \sum_i|\ip{g}{x_i-z}|-\min_\alpha\sum_i|\ip{g}{x_i}-\alpha|
+\]
+has expectation zero. Hence $\ip{g}{z}$ is a median for almost all $g$. An open halfspace through $z$ containing more than $r$ points would preserve its strict inequalities on a nonempty open set of normals. That set has positive Gaussian measure, a contradiction. The zero-dimensional case is immediate.
+
+Concurrency of a perfect matching at $z$ suffices for the depth condition, since an open halfspace contains at most one endpoint of each pair. To examine the converse, let $b$ count sites at $z$. Group the other rays by unoriented lines with unit representatives $u_j$ and signed differences $a_j$ of the two ray multiplicities. For almost all $g$, the condition reads
+\[
+ \left|\sum_j a_j\operatorname{sgn}\ip{g}{u_j}\right|\le b .
+\]
+When $b=0$, crossing the hyperplane perpendicular to a single $u_j$ away from all others forces $a_j=0$. In one dimension there is just one comparison. Hence opposite rays can be paired. When $b>0$ the answer can differ.
+
+Take three corners of a nondegenerate triangle together with their centroid. No open halfplane through the centroid contains all three corners. In every matching the segment between two corners misses the segment from the third to the centroid. Equality with the one-center bound for that matching would force a common point of its segments by equality in the triangle inequality. Thus the MDS tensor strictly beats every matching tensor on this placement while retaining a two-bit protocol.
+
+\subsection{The same table as a Boolean input}
+Players 1 and 2 each announce whether the word they see extends to $C$. Two positive answers give words agreeing on $d-2\ge r$ coordinates. The words agree everywhere by injectivity and the views cover the tuple. This proves the two-bit upper bound. With one transcript bit the function would be independent of the sole speaker's hidden symbol. Changing any one symbol in a valid word invalidates it, since the other coordinates include an information set. Thus two bits are necessary. If an output player could use a private view after the transcript, a single message would suffice. The upper bound works for any subset of the code.
+
+For $q=2^m\ge d$ take evaluations of polynomials of degree less than $r$ at $d$ distinct elements of $\F_{2^m}$. The root bound gives injectivity on any $r$ evaluations and cardinality gives surjectivity. Over a binary basis this code is linear. On $N=dm$ input bits at most $N$ parity checks followed by one AND use $O(N^2)$ wires. The field of evaluation is independent of the coefficient field. This completes Theorem A.
+
+The very same indicator describes which monomials occur in the Nisan--Wigderson polynomial of \cite{zr}. In the Boolean task a single codeword candidate is supplied. The polynomial task sums products over all candidates. In the fixed format, any sound coordinatewise nondecreasing communication lower bound using only the indicated prices is at most two on every Boolean table. Indeed its value is bounded by its value on the common maximizer. A nondecreasing property accepting any table would accept the easy maximizer as well.
+
+\subsection{What survives at two sites and at individual gates}
+At two sites at unit distance the price of a nonzero matrix is $\log_2\rank_K$. Rank factorization realizes the upper bound and invertible row and column operations reduce to a diagonal block for the lower bound. At a general distance multiply by that distance. This observation gives a concrete large and constructive property which fails usefulness, and clarifies which gate inequalities are valid.
+
+\heading{A balanced rank test}
+For a uniform $N=dm$-bit table over $\F_2$ each balanced block flattening is a uniform binary $n$ by $n$ matrix with $n=2^{N/2}$. For $1\le t\le n$,
+\begin{equation}\label{rankdefect}
+ \Prob(\exists\text{ equipartition with rank }\le n-t)
+ \le4\binom d r 2^{-t^2}.
+\end{equation}
+Count a $t$-dimensional kernel subspace by ordered bases. There are at most $4\cdot2^{t(n-t)}$ such spaces, using $\prod_{j=1}^t(1-2^{-j})\ge1/4$ by keeping the first two factors and bounding the remaining product below by $1-\sum_{j\ge3}2^{-j}$. A fixed space lies in the kernel with probability $2^{-nt}$. The union bound proves \eqref{rankdefect} without requiring independent cuts.
+
+Choose $t=\lceil\sqrt{d+N+2}\rceil\le n$ for large $N$. Testing that every rank exceeds $n-t$ accepts at least a $1-2^{-N}$ fraction. Enumerating the cuts and reducing matrices takes polynomial time in the truth-table length. Yet this test accepts the evaluation-code indicator at all eligible lengths. To obtain a test at every large length, use $d=4$ and pin the last $N\bmod4$ bits to zero. A uniform table restricts to a uniform table and the easy witness may ignore the extra bits. This establishes constructivity and largeness for that particular test. We use no assumption about computing general Euclidean prices.
+
+\heading{Boolean operations}
+For $W>0$ the width of the terminal set, put $\phi(T)=2^{\mathcal H(T;x)/W}$ for nonzero tensors and $\phi(0)=0$. Entrywise multiplication is realized by $e_i\otimes e_j\mapsto[i=j]e_i$ at every site. The direct-sum rule followed by addition gives $\phi(T+T')\le\phi(T)+\phi(T')$ \cite{zhou}. Thus
+\[
+ \phi(f\land g)\le\phi(f)\phi(g),\qquad
+ \phi(f\lor g)\le\phi(f)+\phi(g)+\phi(f)\phi(g)
+\]
+by $f\lor g=f+g-fg$. For example the monotone function $\bigvee_{i=1}^m(x_i\land y_i)$ has two-party matrix $J-D^{\otimes m}$ with
+$D=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$.
+Invertibility gives rank at least $2^m-1$ and a zero row gives equality over every field. This attains the iterated upper bound $\phi+1\le2^m$ from $m$ rank-one terms.
+
+An AND cannot in general be charged the larger of its input prices plus an absolute constant. Use equality tests on independent $m$-bit chunks at the two sites. Each has matrix $I\otimes J$ or $J\otimes I$ of rank $2^m$ with the appropriate dimensions. Their AND has rank $2^{2m}$, a price increase of $m$ at unit distance. Also, expanding the valid multiplicative inequality through a circuit can charge a shared input twice. The gate $h\land h$ already illustrates the distinction. A cylinder may use all but one block and cannot be treated as an operation on that missing leg alone.
+
+\heading{Affine and sign encodings}
+Outside characteristic two, for a nonzero indicator $T$ the sign table $S=J-2T$ and $T=(J-S)/2$ give $|\mathcal H(S;x)-\mathcal H(T;x)|\le W$. Both $\phi$ values are at least one by restriction to a nonzero scalar, and each is at most one plus the other. In characteristic two signs are constant. The augmented equivalences below deal directly with the pair $(J,T)$ and cover both cases.
+
+\section{Integral orbits of two-bit protocols}\label{communication}
+A price comparison by local restriction is one-sided. An arbitrary decision rule can distinguish prices ordered by an inequality. Equality across the entire observation is a stronger obstruction. We start with the restriction and then construct an integral inverse that also preserves constants.
+
+\subsection{Two views and a copied register}
+For two distinguished speakers collect their hidden inputs as $x,y$ and all shared visible inputs as $z$. A predicate is the conjunction of a test of $(y,z)$ and a test of $(x,z)$ exactly when its accepting pairs form a rectangle in every fiber of $z$. In one direction intersect the two sets of accepted coordinates. Conversely take the two projections of each fiber, using empty projections at empty fibers. This is a criterion for the indicated conjunction protocol. A general interactive two-bit protocol can have different second speakers in the two branches.
+
+Fix $k\ge3$ and any Boolean $f(x_1,\ldots,x_k)$ on $m\ge1$ bits per party. Divide $x_1$ into chunks $a_j$ of lengths $m_j$ for $3\le j\le k$, as evenly as possible. Thus $\sum_jm_j=m$ and each $m_j\le\lceil m/(k-2)\rceil$. Skip zero-length chunks. Append a legal tag $t_j$ of $m_j$ bits to each active block. Consider the indicator
+\[
+ G_0(x,t)=f(t_3\cdots t_k,x_2,\ldots,x_k)\prod_j[t_j=a_j].
+\]
+The first predicate ignores block 1 and the second ignores block 2. Summing away the tag registers by local linear maps recovers $f$ because precisely one tuple survives the equality checks. Conversely prepare $f$ with independent wires copying each chunk and project locally to matching values at site 1. At positions $z_1,\ldots,z_k$ this gives, for nonzero $f$,
+\begin{equation}\label{lift}
+ \mathcal H(f;z)\le\mathcal H(G_0;z)
+ \le\mathcal H(f;z)+\sum_{j=3}^k m_j\norm{z_1-z_j}.
+\end{equation}
+A predicate stable under this extension and excluding every such two-cylinder intersection must therefore be empty on the original format. With $k-2$ copies of $f$ grouped by party, each extra register can have length $m$ and all blocks fit into $(k-1)m$ bits. After normalization by the largest block length, the lower comparison retains at least $(k-2)/(k-1)$ of the original value. This statement changes format.
+
+\subsection{A joint transformation with an inverse}
+For each active tag let $S_j$ be its alphabet of size $s_j=2^{m_j}$. Adjoin a wildcard $*$ to it. Use only these enlarged alphabets for the next comparison, keeping the data unchanged.
+
+\begin{thmc}[one integral transformation for all cores]
+There are Boolean tables $G,H$ of the same enlarged format satisfying \eqref{joint} with
+\[
+ \Dnof(G)\le2,\qquad H(x,*,\ldots,*)=f(x).
+\]
+The matrices depend only on the tag sizes. Both tables fit, by zero extension, into
+$n=m+\lceil m/(k-2)\rceil+1$ bits per block. The restriction gives $\Dnof(f)\le\Dnof(H)$ and $\Rnof(f)\le\Rnof(H)$. With data and tags separated into individual digits, three is the smallest maximum local alphabet size permitting a communication gap under \eqref{joint}.
+\end{thmc}
+
+\begin{proof}
+Set $G(x,t)=f(x)\prod_j[t_j=a_j]$. Player 1 checks tag legality and uses the legal tags to evaluate $f$ in place of the hidden $x_1$. Player 2 verifies equality of those tags to the actual chunks. This implements the conjunction.
+
+On one tag write $s=s_j$ and order its labels $0,1,\ldots,s-1,*$. Define the integer action $v\mapsto w$ by
+\begin{equation}\label{tag}
+ w_0=v_*,\qquad w_i=v_i\ (1\le i<s),\qquad
+ w_*=\sum_{i=0}^{s-1}v_i-(s-1)v_* .
+\end{equation}
+It fixes the constant vector. Its inverse has
+\[
+ v_*=w_0,\quad v_i=w_i\ (1\le i<s),\quad
+ v_0=w_*-\sum_{i=1}^{s-1}w_i+(s-1)w_0 .
+\]
+A legal basis vector $e_a$ maps to $e_*+[a\ne0]e_a$. The support for zero has just the wildcard, a feature needed for invertibility. Applying \eqref{tag} to each tag, separately for each local data value, gives the Boolean output
+\[
+ H(x,t)=f(x)\prod_j[\,t_j=*\ \text{or}\ (t_j=a_j\ne0)\,].
+\]
+At all wildcards we recover $f$. Any protocol for $H$ can be run on the restricted inputs by supplying the publicly fixed values wherever visible.
+
+A tag fits into $m_j+1$ bits. For a common larger format assign zero to all entries containing an invalid block and extend the local matrices by the identity on the unused basis elements. Each player tests validity of every block it sees. The two views cover all blocks, so invalid inputs reject. The matrices remain unimodular and fix all ones.
+
+For the alphabet assertion use a separate tag for each bit of the copied word, with \eqref{tag} at $s=2$. On a trit its matrix in order $0,1,*$ is
+\[
+ U=\begin{pmatrix}0&0&1\\0&1&0\\1&1&-1\end{pmatrix}.
+\]
+All data legs can now be binary and every tag leg ternary. The players still group the digits in their own blocks. The lower bound below or the finite example of Section~\ref{verification} gives a genuine gap.
+
+Conversely suppose every leg is binary. Reduce a joint transformation modulo two. Even if one requires just the product to fix $J$, each factor has to fix $(1,1)^t$, by uniqueness of the factors of a nonzero pure tensor up to scalar and the trivial unit group of $\F_2$. Each row must sum to one. The only choices are $(1,0)$ and $(0,1)$, which must be distinct by invertibility. Consequently the Boolean tables differ by local bit complements only. Complements preserve communication cost in either direction under any fixed grouping. This proves the sharp joint-orbit boundary.
+\end{proof}
+
+The binary obstruction uses the constant tensor. For indicators alone, a tag bit can use $(v_0,v_1)\mapsto(v_0+v_1,v_1)$ with no extra symbol. Starting from $G_0$, the image is Boolean because each fixed data tuple has a unique legal tag. The all-zero tag recovers $f$. These maps are unimodular and factor bitwise, preserving all indicator prices even at separate bit sites. They change the constant vector. The conclusion for the joint orbit cannot be replaced by a claim that all numerical price equalities determine the orbit.
+
+\subsection{The exact tag budget in a restricted interface}
+Suppose arbitrary source predicates form a two-cylinder intersection in directions 1 and 2. Keep all untagged inputs fixed under the local maps and use tag maps independent of the two hidden symbols. For fixed other untagged data each source tag tuple gives a rectangle matrix on $x_1,x_2$. A designated output slice is a linear combination of at most $N_0=\prod_j|\mathrm{tag}_j|$ rank-one matrices. To realize the $q$ by $q$ identity, $q=2^m$, we need $N_0\ge q$.
+
+Over $\F_2$ with each tag map fixing ones, equality $N_0=q$ is impossible. Rank forces every one of the $q$ coefficients to be nonzero, so the coefficient sum is zero because $q$ is even. Yet the designated row of the product tag map sums to one. Thus $N_0\ge q+1$, attained by a single tag in \eqref{tag}. This argument allows the two source predicates to depend on the target. Allowing the local maps also to mix untagged data would invalidate the rank count.
+
+\subsection{A gap for arbitrarily many players}
+\begin{prop}\label{count}
+For $m\ge5$ and every $k\ge3$ there exists a core $f$ with $\Rnof(f)>m-5$. Its pair in Theorem C has costs at most two deterministic bits for $G$ and more than $m-5$ public-coin bits for $H$.
+\end{prop}
+\begin{proof}
+Put $q=2^m$, $N_0=q^k$ and $c=m-5$. Pad a deterministic transcript tree to depth $c$. There are fewer than $2^c$ internal nodes, each with at most $k\,2^{q^{k-1}}$ choices of speaker and bit function, and $2^c$ binary leaf labels. The base-two logarithm of the number of trees is at most
+\[
+ 2^c(q^{k-1}+\lceil\log_2 k\rceil+1)\le N_0/16.
+\]
+A fixed tree has uniform error at most $1/3$ for at most $2^{H_2(1/3)N_0}$ truth tables, by the binomial bound, where $H_2(x)=-x\log_2x-(1-x)\log_2(1-x)$. Since $H_2(1/3)=\log_2 3-2/3<15/16$, a $1-2^{-\Omega(N_0)}$ fraction is missed. If a randomized protocol of that cost had worst-case error at most $1/3$, fixing coins to achieve at most its mean uniform error would give one of the counted trees. Apply the wildcard restriction.
+\end{proof}
+
+For a prescribed sufficiently large block length $n$ take $m=\lfloor(n-2)(k-2)/(k-1)\rfloor$ and pad. The gap is linear for fixed $k$ and the ratio of the hard lower bound to $n+1$ tends to one as $n,k\to\infty$. The elementary upper bound $n+1$ is obtained by a player writing the first block and its owner announcing the answer. The counting argument also applies to $k\ge\log_2 n$. It supplies no explicit hard core in this regime.
+
+\subsection{Preserving monotonicity of the tables}
+The equivalence can be made compatible with increasing Boolean functions of the individual bits. Encode each data word and each active tag separately by distinct strings of one common weight for that component, at the middle level of its own cube. For an alphabet of size $2^a$ or $2^a+1$, length $a+O(\log(a+2))$ suffices since $\binom l{\lfloor l/2\rfloor}\ge 2^l/(l+1)$. Zero-extend on unused middle symbols. Extend each table further by the following priority rule.
+\begin{enumerate}
+\item If any component is above its chosen level, give value one.
+\item If none is above and some component is below, give value zero.
+\item Otherwise use the padded table on the middle levels.
+\end{enumerate}
+Increasing any bit cannot decrease this value, since comparable points in the product of middle levels coincide. Extend the local maps by identity off the legal middle symbols. On an off-level tuple, any fiber actually mixed by a map is constant along those legal symbols, with the off-level decision unchanged. The maps preserve constants. On the middle levels we have exactly \eqref{tag}. Thus \eqref{joint} persists. Add ignored bits to equalize lengths, tensoring maps with identities.
+
+Player 1 transmits two bits for four states of its visible components. The states are above, below with none above, all middle with its predicate true, and all middle with that predicate false. Player 2 combines this state with its own visible status, applies the priority rule and writes the answer. The resulting increasing $G$ costs at most three bits. By encoding the data and fixing the wildcard tags, any protocol on the increasing $H$ still solves $f$. Block length is $m+\lceil m/(k-2)\rceil+O(\log(m+2))$ uniformly in $k$. Pricing uses the grouped alphabets of these blocks.
+
+\subsection{An explicit option for fewer players}
+Take generalized inner product $f(x)=\bigoplus_{j=1}^m\prod_{i=1}^k x_{ij}$. For completeness the classical Babai--Nisan--Szegedy argument \cite{bns} gives a quantitative example. Write $F=(-1)^f$ and let $C_i$ be cylinder indicators independent of block $i$. Apply Cauchy--Schwarz to the expectation of $F\prod_i C_i$, successively averaging over all variables other than block $i$ at step $i$. The factors independent of that block are bounded by one and removed. Squaring the inner conditional expectation introduces two independent copies of block $i$. Repeating gives
+\[
+ \left|\E F\prod_i C_i\right|^{2^k}
+ \le \E\prod_{\omega\in\{0,1\}^k}
+ F(x_1^{\omega_1},\ldots,x_k^{\omega_k})
+ =(1-2^{1-k})^m .
+\]
+The sign exponent modulo two is $\sum_j\prod_i(x_{ij}^0\oplus x_{ij}^1)$, giving the last equality by independence. A deterministic tree with at most $2^c$ leaves has correlation at most $2^c$ times the cylinder bound. Fixing public coins gives correlation at least $1/3$ for a successful randomized protocol. Hence the corresponding $H$ requires at least
+\[
+ -m2^{-k}\log_2(1-2^{1-k})-\log_2 3
+\]
+bits. The two-bit partner $G$ has small $\dac$ circuits on binary inputs using a validity bit per tag, equality tests and the parity of coordinate products. The quantitative lower bound here is the classical discrepancy estimate.
+
+\section{One monotone formula and every Boolean core}\label{formula}
+The pair in Theorem C can depend on which function is to be recovered. For formula size we can keep the easy member fixed. The key is to keep an integral basis of functions on the second half of the input as differences of rows on the first half. An elementary shear can then put any prescribed rows into unused positions.
+
+For $x,y\in\{0,1\}^m$ let
+\[
+ A(x,y)=\bigvee_{i=1}^m(x_i\land y_i),\qquad
+ G(b,c,x,y)=b\land(c\lor A(x,y)),\qquad
+ H_f=G\lor(c\land f(x,y)).
+\]
+Use the first leg $(b,c,x)$ and any partition of the $y$ bits into nonempty legs. The two control bits belong to the first leg throughout the comparison.
+
+\begin{thmd}[restriction-universal family]
+For every Boolean $f$ on $2m$ bits, $H_f$ satisfies \eqref{joint} with the same $G$ and a change of basis only on the first leg. Its restriction at $b=0,c=1$ is $f$. If $f$ is increasing then so is $H_f$. The fixed $G$ has a monotone binary formula of $2m+1$ gates. Every one of its inputs remains essential in every $H_f$.
+\end{thmd}
+
+\begin{proof}
+Let $\mathsf A$ be the $2^m$ by $2^m$ matrix of $A$. With rows grouped by $bc$, the four blocks in the flattening with columns $y$ are
+\[
+\begin{array}{c|cccc}
+ bc&00&01&10&11\\ \hline
+ G&0&0&\mathsf A&J\\
+ H_f&0&f&\mathsf A&J .
+\end{array}
+\]
+The row differences $J-\mathsf A=D^{\otimes m}$ are the disjointness rows, with $D=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$. The inverse of $D$ over the integers is $\left(\begin{smallmatrix}0&1\\1&-1\end{smallmatrix}\right)$. Thus $C_f=f(D^{-1})^{\otimes m}$ is integral and $C_f(J-\mathsf A)=f$, with products here interpreted as ordinary matrix products.
+
+Explicitly the first-leg matrix and its inverse are
+\begin{equation}\label{shear}
+ U_f=\begin{pmatrix}
+ I&0&0&0\\
+ 0&I&-C_f&C_f\\
+ 0&0&I&0\\
+ 0&0&0&I
+ \end{pmatrix},\qquad U_f^{-1}=2I-U_f .
+\end{equation}
+Indeed $(U_f-I)^2=0$ because none of the target rows is a source row. The coefficients added to each row sum to zero, so $U_f\one=\one$. Acting on the displayed blocks changes just the $01$ block to $f$. The other legs are untouched, even if all $y$ bits have separate sites. In particular the action works on any affine combination with the constant tensor.
+
+The formula for $G$ uses $m$ conjunctions, $m-1$ disjunctions and two control gates. Monotonicity for increasing $f$ follows by composition. At $c=0$ the expression reduces to $b\land A$. Choosing matching data shows that $b$ is essential, and fixing $b=1$ and all but a single data pair to zero shows essentiality of both members of that pair. At $b=1$ and $A=0$, changing $c$ changes the output whatever $f$ is. The restriction follows from the $01$ block.
+\end{proof}
+
+\subsection{Size of the family}
+Distinct cores yield different restrictions. Thus one product orbit contains at least $2^{2^{2m}}$ functions in this format. At least $2^{\binom{2m}{m}}$ are increasing, by assigning arbitrary values on the middle level of the data cube, zero below and one above. Listing predecessor pairs, truth tables of binary gates and the output encodes a circuit on $n$ inputs of size at most $s$ by $O((s+1)\log(n+s))$ bits. With $n=2m+2$, comparing counts shows that some $H_f$ require $\Omega(2^{2m}/m)$ general binary gates. Even among increasing members some require $\Omega(2^{2m}/m^{3/2})$, by the central binomial estimate.
+
+For an explicit monotone-circuit example choose the Harnik--Raz function in \cite[Theorem 2.19]{ckr}, padding unused variables in the core when needed. A monotone circuit for the associated $H_f$ restricts to one for that function, so its published lower bound transfers directly. This application imports a monotone lower bound. The general binary-gate statements above are nonconstructive.
+
+\subsection{The order of operations}
+A sound estimator computed from any invariants of \eqref{joint} must assign the same number to each pair. It follows that the estimate on $H$ in Theorem C cannot exceed two deterministic bits, or three for its increasing version. On every $H_f$ in Theorem D the estimate for monotone formula size, when applicable, is at most $2m+1$. The same ceiling applies to general circuit-size estimates on the full family. If an estimator is additionally nondecreasing upon extension by the control variables with the given restriction, this ceiling descends to the cores themselves.
+
+There is an important distinction between using a restriction to transfer a lower bound and allowing a rule to consult prices \emph{after} a restriction. Setting $bc=01$ in $G$ gives zero. The same pin in $H_f$ gives the arbitrary core. Thus a pin on a mixed leg need not commute with \eqref{shear}. In particular a rule that first chooses arbitrary slices or changes the grouping of the first leg has access to information missing from this orbit.
+
+Finally even $2^{2^{2m}}$ functions are a small fraction of all functions on $2m+2$ bits. This count alone supplies no obstruction to a large property. The next section proves a distribution statement for the different family of observations in \eqref{obs}.
+
+\section{An obstruction to large useful properties}\label{density}
+Fix $N$ and the ordered row observations of \eqref{obs}. For each allowed $S$, a single integral transformation on the entire complementary leg may act on its $l=2^{N-|S|}$ coordinates. No consistency between these transformations at different $S$ is required. We first show that a uniform random table has one particular tuple with overwhelming probability. Then we build small circuits attaining that tuple. The existence of such a circuit for each length suffices to rule out simultaneous usefulness and largeness for every predicate of the observations.
+
+\subsection{One augmented orbit for rectangular matrices}
+Call a $u$ by $l$ integer matrix surjective if it maps $\Z^l$ onto $\Z^u$. We need two elementary facts about the ordered list of rows.
+
+\begin{lem}\label{surject}
+All surjective matrices with given dimensions are in one right $\GL_l(\Z)$ orbit. An integer matrix with $u\le l$ is surjective exactly when it has full row rank modulo every prime.
+\end{lem}
+\begin{proof}
+Choose one preimage of each standard basis vector. Their span is a free direct summand, since subtracting the indicated linear combination from any vector leaves an element of the kernel and the intersection with that kernel is zero. A subgroup of a finitely generated free abelian group is free. To see this by induction, project to the first coordinate. If its image is nonzero, split off an element mapping to the least positive generator, and proceed on the subgroup of first coordinate zero. A zero image just requires the induction. Appending a basis of the kernel to the chosen lifts therefore reduces the matrix by a right unimodular change to $[I_u\ 0]$. Row order is preserved.
+
+Surjectivity persists upon reduction modulo every prime. Conversely full rank for every prime means the maximal minors have greatest common divisor one. Place the adjugate of each square submatrix into the corresponding rows of an $l$ by $u$ multiplier, with zeros elsewhere. The product equals its determinant times $I_u$. An integer B\'ezout combination gives a right inverse.
+\end{proof}
+
+\begin{lem}[appended constant row]\label{random}
+For a uniform Boolean table and a fixed $S$ with $n=2^{|S|}$ and $l=2^{N-|S|}\ge4n$,
+\begin{equation}\label{prime}
+ \Prob\big(A_S(T)\text{ is not surjective}\big)
+ \le (1+(n+1)\log_2(n+1))\,2^{n+1-l/2}.
+\end{equation}
+For any family of such cuts with minimum column count $l_*$, the probability that even one fails is $2^{-\Omega(l_*)}$ as $N$ grows.
+\end{lem}
+\begin{proof}
+Split the columns into two halves of length $b=l/2$. In one half expose the constant row first, then $n$ independent uniform binary rows. In any field an $i$-dimensional subspace contains at most $2^i$ binary points since projection to pivot coordinates is injective there. The chance that some row is dependent in that half is at most
+\[
+ \sum_{i=1}^n 2^{i-b}<2^{n+1-b}.
+\]
+Use this first over $\mathbb Q$ in the first half. Conditional on success choose a nonsingular $(n+1)$-minor there by a fixed rule. Its determinant has magnitude at most $(n+1)!$ by expansion and therefore has at most $(n+1)\log_2(n+1)$ distinct prime divisors. Every other prime already sees full row rank in the first half.
+
+The second half is independent of this choice. For each listed prime use the same row exposure there and sum the failure probabilities, including the first rational failure. Lemma~\ref{surject} gives \eqref{prime}. As $n+1-l/2\le1-l/4$, a union bound over at most $2^N$ cuts leaves the stated exponent, since $l_*\ge 2^{N/2}$ and the prefactor has logarithm $O(N)$. Dependence between cuts is harmless.
+\end{proof}
+
+This proof uses the rectangular slack and a deterministic extra row. See Nguyen--Paquette \cite{np} and Nguyen--Wood \cite{nw} for broader results on integral surjectivity. Full rank over a single chosen field would not suffice for the integral assertion. Section~\ref{verification} exhibits a small matrix for which rational and binary rank tests both miss a bad prime.
+
+\heading{Consequences for prices}
+Suppose the augmented matrix is surjective. Pin any subset of the row bits. If the remaining row legs have $n_i$ bits at sites $x_i$ and all complementary bits occupy site $z$, then for $b'\ne0$ in the chosen field
+\begin{equation}\label{star}
+ \mathcal H(aJ+b'T)=\sum_i n_i\norm{x_i-z}
+\end{equation}
+on the pinned input. Indeed the selected rows are independent together with the constant, and hence the affine rows remain independent. A linear map on the complementary leg can send them to distinct standard basis vectors indexed by the free row labels. The result is a product of independent equality wires, one per free row leg. The reverse map sends the basis back to the rows. A constant encoding is handled separately, including zero. In particular the sign encoding in characteristic two is constant. The argument gives a single orbit certificate valid for all fields, even when queries depend on previous answers.
+
+\subsection{A quadratic-wire witness}
+A column of $T_S$ with a single one in a given row will be called a private column for that row. If every row has one and there is also a zero column, the augmented matrix has a minor of determinant $\pm1$. Subtract the augmented zero column from each selected augmented private column. Their lower parts form an identity matrix and the constant row has a single surviving one. By Lemma~\ref{surject}, this witnesses the same orbit as in Lemma~\ref{random}.
+
+\begin{thme}[quadratic wires]
+Fix $0<\delta<1/2$ with $H_2(\delta)<1/2$. At all sufficiently large lengths one nonuniform $\dac$ circuit with $O(N^2)$ wires has the observation \eqref{obs} of at least a $1-2^{-\Omega(2^{N/2})}$ fraction of all Boolean tables, simultaneously for all $|S|\le\delta N$. It has a two-bit NOF protocol for every partition in which two distinct speakers' hidden blocks have union of size at most $\delta N$.
+\end{thme}
+
+\begin{proof}
+Let $C$ be a binary linear code of dimension $\lfloor N/2\rfloor$. Require that neither $C$ nor its binary dual $C^\perp$ have a nonzero word supported in an allowed $S$. The projection of $C$ onto $S$ is onto, since a proper image would have a nonzero annihilator there. Projection onto the complement is injective, since a collision would give a nonzero codeword supported on $S$. Each row of the code indicator therefore has a private column. There is a zero column because $|C|<l$.
+
+To see that these requirements can hold simultaneously, take $C$ uniform among subspaces of its dimension. The inclusion probability of any fixed nonzero word is $(2^{\lfloor N/2\rfloor}-1)/(2^N-1)$ by symmetry and counting. Its dual is uniform of the complementary dimension. The number of words of weight at most $\delta N$ is at most $2^{NH_2(\delta)}$ by the binomial bound. The union probability for either code is $o(1)$ by the strict entropy hypothesis. This works also at odd lengths.
+
+Membership uses at most $N$ binary parity checks and one AND. On the indicated partitions each of two players checks whether its view extends to a codeword. Positive witnesses agree outside the union of their hidden blocks, so they are identical by injectivity. Each input coordinate is visible to at least one speaker. This proves the protocol. All observed cuts eventually satisfy $l\ge4n$. The private columns, the zero column and Lemma~\ref{random} prove the density claim.
+\end{proof}
+
+For example $\delta=1/10$ is allowed. A block version can include much larger unions of whole blocks while retaining a simultaneous small-bit guarantee.
+
+\begin{prop}[block and bit observations]\label{blocks}
+Let $N=km$, $k\ge3$, $q=2^m\ge k$ and $r=\lfloor k/2\rfloor$. In Theorem E one may take every $S$ contained in a union of at most $\lfloor(k-1)/2\rfloor$ of the specified blocks of $m$ bits. The same witness can also handle every $|S|\le\delta N$ if $H_2(\delta)\le r/k-\eta$ for fixed $\eta>0$. On the specified blocks any two distinct players suffice.
+\end{prop}
+\begin{proof}
+Start with the evaluation code of degree less than $r$ at $k$ distinct elements of $\F_q$, written in a binary basis. Its binary dimension is $mr$. The code projects bijectively onto any $r$ blocks and the binary dual onto any $k-r$ blocks. Indeed a dual word vanishing there is supported on $r$ blocks on which the code is onto, forcing zero. Surjectivity follows by dimension. These two facts imply both support exclusions for the permitted unions and their subsets. Also $q^r<l$ even at the largest allowed union, and $l/n\ge q\ge4$. Any two original speakers have $k-2\ge r$ blocks of overlap. These conclusions already prove the pure block assertion without a random basis.
+
+For the additional bit sets choose independent uniform invertible binary maps on the blocks. They preserve the block projections. A fixed nonzero binary vector supported on precisely $j$ blocks has inverse image uniform over $(q-1)^j$ such vectors. If $j\ge k-r$ there are at most $q^{j-(k-r)}$ relevant codewords by requiring zeros on the other blocks. For smaller $j$ there are none. Thus its membership probability is at most
+\[
+ q^{-(k-r)}(1-1/q)^{-j}\le e^2 q^{-(k-r)}
+\]
+using $j\le k\le q$. For the dual the inverse transpose maps are independently uniform as well, giving the corresponding bound $e^2q^{-r}$. The probability that either code contains a nonzero word of weight at most $\delta N$ is at most $2e^2 2^{NH_2(\delta)-mr}=o(1)$. The indicator again has the required columns and the claim follows.
+\end{proof}
+
+The choice $\delta=1/20$ works uniformly, since $r/k\ge1/3$. For odd $k$ every bipartition of whole blocks has a side among the allowed sets. For even $k$ the middle square flattening is excluded. We return to the necessity of that distinction for the proof below.
+
+\subsection{Cuts within a logarithmic gap from half}
+The distance restrictions in the preceding construction buy a small wire count. To reach cuts near half the bits we only need a private column in each row and one empty column per cut. We will arrange that the support of the witness is sparse while every row is occupied many times. Controlling collisions then produces private columns.
+
+\begin{thmwide}[all small sides simultaneously]
+For all sufficiently large $N$, let
+\[
+ s=\left\lfloor\frac{N-\lceil\log_2 N\rceil-18}{2}\right\rfloor .
+\]
+For any one prescribed set $B\subseteq[N]$ with $|B|\le s+6$ there is a nonuniform polynomial-size depth-at-most-four $\dac$ table $G$ such that
+\begin{enumerate}
+\item for every $|S|\le s$, $G_S$ has every unit column and a zero column,
+\item projection of $\supp G$ onto $[N]\setminus B$ is injective.
+\end{enumerate}
+For $\mathcal S=\{S: |S|\le s\}$, this one $G$ has $\mathcal O_{\mathcal S}(G)=\mathcal O_{\mathcal S}(T)$ for a fraction at least $1-2^{-\Omega(2^{N-s})}$ of all tables $T$. When $B$ is the union of two specified players' hidden blocks, $G$ has a two-bit protocol using those speakers.
+\end{thmwide}
+
+The witness may depend on the designated pair. For every prescribed equal-block partition with at least five players, its two designated blocks satisfy the size condition for large $N$. The simultaneous cut conclusion has no dependence on a preferred partition of the bits.
+
+\subsubsection{A distribution supported on depth-four circuits}
+Write $b=|B|$, $t=2N$ and let $z$ denote the $N-b$ outside bits. We first construct a random mapping
+\[
+ Y:\{0,1\}^{N-b}\longrightarrow\{0,1\}^{s+6}
+\]
+whose outputs on up to $2t$ distinct arguments are independent and uniform. The use of limited moments for concentration is classical, see for instance \cite{limited}. Here we need an explicit depth bound for every circuit in the finite distribution.
+
+Let $h=\lceil\log_2(8t^2)\rceil$ and choose $4t(N+1)$ binary linear maps of the outside words into $h$ bits. There is a fixed list for which every set of at most $2t$ words is mapped injectively by at least one map. Indeed a random linear map collides on a fixed pair with probability $2^{-h}$, since their difference is a nonzero binary vector. The chance of some collision on the given set is at most $\binom{2t}2 2^{-h}\le1/4$. Use independent maps and sum over at most $(2^{N-b}+1)^{2t}$ sets, encoded by sequences with repetitions and a padding symbol. The failure probability is less than one.
+
+Fix such a list. Give each map a separate lookup table containing independent uniform strings of length $s+6$ at all $2^h$ addresses, independently over the maps. Let $Y(z)$ be the bitwise sum modulo two of the selected strings. For a specified set of outside words condition on all tables except one whose addressing map is injective on the set. That table supplies independent uniform strings, proving the claim.
+
+Accept the full string $(z,x_B)$ precisely when
+\begin{equation}\label{accept}
+ Y(z)=(x_B,0^{s+6-b}).
+\end{equation}
+There is at most one accepted $x_B$ at each $z$. The following four layers implement every sample in the distribution.
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Layer} & \textbf{Operation}\\
+\midrule
+Parity & Compute each linear address bit and its complement, using a constant one when needed.\\
+AND & For each map and address, test its $h$ required literals. Exactly one address is selected per map.\\
+Parity & For each output bit sum the selected address indicators whose table bit is one. Include the corresponding hidden input, when present, and the constant one to test equality.\\
+AND & Require all $s+6$ equalities in \eqref{accept}.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+All gates and wires are polynomial in $N$ since $2^h<16t^2$ and the list has $O(tN)$ maps. The lookup data are part of the nonuniform circuit description.
+
+Each string is accepted with probability $\pi=2^{-s-6}$. For any $j\le2t$ distinct full strings the probability that all are accepted is at most $\pi^j$. If two outside projections coincide, this probability is zero by injectivity in \eqref{accept}. Otherwise it is exactly $\pi^j$. This distinction is essential to the next two estimates.
+
+\subsubsection{A lower tail for row occupancy}
+Fix a cut $S$, $u=|S|\le s$, and an assignment to $S$. The expected number of ones in its row of length $l=2^{N-u}$ is
+\begin{equation}\label{lambda}
+ \lambda=l\pi\ge 2^{N-2s-6}\ge4096 N.
+\end{equation}
+Write $X$ for that number. We express it as a sum indexed by distinct outside projections. Exactly $2^{N-b-|S\setminus B|}$ outside words obey the prescribed outside row bits. At each such word the tail zeros and prescribed hidden bits must match. The probability is $2^{-(s+6-b+|S\cap B|)}$. On success there is exactly one completion of the remaining hidden bits. These indicators are $2t$-wise independent. Their mean sum is precisely \eqref{lambda}, for any intersection of $S$ and $B$.
+
+Let $X'$ be a fully independent sum with the same marginals. The centered moments through order $2t$ coincide, by expanding and grouping terms with the same distinct indices. For $|\theta|\le1$, independence and $1+x\le e^x$ give
+\[
+ \E e^{\theta(X'-\lambda)}
+ \le\exp\big(\lambda(e^\theta-1-\theta)\big)
+ \le e^{\lambda\theta^2}.
+\]
+The last bound follows from the power series. Average at $\theta=\pm\sqrt{t/\lambda}$ and keep the term of degree $2t$ in the nonnegative even expansion of the hyperbolic cosine. Thus
+\[
+ \E(X-\lambda)^{2t}\le (2t)!\,e^t(\lambda/t)^t .
+\]
+Markov and $(2t)!\le(2t)^{2t}$ imply
+\begin{equation}\label{lower}
+ \Prob(X<\lambda/2)\le(16e\,t/\lambda)^t\le2^{-4t},
+\end{equation}
+where $t=2N$, $e<3$ and \eqref{lambda} give the last inequality.
+
+\subsubsection{A separate upper tail for collisions}
+Call a column bad for the fixed row if that row and some other row are both occupied in it. Let $Z$ count such columns, with each column counted once regardless of multiplicity. Choosing $t$ distinct bad columns and one other occupied row in each gives $2t$ distinct full strings, even when their outside projections need not be distinct. The joint upper bound after \eqref{accept} therefore gives
+\[
+ \E\binom Zt
+ \le\binom lt(2^u-1)^t\pi^{2t}
+ \le\frac{(\lambda/64)^t}{t!},
+\]
+since $2^u\pi\le1/64$. If $Z\ge\lambda/2$, then $\binom Zt\ge(\lambda/4)^t/t!$ by $t\le\lambda/4$. Consequently
+\begin{equation}\label{upper}
+ \Prob(Z\ge\lambda/2)\le2^{-4t}.
+\end{equation}
+Outside the two bad events \eqref{lower} and \eqref{upper}, $X>Z$, so the row has a private column. Bounding the number of colliding pairs in expectation alone would not yield this simultaneous tail.
+
+\subsubsection{Choosing one circuit}
+Sum over all sets and their row assignments. There are at most $\sum_{u=0}^N\binom Nu 2^u=3^N$ such pairs. The probability of any failure is bounded by $2\cdot3^N 2^{-4t}=o(1)$. Meanwhile the expected total support is $2^{N-s}/64$, so with probability at least $63/64$ it is smaller than $2^{N-s}$. This leaves an empty column in every allowed cut. A single circuit thus has both types of columns on all the cuts and the prescribed injectivity already built into \eqref{accept}.
+
+The augmented matrices of this $G$ are surjective. In Lemma~\ref{random} take $l_*=2^{N-s}$ and note $l/n\ge2^{N-2s}\ge4$. The stated exceptional density follows. For the protocol, the two players test whether their visible inputs extend to elements of $\supp G$. If both accept, their two witnesses agree outside $B$, so injectivity forces equality and the union of the views recovers the input. This proves Theorem E+.
+
+\subsection{Natural properties and the precise observation boundary}
+\begin{prop}[density dichotomy]\label{dichotomy}
+For each sufficiently large length and each Boolean predicate of the tuple \eqref{obs} in Theorem E+, either the predicate accepts the depth-four witness or its density is at most $2^{-\Omega(2^{N-s})}$. The analogous conclusion with $2^{N/2}$ in the exponent holds in Theorem E and Proposition~\ref{blocks}.
+\end{prop}
+\begin{proof}
+A predicate of the tuple is constant on its fibers. The witness belongs to a fiber containing at least the displayed fraction of all truth tables. If rejected, only the complement of that fiber can be accepted.
+\end{proof}
+
+In particular a family of such properties large at infinitely many lengths must accept polynomial-size parity circuits at those lengths, contradicting usefulness against that class. The polynomial bound is uniform in the length, although the witness is nonuniform. This addresses the largeness and usefulness requirements of Razborov and Rudich \cite{rr} with no restriction on computation of the predicate and no cryptographic assumption. A property confined to a sufficiently sparse subset remains possible.
+
+The row ordering and the constant row in \eqref{obs} are retained. The observation omits the positions of private columns in a selected representative. A pin on the complementary side depends on those coordinates and may reveal information the right orbit cannot supply. Nor does the argument give one product of bit maps simultaneously implementing the orbit equivalences across all cuts. In particular Theorem C's binary rigidity is consistent with Theorem E+.
+
+Finally, at a square flattening the extra row cannot fit in the column dimension and a zero column plus every unit column would already require $l\ge n+1$. The rank of a random square binary matrix itself can be deficient with probability bounded away from zero, as seen by exposing its rows successively. The logarithmic gap used in \eqref{lambda} pays for a linear-in-$N$ expected occupancy at the largest cut. The proof gives no necessity result for that precise gap.
+
+\section{Finite verification and scope of formalization}\label{verification}
+The companion directory \texttt{01\_nof} contains the finite computations. The command \texttt{python -B check.py} invokes the orbit and density checks as well. We give the essential data for independent reconstruction. These tests use integer, finite-field and exact rational operations. Their purpose is to distinguish statements whose asymptotic conclusions might otherwise conceal a change of model.
+
+\subsection{Information sets and a small communication gap}
+Evaluation codes over $\F_4$ at four slots and $\F_8$ at six slots give 16 and 512 words, respectively. The checks cover all 256 and 262,144 candidate inputs with every pair of speakers. There are 1,323 planar median and centroid checks, including the triangle with its center. The rank computation over all four-bit truth tables gives the following histogram for the minimum binary rank across balanced two-bit cuts.
+\[
+\begin{array}{c|rrrr}
+ \text{Minimum rank}&0&1&2&3\\ \hline
+ \text{Tables}&1&513&15558&49464
+\end{array}
+\]
+In particular this small binary instance has no simultaneous rank-four example. The evaluation-code construction needs a sufficiently large alphabet.
+
+For an explicit gap take the Boolean $4\times4\times4$ core given by the 64-bit mask
+\[
+ \texttt{0xdda1494c73cf256d},\qquad
+ f(x,y,z)=\text{bit}_{16x+4y+z}(\text{mask})
+\]
+with the least significant bit numbered zero. For a possible first speaker, index the 16 rows by its two visible symbols, varying the hidden symbol along each row. A first message splits whole rows into two branches. If the same speaker finishes on a branch, each assigned row has to be constant. If a different speaker finishes, two assigned rows agreeing in the shared visible symbol must coincide, since the second speaker sees just that symbol and the first hidden symbol. For each value of the shared symbol we may therefore count at most the largest row multiplicity within its fiber.
+
+\begin{center}\small
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+First hidden & Visible pair & Constant rows & Share first & Share second & Branch maximum\\
+\midrule
+$x$ & $(y,z)$ & 2 & 5 & 6 & 6\\
+$y$ & $(x,z)$ & 1 & 5 & 6 & 6\\
+$z$ & $(x,y)$ & 1 & 6 & 4 & 6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Even allowing the second speaker to depend on the first bit, the branches cover at most 12 of 16 rows. Thus the core needs three bits, which suffice by sending $x$ from another player and having player 1 write the answer. Use two ternary tags for the two bits of $x$ in Theorem C. The transformed $H$ costs exactly three by restriction and the same upper protocol. Its partner $G$ costs exactly two since all three blocks are essential. The mask describes the core, and the pair has the enlarged tag format. The run checks 1,728 trit comparisons including the affine encodings. Exhaustion of all 16 binary two-by-two matrices leaves only the two permutations invertible and fixing ones.
+
+\subsection{A check of the integral shear}
+For \eqref{shear}, the checker constructs row coefficients independently by M\"obius inversion. Identify a word with its set of one bits. If the desired row is $v$, initialize $\alpha_S=v(S)$. For each bit $i$, replace $\alpha_S$ by $\alpha_S-\alpha_{S\cup\{i\}}$ whenever $i\notin S$. After all bits, $v(y)=\sum_{S\supseteq y}\alpha_S$, expanding $v$ in the disjointness rows indexed by complements of $S$. This is the action of $C_f$ up to that indexing convention. The checks add and remove the indicated row combinations for indicators, signs and complements.
+\begin{center}\small
+\begin{tabular}{@{}rllr@{}}
+\toprule
+$m$ & Test population & Rows checked & Largest observed $|\alpha_S|$\\
+\midrule
+1 & Exhaustive & 4 & 1\\
+2 & Exhaustive & 16 & 2\\
+3 & Exhaustive & 256 & 4\\
+4 & Seeded sample & 192 & 5\\
+5 & Seeded sample & 192 & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two lines use seed 1121. All 168 increasing four-bit cores also give increasing six-bit extensions. Separately, the fixed-weight coding of Section~\ref{communication} was checked on 256 three-bit cores and 589,824 directed cube edges per table family.
+
+\subsection{Bad primes and private columns}
+Take the zero column and the four columns of $J_4-I_4$, then prepend the constant row. Subtracting the first column from the others shows that the augmented determinant has magnitude three. The matrix passes over $\mathbb Q$ and $\F_2$ and fails over $\F_3$. This is a negative control for testing only a convenient field. Of all 65,536 four-bit tables, 60,672 have surjective augmented matrices simultaneously at the single-bit cuts. The code checks include a binary $[8,4,4]$ witness and a five-block $\F_8$ example with 526 observed subsets. The short hidden-word experiment enumerates all $4^8$ maps, distinguishing zero, one and two prescribed hidden bits.
+
+For a larger reproducible example set $N=14$, $b=5$, and take the five low bits as $B$. With Python's \texttt{Random(1)} visit $z=0,\ldots,511$ in order, draw $y$ with \texttt{getrandbits(6)} at each step and include the integer $32z+y$ exactly when $y<32$. The support has 246 words and outside projection is injective. For each cut of at most four bits, group the support by its complementary bits. Keep the singleton groups, then examine their row labels. In all
+\[
+ \sum_{u=0}^4\binom{14}u2^u=19{,}321
+\]
+row cases a private column exists, with at least three per row on the top layer. There is an empty column since $246<2^{10}$. This example uses smaller slack than the asymptotic proof. The seed was selected after seed zero failed. It gives a finite witness only.
+
+\subsection{Lean correspondence}
+The namespace \texttt{PriceBarrier} in \texttt{04\_lean/Solution.lean} contains the declarations listed here. The local verification compares 27 statements and records six checker runs. The following table separates finite identities from their use in the informal arguments.
+\begin{center}\small\renewcommand{\arraystretch}{1.14}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{.40\linewidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Declaration}&\textbf{Coverage}\\
+\midrule
+\texttt{twoViewCriterion}, \texttt{overlap} & Rectangle fibers for the two predicates and consistency from unique visible overlap.\\
+\texttt{taggedLift}, \texttt{liftObstruction} & Unique copied-register extension and the obstruction to extension-stable predicates.\\
+\texttt{minority\_le\_star}, \texttt{star\_tight\_iff}, \texttt{splitSubmodular}& Weighted finite split analogues and intersecting submodularity. The Gaussian depth theorem requires additional analysis.\\
+\texttt{tagRoundTrip}, \texttt{tagLinear}, \texttt{tagAffineImage}, \texttt{binaryJointBoundary} & Inverse, linearity, affine basis action of \eqref{tag} and the binary row classification.\\
+\texttt{disjointExpansion}, \texttt{evalLinear}, \texttt{shearLinear}, \texttt{shearInverse}, \texttt{shearAffineImage}& Integral representation by disjointness rows, linearity, inverse and affine action of the first-leg shear in \eqref{shear}.\\
+\texttt{privateColumns}& An empty column and private columns recover all coefficients of an integral row relation including its constant.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The Lean statements omit the analytic interpolation, the asymptotic protocol and circuit counts, the all-primes probability bound and the existence proof of Theorem E+. In particular the last entry is the recovery identity, with the unimodular-minor argument supplied in Section~\ref{density}. The checks establish finite statements under their stated hypotheses.
+
+\disclosure
+
+\begingroup\small
+\begin{thebibliography}{99}
+\bibitem{price} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}. November 24, 2026.
+\bibitem{grid} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026}{Paths, trees and grids separate Valiant's hierarchy}. November 24, 2026.
+\bibitem{zr} Z. Zhu and J. Ren. \href{https://arxiv.org/abs/2612.29936v1}{General arithmetic circuit lower bounds for the Nisan--Wigderson polynomial}. arXiv 2612.29936v1, 2026.
+\bibitem{rr} A. A. Razborov and S. Rudich. \href{https://www.sciencedirect.com/science/article/pii/S002200009791494X}{Natural proofs}. Journal of Computer and System Sciences 55(1), 24--35, 1997.
+\bibitem{alman} J. Alman and J. B{\l}asiok. \href{https://doi.org/10.4230/LIPIcs.CCC.2023.16}{Matrix multiplication and number on the forehead communication}. CCC 2023, LIPIcs 264, article 16.
+\bibitem{wang} H. Wang, Y. Wang and P. Wu. \href{https://arxiv.org/abs/2612.17397v2}{An explicit and optimal separation of BPP from NP in number-on-forehead communication complexity}. arXiv 2612.17397v2, 2026.
+\bibitem{chen} S. Chen, contributor. \href{https://hexagonmath.org/2612.05003v1}{Fixed-function direct sum fails in number-on-forehead communication}. Hexagon 2612.05003v1, 2026.
+\bibitem{zhou} H. Zhou. \href{https://arxiv.org/abs/2611.38525v3}{Asymptotic spectral geometry and the complexity of tensors}. arXiv 2611.38525v3, 2026.
+\bibitem{notik} E. Notik. \href{https://doi.org/10.5281/zenodo.25337854}{Geometric frustration in two-dimensional tensor price geometry}. Zenodo 25337854, 2026.
+\bibitem{weis} D. Weis. \href{https://github.com/danielweis/list-distinctness-circuits}{List distinctness circuits}. Project documentation, 2026.
+\bibitem{tomar} T. S. Tomar. \href{https://arxiv.org/abs/2612.00720v6}{Lower bounds for inner product and Kronecker powers: composite moduli, threshold gates, and linear circuits of every depth}. arXiv 2612.00720v6, 2026.
+\bibitem{ckr} B. P. Cavalar, M. Kumar and B. Rossman. \href{https://arxiv.org/abs/2012.03883v2}{Monotone circuit lower bounds from robust sunflowers}. arXiv 2012.03883v2, 2022.
+\bibitem{np} H. H. Nguyen and E. Paquette. \href{https://people.math.osu.edu/nguyen.1261/cikk/Sur-CPC.pdf}{Surjectivity of near square random matrices}. Author manuscript.
+\bibitem{nw} H. H. Nguyen and M. M. Wood. \href{https://arxiv.org/abs/1806.00596}{Random integral matrices: universality of surjectivity and the cokernel}. arXiv 1806.00596, 2018.
+\bibitem{bns} L. Babai, N. Nisan and M. Szegedy. Multiparty protocols, pseudorandom generators for logspace, and time-space trade-offs. Journal of Computer and System Sciences 45(2), 204--232, 1992. See also \href{https://www.cs.toronto.edu/~toni/Courses/CommComplexity/Lectures/lecture7.pdf}{Pitassi and David, Foundations of Communication Complexity, Lecture 7}, 2009.
+\bibitem{limited} P. Gopalan and A. Yehudayoff. \href{https://theoryofcomputing.org/articles/v016a017/}{Concentration for limited independence via inequalities for the elementary symmetric polynomials}. Theory of Computing 16(17), 2020.
+\end{thebibliography}
+\endgroup
+\end{document}

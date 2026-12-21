@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Please cite this research software bundle when using its proofs or checks. Cite the relevant companion manuscript separately for its mathematical claims."
+title: "Euclidean tensor prices on grids and Boolean tables"
+type: software
+repository-code: "https://github.com/u5n/euclidean-tensor-prices"
+authors:
+  - family-names: Huang
+    given-names: Haozun
+    orcid: "https://orcid.org/0009-0001-3656-0400"
+license: MIT
+abstract: >-
+  Companion software, exact finite certificates and Lean 4 lemmas for two
+  independent manuscripts on Euclidean tensor prices, grid circuit lower bounds,
+  number-on-forehead communication and Boolean complexity.
+keywords:
+  - tensor prices
+  - communication complexity
+  - grid tensors
+  - Lean 4
+  - algebraic complexity
+references:
+  - type: unpublished
+    title: "Sharp Two-Hub Euclidean Tensor-Price Ceilings on Planar Lattices"
+    authors:
+      - family-names: Huang
+        given-names: Haozun
+        orcid: "https://orcid.org/0009-0001-3656-0400"
+    year: 2026
+  - type: unpublished
+    title: "Integral Orbits, Halfspace Depth, and Natural-Property Barriers for Euclidean Tensor Prices in NOF and Boolean Complexity"
+    authors:
+      - family-names: Huang
+        given-names: Haozun
+        orcid: "https://orcid.org/0009-0001-3656-0400"
+    year: 2026

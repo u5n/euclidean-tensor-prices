@@ -1,0 +1,278 @@
+{
+  "start_utc": "2026-12-21T20:27:27+00:00",
+  "end_utc": "2026-12-21T20:27:30+00:00",
+  "checks": [
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22tensor+price%22&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:27:27+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:27:28 GMT",
+      "sha256": "228e78f06f37026e97d72f68f27861796bd326f516d768492757e582d7c474ae",
+      "status": "parsed",
+      "total": 12,
+      "hits": [
+        [
+          "10.5281/zenodo.25470247",
+          "Coherent Return with Shared Winding in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25470244",
+          "Coherent Return with Shared Winding in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25408854",
+          "Arithmetic circuit lower bounds for the square cluster state in Gaussian norm"
+        ],
+        [
+          "10.5281/zenodo.25337853",
+          "Geometric Frustration in Two-Dimensional Tensor Price Geometry"
+        ],
+        [
+          "10.5281/zenodo.25337854",
+          "Geometric Frustration in Two-Dimensional Tensor Price Geometry"
+        ],
+        [
+          "10.5281/zenodo.25161514",
+          "Arithmetic circuit lower bounds for the square cluster state in Gaussian norm"
+        ],
+        [
+          "10.5281/zenodo.25161515",
+          "Arithmetic circuit lower bounds for the square cluster state in Gaussian norm"
+        ],
+        [
+          "10.5281/zenodo.24646510",
+          "Exact-Q Valiant Coupling-Gadget Certificates, Characteristic-2 Permanent/Hamiltonian Dichotomies, and Machine-Checked Boson-Sampling Permanent Verification"
+        ],
+        [
+          "10.5281/zenodo.24646511",
+          "Exact-Q Valiant Coupling-Gadget Certificates, Characteristic-2 Permanent/Hamiltonian Dichotomies, and Machine-Checked Boson-Sampling Permanent Verification"
+        ],
+        [
+          "10.5281/zenodo.19560298",
+          "The Beier Tensor: A Formal Geometric Definition of the Deep Price"
+        ],
+        [
+          "10.5281/zenodo.19438824",
+          "The Beier Tensor: A Formal Geometric Definition of the Deep Price"
+        ],
+        [
+          "10.5281/zenodo.19438825",
+          "The Beier Tensor"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22cylinder+intersection%22+OR+%22number-on-forehead%22&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:27:27+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:27:28 GMT",
+      "sha256": "6d231149cc85d6c039cd7ef0a7147290ed834a480c1f6aa9712b034ce23a1275",
+      "status": "parsed",
+      "total": 51,
+      "hits": [
+        [
+          "10.5281/zenodo.25460839",
+          "Fixed-function direct sum fails in number-on-forehead communication"
+        ],
+        [
+          "10.5281/zenodo.25460840",
+          "Fixed-function direct sum fails in number-on-forehead communication"
+        ],
+        [
+          "10.5281/zenodo.25460191",
+          "Post \\(P\\) vs \\(NP\\) and the Church-Turing Limit: 100 New Conjectures Across All 29 Branches and 94 Sub-Branches of Computer Science Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(1)."
+        ],
+        [
+          "10.5281/zenodo.25457784",
+          "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"
+        ],
+        [
+          "10.5281/zenodo.25455208",
+          "Post \\(P\\) vs \\(NP\\) and the Church-Turing Limit: 100 New Conjectures Across All 29 Branches and 94 Sub-Branches of Computer Science Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(1)."
+        ],
+        [
+          "10.5281/zenodo.25455207",
+          "Post \\(P\\) vs \\(NP\\) and the Church-Turing Limit: 100 New Conjectures Across All 29 Branches and 94 Sub-Branches of Computer Science Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(1)."
+        ],
+        [
+          "10.5281/zenodo.25433158",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v3.0.0)"
+        ],
+        [
+          "10.5281/zenodo.25174479",
+          "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+        ],
+        [
+          "10.5281/zenodo.25405617",
+          "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+        ],
+        [
+          "10.5281/zenodo.25390400",
+          "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+        ],
+        [
+          "10.5281/zenodo.25383576",
+          "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+        ],
+        [
+          "10.5281/zenodo.25366491",
+          "Communication complexity in Lean"
+        ],
+        [
+          "10.5281/zenodo.25341643",
+          "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+        ],
+        [
+          "10.5281/zenodo.25320485",
+          "Communication complexity in Lean"
+        ],
+        [
+          "10.5281/zenodo.25245869",
+          "Communication complexity in Lean"
+        ],
+        [
+          "10.5281/zenodo.25228615",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.18.0)"
+        ],
+        [
+          "10.5281/zenodo.25226847",
+          "Multiparty NIH vs. NOF Beyond BNS: Grolmusz O(kn/2^{k-1}) NOF Protocol, Non-Uniform Cube-Norm Discrepancy on DISJ_{3,n}, and EQ_{3,m} 2-Bit Collapse"
+        ],
+        [
+          "10.5281/zenodo.25226846",
+          "Multiparty NIH vs. NOF Beyond BNS: Grolmusz O(kn/2^{k-1}) NOF Protocol, Non-Uniform Cube-Norm Discrepancy on DISJ_{3,n}, and EQ_{3,m} 2-Bit Collapse"
+        ],
+        [
+          "10.5281/zenodo.25221483",
+          "Exact 2-Party Log-Rank Conjecture Atlas Across All 666 n=4 Splits, Kushilevitz 64x64 Lifting, and Zero-Float 3-Party NOF BNS Discrepancy Closed Forms"
+        ],
+        [
+          "10.5281/zenodo.25221484",
+          "Exact 2-Party Log-Rank Conjecture Atlas Across All 666 n=4 Splits, Kushilevitz 64x64 Lifting, and Zero-Float 3-Party NOF BNS Discrepancy Closed Forms"
+        ],
+        [
+          "10.5281/zenodo.25174478",
+          "Formal Verification of Multiparty Lower Bounds, Approximate Degree, and Hardness Magnification for MCSP (Lean 4)"
+        ],
+        [
+          "10.5281/zenodo.25091158",
+          "Communication complexity in Lean"
+        ],
+        [
+          "10.5281/zenodo.25091159",
+          "Communication complexity in Lean"
+        ],
+        [
+          "10.5281/zenodo.25034588",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.17.0)"
+        ],
+        [
+          "10.5281/zenodo.24958733",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.15.0)"
+        ],
+        [
+          "10.5281/zenodo.24862855",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.14.0)"
+        ],
+        [
+          "10.5281/zenodo.24851786",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.13.0)"
+        ],
+        [
+          "10.5281/zenodo.24840247",
+          "Dynamic Non-Commutative Proofs Beat Static Certificates; Rich-Gate Frege Trades Space"
+        ],
+        [
+          "10.5281/zenodo.24840248",
+          "Dynamic Non-Commutative Proofs Beat Static Certificates; Rich-Gate Frege Trades Space"
+        ],
+        [
+          "10.5281/zenodo.24837068",
+          "Paper IV: Multiparty Number-on-Forehead Separator Rigidity, Low-Degree Algebraic Collapse, and Hybrid Gate-Elimination Obstructions in Lean 4"
+        ],
+        [
+          "10.5281/zenodo.24837069",
+          "Paper IV: Multiparty Number-on-Forehead Separator Rigidity, Low-Degree Algebraic Collapse, and Hybrid Gate-Elimination Obstructions in Lean 4"
+        ],
+        [
+          "10.5281/zenodo.24801633",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.11.0)"
+        ],
+        [
+          "10.5281/zenodo.24761996",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.10.1)"
+        ],
+        [
+          "10.5281/zenodo.24761112",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.10.0)"
+        ],
+        [
+          "10.5281/zenodo.24751810",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.9.0)"
+        ],
+        [
+          "10.5281/zenodo.24734001",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.8.0)"
+        ],
+        [
+          "10.5281/zenodo.24733798",
+          "FiniteCornersDiamond: Elementary (2*sqrt(3))^n Corner-Free Sets in Finite Abelian Groups Beyond FunSearch and End-to-End Formal Verification in Lean 4"
+        ],
+        [
+          "10.5281/zenodo.24733799",
+          "FiniteCornersDiamond: Elementary (2*sqrt(3))^n Corner-Free Sets in Finite Abelian Groups Beyond FunSearch and End-to-End Formal Verification in Lean 4"
+        ],
+        [
+          "10.5281/zenodo.24731618",
+          "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"
+        ],
+        [
+          "10.5281/zenodo.24698320",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v2.6.0)"
+        ],
+        [
+          "10.5281/zenodo.24685419",
+          "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"
+        ],
+        [
+          "10.5281/zenodo.24297573",
+          "Hales-Jewett numbers: certificates, verifiers and Lean 4 proofs (v3.0.0)"
+        ],
+        [
+          "10.5281/zenodo.23790346",
+          "Isurwars/Correlation: Correlation 4.1.2"
+        ],
+        [
+          "10.5281/zenodo.23524602",
+          "Localized Polynomial Approximation for Randomized One-Way NOF Lifting"
+        ],
+        [
+          "10.5281/zenodo.22863227",
+          "Finite Cores and Eventual Optimality of Ulam Anticodes"
+        ],
+        [
+          "10.5281/zenodo.18992414",
+          "From Shadows to Shapes: Reconstructing Elliptic Intersection Curves from Orthogonal Projection Data"
+        ],
+        [
+          "10.5281/zenodo.18992415",
+          "From Shadows to Shapes: Reconstructing Elliptic Intersection Curves from Orthogonal Projection Data"
+        ],
+        [
+          "10.5281/zenodo.18782434",
+          "scipp/scippneutron: 26.2.0"
+        ],
+        [
+          "10.5281/zenodo.17818470",
+          "Schrödinger's Fallacy Part III: Brachistochrone Determinism"
+        ],
+        [
+          "10.5281/zenodo.17818471",
+          "Schrödinger's Fallacy Part III: Brachistochrone Determinism"
+        ]
+      ]
+    }
+  ]
+}

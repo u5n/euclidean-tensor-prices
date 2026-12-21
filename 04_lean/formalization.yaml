@@ -1,0 +1,138 @@
+version: v0.4
+project:
+  name: "Integral Boolean orbit maps and finite two-hub inequalities in Lean 4"
+  description: >-
+    We formalize 27 supporting results in Lean 4 using only Init.
+    Rectangle fibers characterize two-view tests and visible overlap gives a recognition criterion.
+    Integral tag maps and first-leg shears preserve affine encodings and have explicit inverses.
+    Private columns recover the coefficients in an augmented row relation.
+    On the geometric side we prove boundary rigidity, finite weighted split inequalities, a bounded zero-sum partition for labeled integer charges, fixed-cardinality moment identities, a rounding count and scalar inequalities for the two-hub objective.
+    The analytic signing estimates, probabilistic existence arguments and circuit lower bounds remain outside the formalization.
+  authors: ["Haozun Huang"]
+  responsible_maintainers: ["Haozun Huang"]
+  license: MIT
+classification:
+  arxiv: ["cs.CC", "math.CO"]
+  msc2020: ["68Q17", "05C40"]
+sources:
+  - title: "Sharp Two-Hub Euclidean Tensor-Price Ceilings on Planar Lattices"
+    authors: ["Haozun Huang"]
+    id: "../paper_grid/main.pdf"
+    type: paper
+    location: "Sections 2 to 5 and the declaration map in Section 10"
+    relationship: formalizes
+    note: >-
+      Companion manuscript A in this repository. The source path is relative
+      to this metadata file. The formal targets are the finite and scalar steps
+      of the argument, including the endpoint, counting and zero-sum lemmas.
+  - title: "Integral Orbits, Halfspace Depth, and Natural-Property Barriers for Euclidean Tensor Prices in NOF and Boolean Complexity"
+    authors: ["Haozun Huang"]
+    id: "../paper_nof/main.pdf"
+    type: paper
+    location: "Sections 2 to 5 and the declaration map in Section 6"
+    relationship: formalizes
+    note: >-
+      Companion manuscript B in this repository. The two-view, tag, binary,
+      disjointness, affine shear and private-column statements are local steps.
+      Finite split results give a discrete analogue of the depth comparison.
+  - title: "Finite weighted splits, equality and intersecting submodularity"
+    authors: ["Haozun Huang"]
+    id: "README.md"
+    type: other
+    relationship: formalizes
+    note: "The local account specifies the extra intersection and positivity hypotheses."
+  - title: "OpenAI problem #379 and formalization scope"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/blob/main/lean/docs/379.md"
+    type: other
+    relationship: background
+    note: "Upstream scope record for arithmetic circuit complexity and tensor pricing."
+  - title: "Euclidean geometry in the asymptotic spectrum of tensors"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026"
+    type: paper
+    relationship: background
+    note: "The finite lemmas do not import or establish the Euclidean spectral theorem."
+  - title: "Paths, trees and grids separate Valiant's hierarchy"
+    authors: ["OpenAI"]
+    id: "https://github.com/openai/math/tree/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026"
+    type: paper
+    relationship: background
+    note: "The grid price application motivates the finite cut statements."
+  - title: "Two-hub circuit bounds with a mean-width charge have optimal bridge width Θ(B^(3/2)/(log B)^(1/4))"
+    id: "https://hexagonmath.org/2612.01884v2"
+    type: paper
+    location: "Lemmas 4 to 6"
+    relationship: background
+    note: "The endpoint inequality isolates the scalar concavity step of quadratic rounding."
+  - title: "General Arithmetic Circuit Lower Bounds for the Nisan-Wigderson Polynomial"
+    authors: ["Zetong Zhu", "Jiankang Ren"]
+    id: "https://arxiv.org/abs/2612.29936v1"
+    type: paper
+    location: "Lemmas 3.5 and 3.6"
+    relationship: background
+    note: "Information sets motivate the recognition example in manuscript B."
+related_formalizations:
+  - id: "https://github.com/openai/math/blob/main/lean/docs/379.md"
+    relationship: independent
+    note: "No code or proof dependency on the upstream development."
+status:
+  scope: >-
+    The 27 PriceBarrier theorem names in comparator.json are the claims submitted
+    for comparison. Each is described in README.md. Challenge and Solution use
+    the same public names in separate modules and both contain complete proofs.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.36.0, Lake comparator routines, six local checker invocations and Python exact checks"
+      prompting_notes: "The author specified the problems and requested proof development, adversarial checks and packaging."
+  notes: >-
+    Haozun Huang led problem design and assumes responsibility for the release.
+    The agent assisted with derivations, manuscript drafting and editing, generated
+    Lean declarations and proofs, implemented tests and prepared documentation.
+    Some proofs share text across the two modules.
+fidelity:
+  divergences: >-
+    Shell identities use integral Gram entries with cleared denominators. The hub
+    inequalities take scalar premises over ordered rings. The split statements
+    concern finite nonnegative integer weights. The orbit maps operate on integer
+    coordinates. No theorem here derives the Fourier or Gaussian estimates, the
+    full simultaneous signing result, probabilistic density, or circuit bounds.
+review:
+  status: unchecked
+  notes: >-
+    Local statement comparison, axiom checks and checker outputs are recorded in
+    run.log. No separate human or registry review is claimed. Priority is unknown.
+alignment:
+  namespace: PriceBarrier
+  statements:
+    - source: "Paper A, Lemma 5.1"
+      lean: "PriceBarrier.boundedZeroPartition"
+      module: Solution
+      status: proved
+      note: "List permutation preserves labels and repeated charges."
+    - source: "Paper A, Lemma 3.1, fixed-size perturbation"
+      lean: "PriceBarrier.fixedShell"
+      module: Solution
+      status: proved
+      note: "Integral Gram identity under the stated exchange symmetry."
+    - source: "Paper B, Theorem C, tag action"
+      lean: "PriceBarrier.tagAffineImage"
+      module: Solution
+      status: proved
+      note: "The affine image on one tag, with inverse and linearity proved separately."
+    - source: "Paper B, Theorem D, shear action"
+      lean: "PriceBarrier.shearAffineImage"
+      module: Solution
+      status: proved
+      note: "Columnwise action over the integers."
+    - source: "Paper B, Section 5.2, private columns"
+      lean: "PriceBarrier.privateColumns"
+      module: Solution
+      status: proved
+      note: "Recovery of row coefficients given private columns and an empty column."

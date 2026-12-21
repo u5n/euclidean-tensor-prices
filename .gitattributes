@@ -1,0 +1,3 @@
+# Preserve the checksummed release byte for byte on all platforms.
+* -text
+*.pdf binary

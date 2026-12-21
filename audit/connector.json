@@ -1,0 +1,30 @@
+{
+  "source": "GitHub connector fetch_file, main branch",
+  "checked_utc": "2026-12-21T22:06Z",
+  "records": [
+    {
+      "repository_full_name": "openai/math",
+      "path": "lean/docs/379.md",
+      "blob": "b1a856319056d10c922672e8dda0bb924355aaa4",
+      "error": false
+    },
+    {
+      "repository_full_name": "openai/math",
+      "path": "lean/docs/378.md",
+      "blob": "223bbe187394bffca8a2c7ba1656538bfba26e3b",
+      "error": false
+    },
+    {
+      "repository_full_name": "anthropics/formal-math",
+      "path": "vp-vnp/README.md",
+      "blob": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b",
+      "error": false
+    },
+    {
+      "repository_full_name": "danielweis/list-distinctness-circuits",
+      "path": "README.md",
+      "blob": "bdc78bfeddc7feb87e36969c15044103d37a733d",
+      "error": false
+    }
+  ]
+}

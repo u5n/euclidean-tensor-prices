@@ -1,0 +1,53 @@
+2026-12-21T22:08:53+00:00   Python 3.13.18   python -B check.py
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+✔ [2/7] Built Solution (2.8s)
+✔ [5/7] Built Challenge (3.0s)
+Build completed successfully (7 jobs).
+info: price_barriers: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+Challenge export 17776182 bytes SHA256 91024c7ff013bde13309477030a54e119361027733e2e02d0247e45058a7188c
+Solution export 17577666 bytes SHA256 03075d809b67d3d59528f6dfaa458d488f86cab423347b925b63d5d1032c915d
+Lake.Check.compareAt passed for 27 targets and the kernel primitives.
+Lake.Check.checkAxioms passed on both proof closures.
+'PriceBarrier.twoViewCriterion' does not depend on any axioms
+'PriceBarrier.overlap' does not depend on any axioms
+'PriceBarrier.taggedLift' does not depend on any axioms
+'PriceBarrier.liftObstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.boundaryRigidity' depends on axioms: [Quot.sound]
+'PriceBarrier.splitSubmodular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.minority_le_star' depends on axioms: [propext]
+'PriceBarrier.star_tight_iff' depends on axioms: [propext, Quot.sound]
+'PriceBarrier.boundedZeroPartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.roundingEndpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.hubCoercivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.paidBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.quadraticBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.tagRoundTrip' depends on axioms: [propext, Quot.sound]
+'PriceBarrier.tagLinear' depends on axioms: [propext, Quot.sound]
+'PriceBarrier.tagAffineImage' depends on axioms: [propext, Quot.sound]
+'PriceBarrier.binaryJointBoundary' does not depend on any axioms
+'PriceBarrier.disjointExpansion' depends on axioms: [propext, Quot.sound]
+'PriceBarrier.evalLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.shearLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.shearInverse' depends on axioms: [propext, Quot.sound]
+'PriceBarrier.shearAffineImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.shellMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.shellPairMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.fixedShell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.roundingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PriceBarrier.privateColumns' depends on axioms: [propext, Quot.sound]
+leanchecker PASS
+leanchecker-paranoid PASS
+checked 3515 declarations
+lean4lean PASS
+nanoda_bin PASS
+con-leche: accepted 3514 declarations (--verified)
+con-leche: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche PASS
+con-ron: accepted 3514 declarations (--verified)
+con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron PASS
+PASS. Local comparison and replays only.
+Exit 0   31.384 s

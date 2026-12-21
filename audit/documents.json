@@ -1,0 +1,86 @@
+[
+  {
+    "source": "https://raw.githubusercontent.com/openai/math/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf",
+    "pages": 86,
+    "sha256": "7800f8d812fefb03a080baf10662fa905cb932aaa3da94c8897eb8477fc385e5",
+    "file_time_utc": "2026-12-21T19:55:31+00:00"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/openai/math/main/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026/paper.pdf",
+    "pages": 21,
+    "sha256": "5fb87fe08aba63af8258ae71d8105b6a26c94dd8fec1fe57a45e68e6303edb99",
+    "file_time_utc": "2026-12-21T19:55:57+00:00"
+  },
+  {
+    "source": "https://raw.githubusercontent.com/openai/math/main/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026/paper.pdf",
+    "pages": 80,
+    "sha256": "a7bab8a78dfe73c3f59f190d7c6cc289c30c6340e06afaa5514621f88e62be01",
+    "file_time_utc": "2026-12-21T19:55:57+00:00"
+  },
+  {
+    "source": "https://arxiv.org/pdf/2611.38525v3",
+    "pages": 160,
+    "sha256": "dbc53915b333e4c2ba8bc45d7ba3105b0a2acdb0eb8974955b04b2f41cc8fe03",
+    "file_time_utc": "2026-12-21T19:55:30+00:00"
+  },
+  {
+    "source": "https://arxiv.org/pdf/2612.00720v6",
+    "pages": 150,
+    "sha256": "c489d3e097b5f72ee558961ee5b80f386f24ed6228472231732e8b3614ff878e",
+    "file_time_utc": "2026-12-21T19:56:00+00:00"
+  },
+  {
+    "source": "https://arxiv.org/pdf/2612.29936v1",
+    "pages": 22,
+    "sha256": "0ea8d6576f5e00eaeab3e05f80ce88cff743ac598f9e3a448e8de03e1e901ef3",
+    "file_time_utc": "2026-12-21T19:56:00+00:00"
+  },
+  {
+    "source": "https://arxiv.org/pdf/2611.30887",
+    "pages": 23,
+    "sha256": "87562820407e65a77172f6a4fb6c4944c9fb97ec720ef54c258d37a33b80db5c",
+    "file_time_utc": "2026-12-21T19:56:00+00:00"
+  },
+  {
+    "source": "https://arxiv.org/pdf/2602.11975",
+    "pages": 47,
+    "sha256": "33e386787b2d04aa3e2391309e5a92f1d3ecac929bab23fb350dff758e6c6f08",
+    "file_time_utc": "2026-12-21T20:21:41+00:00"
+  },
+  {
+    "source": "https://arxiv.org/pdf/2612.30968",
+    "pages": 32,
+    "sha256": "26de6cbf1712fd94ed691018751207a298198080b285daf81b7fc7d910abd0f7",
+    "file_time_utc": "2026-12-21T20:02:23+00:00"
+  },
+  {
+    "source": "https://hexagonmath.org/pdf/2612.02579v1",
+    "pages": 49,
+    "sha256": "8f386ea0b873ccaaeefe40fe8e82c2061250bee0eda93f0b9eaa637cb2a050f0",
+    "file_time_utc": "2026-12-21T19:58:07+00:00"
+  },
+  {
+    "source": "https://hexagonmath.org/pdf/2612.01884v2",
+    "pages": 10,
+    "sha256": "eb936dcf8522524ddc24bb421e1100def5da2a23b57334f884526a10717afd8b",
+    "file_time_utc": "2026-12-21T19:58:07+00:00"
+  },
+  {
+    "source": "https://hexagonmath.org/pdf/2612.03435v1",
+    "pages": 38,
+    "sha256": "8b5bd36dcb1e603d61754b21aecce5f52a0d26f2bed640484ad4dd32f1076000",
+    "file_time_utc": "2026-12-21T19:58:07+00:00"
+  },
+  {
+    "source": "https://hexagonmath.org/pdf/2612.03187v1",
+    "pages": 58,
+    "sha256": "2c85db4d142c8110b63f07990d9e4e0c5f51cdf6cd2cb32d7aa13aaff33fbdd9",
+    "file_time_utc": "2026-12-21T19:58:07+00:00"
+  },
+  {
+    "source": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol264-ccc2023/LIPIcs.CCC.2023.16/LIPIcs.CCC.2023.16.pdf",
+    "pages": 23,
+    "sha256": "cc43e38a47580aee2d9f316c15902a76acbe127d254b6d53b3f31ea3bdfe13c3",
+    "file_time_utc": "2026-12-21T20:00:49+00:00"
+  }
+]

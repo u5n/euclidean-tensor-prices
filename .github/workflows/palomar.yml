@@ -1,0 +1,22 @@
+name: Palomar mechanical preflight
+on:
+  workflow_dispatch:
+    inputs:
+      relationship:
+        description: "Relationship of the person requesting verification to the formalization"
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@d066dabad07f4926a9cc6e51c0a69424d3305af0
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: d066dabad07f4926a9cc6e51c0a69424d3305af0
+      request_id: priceaudit01
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: >-
+        {"project_path":"04_lean","formalization_metadata_path":"04_lean/formalization.yaml","comparator_config_path":"04_lean/comparator.json","authorization_relationship":${{ toJSON(inputs.relationship) }}}

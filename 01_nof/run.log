@@ -1,0 +1,28 @@
+2026-12-21T22:09:34+00:00   Python 3.13.18   python -B check.py
+GF(4) d=4: 16 words, 10 cut tests, 256 inputs x 6 protocols
+GF(8) d=6: 512 words, 41 cut tests, 262144 inputs x 15 protocols
+planar median and centroid identities: 1323 exact checks, nonconcurrent example passed
+indicator and signed lifts: all 256 three-bit tables, 2048 entries
+exact minimum cut rank histogram for all four-bit tables: [(0, 1), (1, 513), (2, 15558), (3, 49464)]
+monotone intersection over F2: m=1..8
+two independent equality tests and their conjunction: m=1..4
+formal determinant coefficients: orders 2..7, moduli 2..14
+tag equivalence: 8 alphabet sizes, integer inverses, affine encodings, binary joint stabilizer, q=2 lower bound
+explicit 4 x 4 x 4 witness=0xdda1494c73cf256d one-bit-prefix capacities=[[2, 5, 6], [1, 5, 6], [1, 6, 4]], exact costs G=2 H=3, trit comparisons=1728
+monotone coding: 256 three-bit cores, 9-bit cube, 589824 edges per table family
+circuit shear m=1 row cases=4 maximum coefficient=1
+circuit shear m=2 row cases=16 maximum coefficient=2
+circuit shear m=3 row cases=256 maximum coefficient=4
+circuit shear m=4 row cases=192 maximum coefficient=5
+circuit shear m=5 row cases=192 maximum coefficient=7
+all 168 increasing four-bit cores verified as increasing six-bit extensions
+joint primitive single-bit cuts: 60672/65536 four-bit functions
+integral tests N=6 samples=256 outcomes (0 means primitive)=[(0, 5374), (2, 2)]
+integral tests N=8 samples=64 outcomes (0 means primitive)=[(0, 5888)]
+negative control: determinant 3 succeeds over Q and F2, fails over F3
+binary [8,4,4] witness, 93 augmented submatrices including all three-bit sets
+GF(8) five-block witness: all 526 sets inside two blocks, injective opposite views
+all 65536 short hidden-word maps, row laws for 0/1/2 hidden pins, total collision pairs=[21904, 24576, 0]
+N=14 witness seed=1, support=246, hidden set size=5, rows through size 4=19321, minimum private count on top layer=3, top-layer cuts visited including restarts=1319
+PASS. Finite tests only. See barriers.md, orbits.md, density.md and wide.md for proofs.
+Exit 0   7.675 s

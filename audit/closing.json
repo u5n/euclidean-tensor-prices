@@ -1,0 +1,1575 @@
+{
+  "start_utc": "2026-12-21T20:24:58+00:00",
+  "end_utc": "2026-12-21T20:26:46+00:00",
+  "checks": [
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22tensor+price%22&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:24:58+00:00",
+      "status": "error",
+      "reason": "HTTPSConnectionPool(host='api.datacite.org', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22cylinder+intersection%22+OR+%22number-on-forehead%22&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:25:32+00:00",
+      "status": "error",
+      "reason": "HTTPSConnectionPool(host='api.datacite.org', port=443): Read timed out. (read timeout=15)"
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22tensor+geometry%22+OR+%22arithmetic+circuit+lower+bounds%22&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:26:07+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:26 GMT",
+      "sha256": "7c947472d99e80dced48d842c4c4e6c3a7bb033798f0ebaa119a09d07e5b3508",
+      "status": "parsed",
+      "total": 827,
+      "hits": [
+        [
+          "10.5281/zenodo.25499421",
+          "Hurwitz zeta values at rational arguments and the strong Chowla–Milnor conjecture"
+        ],
+        [
+          "10.5281/zenodo.25499422",
+          "Hurwitz zeta values at rational arguments and the strong Chowla–Milnor conjecture"
+        ],
+        [
+          "10.5281/zenodo.25498532",
+          "The Generalized Signed Catalan Equation over the Eisenstein Integers: Classification via Arithmetic Tensor Geometry and Lean 4 Formalization"
+        ],
+        [
+          "10.5281/zenodo.25498533",
+          "The Generalized Signed Catalan Equation over the Eisenstein Integers: Classification via Arithmetic Tensor Geometry and Lean 4 Formalization"
+        ],
+        [
+          "10.5281/zenodo.25494815",
+          "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy"
+        ],
+        [
+          "10.5281/zenodo.25491927",
+          "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy"
+        ],
+        [
+          "10.5281/zenodo.25491928",
+          "Spectral Resolution and a Variational Principle for Synthetic Arithmetic Intersection Energy"
+        ],
+        [
+          "10.5281/zenodo.25489417",
+          "Prelocal OT–GKSL and Emergent Gravity — A Comparative Review of 67 Studies"
+        ],
+        [
+          "10.5281/zenodo.25489418",
+          "Prelocal OT–GKSL and Emergent Gravity — A Comparative Review of 67 Studies"
+        ],
+        [
+          "10.5281/zenodo.25488877",
+          "Short-Period Estimates and a Long-Period Remainder in a Zero-Free Region Problem for the Riemann Zeta Function"
+        ],
+        [
+          "10.5281/zenodo.25488915",
+          "Bridgehead A GL(2) bridge with Smith normal forms, arithmetic transport, and Frobenius path certificates"
+        ],
+        [
+          "10.5281/zenodo.25488916",
+          "Bridgehead A GL(2) bridge with Smith normal forms, arithmetic transport, and Frobenius path certificates"
+        ],
+        [
+          "10.5281/zenodo.25488867",
+          "Bridgehead PIHR, Langlands and Arithmetic Tensor Geometry: Exact Interfaces, Certificates and Modular Obstructions"
+        ],
+        [
+          "10.5281/zenodo.25488868",
+          "Bridgehead PIHR, Langlands and Arithmetic Tensor Geometry: Exact Interfaces, Certificates and Modular Obstructions"
+        ],
+        [
+          "10.5281/zenodo.25481085",
+          "Determinant bounds and exact joint polynomial readings in arithmetic tensor geometry"
+        ],
+        [
+          "10.5281/zenodo.25481086",
+          "Determinant bounds and exact joint polynomial readings in arithmetic tensor geometry"
+        ],
+        [
+          "10.5281/zenodo.25481057",
+          "Metric bounds for arithmetic tensor geometry through Gaussian chaining"
+        ],
+        [
+          "10.5281/zenodo.25481058",
+          "Metric bounds for arithmetic tensor geometry through Gaussian chaining"
+        ],
+        [
+          "10.5281/zenodo.25480225",
+          "Modular tensor crossings with intermediate observations"
+        ],
+        [
+          "10.5281/zenodo.25480226",
+          "Modular tensor crossings with intermediate observations"
+        ],
+        [
+          "10.5281/zenodo.25471641",
+          "The Integers We Thought We Knew: Arithmetic Tensor Geometry through the Proofs of Alpöge and OpenAI"
+        ],
+        [
+          "10.5281/zenodo.25470870",
+          "Math: LLM-Assisted Mathematical Preprints and Lean 4 Formalizations"
+        ],
+        [
+          "10.5281/zenodo.25470534",
+          "Shared-Point Rank Obstructions for Joint Kakeya Directions over Composite Moduli"
+        ],
+        [
+          "10.5281/zenodo.25470533",
+          "Shared-Point Rank Obstructions for Joint Kakeya Directions over Composite Moduli"
+        ],
+        [
+          "10.5281/zenodo.25470376",
+          "Exact and Fault-Tolerant Realization of Paired Reversible Dynamics"
+        ],
+        [
+          "10.5281/zenodo.25470377",
+          "Exact and Fault-Tolerant Realization of Paired Reversible Dynamics"
+        ],
+        [
+          "10.5281/zenodo.25470247",
+          "Coherent Return with Shared Winding in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25470244",
+          "Coherent Return with Shared Winding in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25470074",
+          "The Cost of Reusable Winding Records in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25470075",
+          "The Cost of Reusable Winding Records in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25469865",
+          "Coherent Relay Costs in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25469866",
+          "Coherent Relay Costs in Dynamical Arithmetic Tensor Geometry"
+        ],
+        [
+          "10.5281/zenodo.25469004",
+          "Crofton Tensor Geometry: Hyperbolic Phase Shifts, Cut-Capacity Cones, and Modulo-p^q Slice-Rank Rigidity in Lean 4"
+        ],
+        [
+          "10.5281/zenodo.25465942",
+          "Math: LLM-Assisted Mathematical Preprints and Lean 4 Formalizations"
+        ],
+        [
+          "10.5281/zenodo.25465758",
+          "Math: LLM-Assisted Mathematical Preprints and Lean 4 Formalizations"
+        ],
+        [
+          "10.5281/zenodo.25465759",
+          "Math: LLM-Assisted Mathematical Preprints and Lean 4 Formalizations"
+        ],
+        [
+          "10.5281/zenodo.25465306",
+          "Completed arithmetic tensor geometry and rigidity of cyclotomic completions"
+        ],
+        [
+          "10.5281/zenodo.25465305",
+          "Completed arithmetic tensor geometry and rigidity of cyclotomic completions"
+        ],
+        [
+          "10.5281/zenodo.25458406",
+          "The Integral Mumford-Tate Conjecture Holds Across All Primes; Arithmetic Brauer Groups Are Finite"
+        ],
+        [
+          "10.5281/zenodo.25458407",
+          "The Integral Mumford-Tate Conjecture Holds Across All Primes; Arithmetic Brauer Groups Are Finite"
+        ],
+        [
+          "10.5281/zenodo.25456551",
+          "Crofton Tensor Geometry: Hyperbolic Phase Shifts, Cut-Capacity Cones, and Modulo-p^q Slice-Rank Rigidity in Lean 4"
+        ],
+        [
+          "10.5281/zenodo.25455189",
+          "A Source-Audited Production-Track CAMB/Cobaya Stress Test of a Frozen Einstein-Locked GKSL Late-Growth Branch: R8B Planck-Lensing Post-Processing and R9A/R9C Full Lensing MCMC"
+        ],
+        [
+          "10.5281/zenodo.25452753",
+          "Foundations II: Emergent Spacetime and Cosmic Expansion from Prelocal OT–GKSL Dynamics — Einstein, Dirac and Yang–Mills Recovery — Geometric Descent Theorems Verified in Lean 4 (Source Code ZIP Included) — Galactic and Cosmological Tests (BAO, Planck, DESI, DES)"
+        ],
+        [
+          "10.5281/zenodo.25447434",
+          "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees"
+        ],
+        [
+          "10.5281/zenodo.25447436",
+          "The cost of sharing a bit: mean width, the Held–Karp bound and spanning trees"
+        ],
+        [
+          "10.5281/zenodo.25445379",
+          "Characteristic-2 Genus-2 Hyperelliptic Curve Jacobian & ATG L_2 Database"
+        ],
+        [
+          "10.5281/zenodo.25445232",
+          "The Cost of Coherent Quantum Transport Through a Relay"
+        ],
+        [
+          "10.5281/zenodo.25445233",
+          "The Cost of Coherent Quantum Transport Through a Relay"
+        ],
+        [
+          "10.5281/zenodo.25444992",
+          "Characteristic-2 Genus-2 Hyperelliptic Curve Jacobian & ATG L_2 Database"
+        ],
+        [
+          "10.5281/zenodo.25444991",
+          "Characteristic-2 Genus-2 Hyperelliptic Curve Jacobian & ATG L_2 Database"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22two-hub%22+AND+%28tensor+OR+circuit%29&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:26:27+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:28 GMT",
+      "sha256": "b38dd4c0ae6d15615bc8a8232a90f384c16ab1c9b324d449b835cdef5474194f",
+      "status": "parsed",
+      "total": 7,
+      "hits": [
+        [
+          "10.5281/zenodo.25471234",
+          "Verification Suite and Pure Lean 4 Formalization for \"Hermite Tapers and Cauchy–Schur Smith Forms for Boolean Tensor Contraction\""
+        ],
+        [
+          "10.5281/zenodo.25442580",
+          "Verification Suite and Pure Lean 4 Formalization for \"Hermite Tapers and Cauchy–Schur Smith Forms for Boolean Tensor Contraction\""
+        ],
+        [
+          "10.5281/zenodo.25442572",
+          "Verification Suite and Lean 4 Certificates for \"Rank Costs of the Tensor Swap and Its Secant Loci\""
+        ],
+        [
+          "10.5281/zenodo.24977837",
+          "Verification Suite and Pure Lean 4 Formalization for \"Hermite Tapers and Cauchy–Schur Smith Forms for Boolean Tensor Contraction\""
+        ],
+        [
+          "10.5281/zenodo.24802929",
+          "The character-sum BEST census of semitone-trichord cycles"
+        ],
+        [
+          "10.5281/zenodo.24647523",
+          "Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds"
+        ],
+        [
+          "10.5281/zenodo.24647522",
+          "Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22grid%22+AND+%22balanced+cuts%22&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:26:29+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:33 GMT",
+      "sha256": "04de28626098ef38294988c773d99af65ae22cbfa7842c5faa7d215feda2e7ca",
+      "status": "parsed",
+      "total": 9,
+      "hits": [
+        [
+          "10.5281/zenodo.25226356",
+          "Branching Program Hierarchy (OBDD < FBDD < 2-BP), Borodin-Cook Element Distinctness Time-Space Tradeoffs, and Ajtai-BSSV Paley-17 Rigid Quadratic Forms"
+        ],
+        [
+          "10.5281/zenodo.25226357",
+          "Branching Program Hierarchy (OBDD < FBDD < 2-BP), Borodin-Cook Element Distinctness Time-Space Tradeoffs, and Ajtai-BSSV Paley-17 Rigid Quadratic Forms"
+        ],
+        [
+          "10.5281/zenodo.24648120",
+          "Constructive Graph State-Sum, Isoperimetric, and Dyadic-Placement Certificates for Separating Valiant's Algebraic Hierarchy"
+        ],
+        [
+          "10.5281/zenodo.24648121",
+          "Constructive Graph State-Sum, Isoperimetric, and Dyadic-Placement Certificates for Separating Valiant's Algebraic Hierarchy"
+        ],
+        [
+          "10.5281/zenodo.24647523",
+          "Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds"
+        ],
+        [
+          "10.5281/zenodo.24647522",
+          "Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds"
+        ],
+        [
+          "10.5281/zenodo.24054931",
+          "One-Tape Threshold Transfer and Restricted Branching-Program Lower Bounds for Exponential-Threshold MCSP"
+        ],
+        [
+          "10.5281/zenodo.24054924",
+          "One-Tape Threshold Transfer and Restricted Branching-Program Lower Bounds for Exponential-Threshold MCSP"
+        ],
+        [
+          "10.5281/zenodo.24054923",
+          "One-Tape Threshold Transfer and Restricted Branching-Program Lower Bounds for Exponential-Threshold MCSP"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22cylinder+intersections%22+AND+tensor&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:26:34+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:35 GMT",
+      "sha256": "f2af886dc48875aea6b218c987355b45187c6763af10f4f1b7a11fd46f61fbaa",
+      "status": "parsed",
+      "total": 3,
+      "hits": [
+        [
+          "10.5281/zenodo.25460191",
+          "Post \\(P\\) vs \\(NP\\) and the Church-Turing Limit: 100 New Conjectures Across All 29 Branches and 94 Sub-Branches of Computer Science Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(1)."
+        ],
+        [
+          "10.5281/zenodo.25455208",
+          "Post \\(P\\) vs \\(NP\\) and the Church-Turing Limit: 100 New Conjectures Across All 29 Branches and 94 Sub-Branches of Computer Science Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(1)."
+        ],
+        [
+          "10.5281/zenodo.25455207",
+          "Post \\(P\\) vs \\(NP\\) and the Church-Turing Limit: 100 New Conjectures Across All 29 Branches and 94 Sub-Branches of Computer Science Via the Hamzah Equation, Formally Verified in Lean 4 with Zero sorry Statements.(1)."
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois?prefix=10.5281&query=%22tensor+price%22+AND+NOF&page%5Bsize%5D=50&sort=-created",
+      "time_utc": "2026-12-21T20:26:38+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:38 GMT",
+      "sha256": "482d3d811281f07272c33343747f8dcf51dfb21066da40ae549486ba44ec354f",
+      "status": "parsed",
+      "total": 0,
+      "hits": []
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.25337853",
+      "time_utc": "2026-12-21T20:26:39+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:40 GMT",
+      "sha256": "e9294b2942c8340799ff1b6ad2b1b23ce1a0bc4f828d1d76812a1b489276d643",
+      "status": "parsed",
+      "total": 1,
+      "hits": [
+        [
+          "10.5281/zenodo.25337853",
+          "Geometric Frustration in Two-Dimensional Tensor Price Geometry"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.25408854",
+      "time_utc": "2026-12-21T20:26:41+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:42 GMT",
+      "sha256": "03a55ca63be5a644c1508de1723bc049cf37c2b0f87276fc8663bb17c35ab075",
+      "status": "parsed",
+      "total": 1,
+      "hits": [
+        [
+          "10.5281/zenodo.25408854",
+          "Arithmetic circuit lower bounds for the square cluster state in Gaussian norm"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.24647523",
+      "time_utc": "2026-12-21T20:26:43+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:43 GMT",
+      "sha256": "b56145dcd71480b2beb867fd9aa358358265ba9ae4e3554cc50923d6edaa81f0",
+      "status": "parsed",
+      "total": 1,
+      "hits": [
+        [
+          "10.5281/zenodo.24647523",
+          "Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds"
+        ]
+      ]
+    },
+    {
+      "channel": "DataCite",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.24837069",
+      "time_utc": "2026-12-21T20:26:44+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:26:45 GMT",
+      "sha256": "12c29f4dbfb5dc7c54538e965ecc104e534ef710d8f76ce01b2128e4dd6d9a6f",
+      "status": "parsed",
+      "total": 1,
+      "hits": [
+        [
+          "10.5281/zenodo.24837069",
+          "Paper IV: Multiparty Number-on-Forehead Separator Rigidity, Low-Degree Algebraic Collapse, and Hybrid Gate-Elimination Obstructions in Lean 4"
+        ]
+      ]
+    },
+    {
+      "channel": "Zenodo",
+      "url": "https://zenodo.org/api/records/25337853",
+      "time_utc": "2026-12-21T20:24:58+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:10 GMT",
+      "sha256": "d767b8b2ea346c364e5a70cb2c53fa9089bd9db541c1b79c083f2304c8e5ef4f",
+      "status": "parsed",
+      "record": 25337854,
+      "title": "Geometric Frustration in Two-Dimensional Tensor Price Geometry",
+      "modified": "2026-12-18T07:10:55.815713+00:00",
+      "doi": "10.5281/zenodo.25337854"
+    },
+    {
+      "channel": "Zenodo",
+      "url": "https://zenodo.org/api/records/25408854",
+      "time_utc": "2026-12-21T20:25:11+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:12 GMT",
+      "sha256": "fd4361eb0500a547a5a5fe1767250edf7e24271c202ac18defb045d746684058",
+      "status": "parsed",
+      "record": 25408854,
+      "title": "Arithmetic circuit lower bounds for the square cluster state in Gaussian norm",
+      "modified": "2026-12-19T08:08:37.270845+00:00",
+      "doi": "10.5281/zenodo.25408854"
+    },
+    {
+      "channel": "Zenodo",
+      "url": "https://zenodo.org/api/records/24647523",
+      "time_utc": "2026-12-21T20:25:13+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:17 GMT",
+      "sha256": "0e39f8fc28ece1828914a52413c15697fd5f7b1d79fdf065d734c0979d68b24b",
+      "status": "parsed",
+      "record": 24647523,
+      "title": "Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds",
+      "modified": "2026-11-29T08:51:49.882493+00:00",
+      "doi": "10.5281/zenodo.24647523"
+    },
+    {
+      "channel": "Zenodo",
+      "url": "https://zenodo.org/api/records/24837069",
+      "time_utc": "2026-12-21T20:25:18+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:33 GMT",
+      "sha256": "07031a216e6bfdae3a0ba3a591edfea842a675342f1f4e83f86146138638202a",
+      "status": "parsed",
+      "record": 24837069,
+      "title": "Paper IV: Multiparty Number-on-Forehead Separator Rigidity, Low-Degree Algebraic Collapse, and Hybrid Gate-Elimination Obstructions in Lean 4",
+      "modified": "2026-12-04T15:42:23.529849+00:00",
+      "doi": "10.5281/zenodo.24837069"
+    },
+    {
+      "channel": "OpenAIRE",
+      "url": "https://api.openaire.eu/search/publications?title=tensor+price&size=35&format=json",
+      "time_utc": "2026-12-21T20:24:58+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:24:59 GMT",
+      "sha256": "8b47e1fe2e4bdfb2ce8077f012b45c67f557bb6e183b33589fbeeb41c569c65e",
+      "status": "parsed",
+      "total": 66,
+      "hits": [
+        "Predict the Price in Stock Market Based on Heuristic Search Techniques Using Tensor Representation",
+        "Topological Void Mapping in Actuarial Science: Pricing Systemic Cyber-Contagion via Dirichlet Boundary Conditions and Fibrated Tensor Spaces",
+        "Bitcoin Price Prediction in a Distributed Environment Using a Tensor Processing Unit: A Comparison With a CPU-Based Model",
+        "Tensor regression for short-term mean Korean Stock Price Index (KOSPI) prediction",
+        "Tensor representation in high-frequency financial data for price change prediction",
+        "The Price–Omnidor Backreaction Tensor",
+        "Full grid solution for multi-asset options pricing with tensor networks",
+        "The Chosen Tensor, Priced: Einstein's 1915 Field Equation, Its Matched Coupling, and the 43 Arcseconds It Returns",
+        "Low-Rank Tensor Approximation for Chebyshev Interpolation in Parametric Option Pricing",
+        "Joint Tensor Expectile Regression for Electricity Day-Ahead Price Curves",
+        "Arbitrage-Free Option Price Surfaces via Chebyshev Tensor Bases and a Hamiltonian Fog Post-Fit",
+        "Classical Tensor Network and Quantum Fourier Transform Approaches for Large-Scale Carr-Madan Option Pricing",
+        "Arbitrage Impact on the Relationship Between XRP Price and Correlation Tensor Spectra of Transaction Networks",
+        "Tensor train representations of Greeks for Fourier-based pricing of multi-asset options",
+        "Panel Coupled Matrix-Tensor Clustering Model with Applications to Asset Pricing",
+        "Dynamic relationship between XRP price and correlation tensor spectra of the transaction network",
+        "Time series generation for option pricing on quantum computers using tensor network",
+        "Dynamic Relationship between the Xrp Price and Correlation Tensor Spectra of Transaction Networks",
+        "Boosting Binomial Exotic Option Pricing with Tensor Networks",
+        "Quantum-Inspired Tensor Neural Networks for Option Pricing",
+        "Stock prices prediction via tensor decomposition and links forecast",
+        "Tensor Factors to Monitor the Co-Movement of Equity Prices",
+        "3D Tensor-based Deep Learning Models for Predicting Option Price",
+        "Learning Parameter Dependence for Fourier-Based Option Pricing with Tensor Trains",
+        "A highly efficient tensor network algorithm for multi-asset Fourier options pricing",
+        "STN-GPR: A Singularity Tensor Network Framework for Efficient Option Pricing",
+        "A tensor based price evaluation approach for the used mobile phone recycling",
+        "Experiments in Transdimensional, Sympathetic Price Programming Using Pre-Numeric Quasi Quanta of an Infinity Tensor Portal",
+        "A Multiscale Electricity Price Forecasting Model Based on Tensor Fusion and Deep Learning",
+        "R. W. Allmendinger, N. Cardozo &amp; D. M. Fisher 2011. Structural Geology Algorithms: Vectors and Tensors. xii + 289 pp. Cambridge University Press. Price £65.00, US$99.00 (HB); £30.00, US$50.00 (PB). ISBN 9781107012004 (HB); 9781107401389 (PB).",
+        "Predicting Stock Price in Python Using Tensor Flow and Keras",
+        "(W. A.) Wooster. Tensors and group theory for the physical properties of crystals. Oxford (Clarendon Press), 1973. 344 pp., 141 figs. Price £7.00.",
+        "Pricing model for path-dependent American options using tensors",
+        "Analyzing the behavior dynamics of grain price indexes using Tucker tensor decomposition and spatio-temporal trajectories",
+        "Pricing high-dimensional Bermudan options with hierarchical tensor formats"
+      ]
+    },
+    {
+      "channel": "OpenAIRE",
+      "url": "https://api.openaire.eu/search/publications?title=number+on+forehead&size=35&format=json",
+      "time_utc": "2026-12-21T20:25:01+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:02 GMT",
+      "sha256": "edcc1b6ae1825e25db9a7fc760710b2287741ccc8ac8f0e01b829e6abc3d74e3",
+      "status": "parsed",
+      "total": 20,
+      "hits": [
+        "II. An essay concerning Giants. Occasioned by some further remarks on the large Humane Os Frontis, or Forehead-bone, mentioned in the Philosophical Transactions of February 1684/85, Number 168",
+        "Hellinger volume and number-on-the-forehead communication complexity",
+        "A Numbers-on-Foreheads Game",
+        "On the Power of Multiplexing in Number-on-the-Forehead Protocols",
+        "Number on the Forehead Protocols yielding dense Ruzsa–Szemerédi graphs and hypergraphs",
+        "Number-On-Forehead Communication Complexity of Data Clustering with Sunflowers",
+        "Explicit Separations between Randomized and Deterministic Number-on-Forehead Communication",
+        "Exponential Separation of Quantum and Classical One-Way Numbers-on-Forehead Communication",
+        "Numbers on Foreheads",
+        "Quantum versus Classical Separation in Simultaneous Number-on-Forehead Communication",
+        "Algorithmic Number On the Forehead Protocols Yielding Dense Ruzsa-Szemerédi Graphs and Hypergraphs",
+        "Randomized Lifting for One-Way Number-on-Forehead Communication",
+        "Exponential Quantum Advantage in Numbers-on-Forehead Communication",
+        "Deterministic Lifting Theorems for One-Way Number-on-Forehead Communication",
+        "Persistent Individual Differences in the Bacterial Flora of the Skin of the Forehead: Numbers of Propionibacteria",
+        "Disjointness Is Hard in the Multi-party Number-on-the-Forehead Model",
+        "Matrix Multiplication and Number On the Forehead Communication",
+        "Leakage-Resilient Extractors against Number-on-Forehead Protocols",
+        "Paper IV: Multiparty Number-on-Forehead Separator Rigidity, Low-Degree Algebraic Collapse, and Hybrid Gate-Elimination Obstructions in Lean 4",
+        "Fixed-function direct sum fails in number-on-forehead communication"
+      ]
+    },
+    {
+      "channel": "OpenAIRE",
+      "url": "https://api.openaire.eu/search/publications?title=arithmetic+circuit+lower+bounds&size=35&format=json",
+      "time_utc": "2026-12-21T20:25:05+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:05 GMT",
+      "sha256": "5bc773d0ee539974e38640ec01460ecfbeb4004e3e90454905668e669a2cf9bb",
+      "status": "parsed",
+      "total": 56,
+      "hits": [
+        "Arithmetic circuit lower bounds from sumset expansion",
+        "Bornes infe'rieures et supe'rieures dans les circuits arithme'tiques. (Upper and lower bounds for arithmetic circuits).",
+        "Lower bounds for small depth arithmetic and Boolean circuits. (חסמים תחתונים למעגלים אריתמטים ובוליאנים מעומק חסום.).",
+        "An exponential lower bound for homogeneous depth four arithmetic circuits with bounded bottom fanin.",
+        "A Formalization of Kannan’s Circuit Lower Bound in Bounded Arithmetic",
+        "An Almost Quadratic Lower Bound for Syntactically Multilinear Arithmetic Circuits.",
+        "An Almost Cubic Lower Bound for Depth Three Arithmetic Circuits",
+        "Low-Depth Arithmetic Circuit Lower Bounds: Bypassing Set-Multilinearization.",
+        "Recent Progress on Arithmetic Circuit Lower Bounds.",
+        "Exponential Lower Bounds for Depth Arithmetic Circuits in Algebras of Functions over Finite Fields",
+        "A Super-Quadratic Lower Bound for Depth Four Arithmetic Circuits.",
+        "Upper and lower bounds for arithmetic circuits",
+        "Number-Theoretic Compilation of Many-Body Quantum Phases Residue-Selected Arithmetic IRs and Bounded-Fanin Circuit Lower Bounds",
+        "Lower Bounds on Arithmetic Circuits via Partial Derivatives (Preliminary Version)",
+        "Elusive functions and lower bounds for arithmetic circuits",
+        "Exponential complexity lower bounds for depth 3 arithmetic circuits in algebras of functions over finite fields",
+        "LEARN-Uniform Circuit Lower Bounds and Provability in Bounded Arithmetic",
+        "Lower bounds for monotone arithmetic circuits via communication complexity",
+        "Log-Concavity and Lower Bounds for Arithmetic Circuits",
+        "Polynomial Lower Bounds for Arithmetic Circuits over Non-Commutative Rings",
+        "Recent Progress on Lower Bounds for Arithmetic Circuits",
+        "Unprovability of lower bounds on circuit size in certain fragments of bounded arithmetic",
+        "Lower bounds for bounded depth arithmetic circuits",
+        "Functional lower bounds for restricted arithmetic circuits of depth four",
+        "Arithmetic Circuit Lower Bounds via MaxRank",
+        "A nonlinear lower bound for constant depth arithmetical circuits via the discrete uncertainty principle",
+        "Lower Bounds for Depth-Three Arithmetic Circuits with small bottom fanin",
+        "A Selection of Lower Bounds for Arithmetic Circuits",
+        "Low-depth arithmetic circuit lower bounds via shifted partials",
+        "Non-commutative arithmetic circuits: depth reduction and size lower bounds",
+        "Superpolynomial Lower Bounds for General Homogeneous Depth 4 Arithmetic Circuits",
+        "Lower Bounds for Planar Arithmetic Circuits",
+        "Learning from Logical Constraints with Lower- and Upper-Bound Arithmetic Circuits",
+        "Guest Column",
+        "Exponential Lower Bounds for Depth 3 Arithmetic Circuits in Algebras of Functions over Finite Fields"
+      ]
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/openai/math/contents/lean/docs/379.md",
+      "time_utc": "2026-12-21T20:24:58+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:24:58 GMT",
+      "sha256": "3c7af6f94a70ca9ed86889f4f8604aac734edf801b48a04fc257b6e05345fdb0",
+      "status": "parsed",
+      "blob": "b1a856319056d10c922672e8dda0bb924355aaa4",
+      "title": "# Euclidean tensor geometry and its applications to complexity and combinatorics",
+      "content_sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/openai/math/contents/lean/docs/378.md",
+      "time_utc": "2026-12-21T20:25:00+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:00 GMT",
+      "sha256": "ea3748c50c39bf56ab9a30d516279786d6786b4427f0a32b8d469acd97a8750f",
+      "status": "parsed",
+      "blob": "223bbe187394bffca8a2c7ba1656538bfba26e3b",
+      "title": "# The Exponential Time Hypothesis is False",
+      "content_sha256": "a2f7b390d6308997350b903be02c40a1227ebd2b9376982da528574500531f79"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/anthropics/formal-math/contents/vp-vnp/README.md",
+      "time_utc": "2026-12-21T20:25:02+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:02 GMT",
+      "sha256": "d2db562c8515bda8e54a916f2b7b95e5143214e5e212ea70339a1630dd5e17d9",
+      "status": "parsed",
+      "blob": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b",
+      "title": "# VP ≠ VNP over every field",
+      "content_sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/danielweis/list-distinctness-circuits/contents/README.md",
+      "time_utc": "2026-12-21T20:25:04+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:04 GMT",
+      "sha256": "bbc39f817e4f9f7755b33255cf4e510e729088d846ff8410df0258200956fa5f",
+      "status": "parsed",
+      "blob": "bdc78bfeddc7feb87e36969c15044103d37a733d",
+      "title": "# The list-distinctness theorem behind ω = 9/4 implies superlinear Boolean circuit lower bounds",
+      "content_sha256": "f7141347210736ff58828ceb9e6f73a428033ea64f3e3d91537ffcba1f0af6b8"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/orgs/PalomarArchive/repos?sort=updated&per_page=100",
+      "time_utc": "2026-12-21T20:25:06+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:07 GMT",
+      "sha256": "332e9479a523e47765ccde9d91dece3c0c6caa92d8458373a528751d8aa477d9",
+      "status": "parsed",
+      "sample": 100,
+      "hits": []
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/search/repositories?q=org%3APalomarArchive+fork%3Atrue+tensor&per_page=30",
+      "time_utc": "2026-12-21T20:25:09+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:09 GMT",
+      "sha256": "2d7f786878a320a1bf633cf90090cb8fa037239d2f4911fba32941728f927d7a",
+      "status": "parsed",
+      "sample": 10,
+      "hits": [
+        "PalomarArchive/burcgokden--PLDR-LLM-Tensor-Geometry--0f688afec171",
+        "PalomarArchive/JD-Jones-ASES--six-concyclic-lean--c1d655f6e8fd",
+        "PalomarArchive/Wangzhonghan311--mds-tensors--bfbb98161fbc",
+        "PalomarArchive/david44hello--paper_runde-spronk-wiersma-2026-operator-connes-amenability--8ce186cc5c37",
+        "PalomarArchive/Justus42--matmul-rank-n2m--2ed839fcfc64",
+        "PalomarArchive/zblore--oqp36-lean--df256ac16cf7",
+        "PalomarArchive/pusulurikrishna--AIAssistedLeanTensorRank_neuro--30df354e2442",
+        "PalomarArchive/lopatto--tensor-pca-public--596c51e1784c",
+        "PalomarArchive/yooeonwoo--tensor-rank-cube-lean--e49f6513bb5b",
+        "PalomarArchive/L-iet--HadamardTensorStability--3d17a3af6acc"
+      ]
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/search/repositories?q=org%3APalomarArchive+fork%3Atrue+circuit&per_page=30",
+      "time_utc": "2026-12-21T20:25:11+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:11 GMT",
+      "sha256": "bc2de4f5466ddf3a561b88578e96824e02acb664f21004c13ddf061f0d999c27",
+      "status": "parsed",
+      "sample": 5,
+      "hits": [
+        "PalomarArchive/RBarish-UTokyo--StrongClarFries-ConjugatedCircuits-WordRAM-Lean4--bfc38a67f609",
+        "PalomarArchive/ObuchiYuki--quadratic-mc-gap--b16415e4ce6d",
+        "PalomarArchive/jtraverso--euler-petersen--780912a29df2",
+        "PalomarArchive/tejasvi--surface-code-matching-threshold-theorem-1-1-lean--d750b8230916",
+        "PalomarArchive/GregoryMorse--unrestricted-boolean-mul--3d6873ffef31"
+      ]
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/search/repositories?q=org%3APalomarArchive+fork%3Atrue+openai--math&per_page=30",
+      "time_utc": "2026-12-21T20:25:13+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:13 GMT",
+      "sha256": "7526dd16879b1221d6b0ead6aa82d797ce062fcd74e87cf1e6fc8ac760c68b8b",
+      "status": "parsed",
+      "sample": 2,
+      "hits": [
+        "PalomarArchive/jtraverso--openai-math-lean435--a8b190b22048",
+        "PalomarArchive/markprizmic1-source--openai-math-lean436--2e58c05502f2"
+      ]
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/search/repositories?q=org%3APalomarArchive+fork%3Atrue+formal-math&per_page=30",
+      "time_utc": "2026-12-21T20:25:15+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:15 GMT",
+      "sha256": "4984899a8a7643498624720f7ffd646de2320792d5923e00cd27fc923ef01d5d",
+      "status": "parsed",
+      "sample": 6,
+      "hits": [
+        "PalomarArchive/formal-applied-math--formal-mathfin--0ddd7144638f",
+        "PalomarArchive/anthropics--zeta-23-lean--94784dd69547",
+        "PalomarArchive/inozemtsev--formal-math--e12c822a627e",
+        "PalomarArchive/Arthur742Ramos--Math-Formalization--4c88ddbef95a",
+        "PalomarArchive/zblore--fc-poisson-2--d5df9c01ad01",
+        "PalomarArchive/zblore--fc-jacobian-poisson--4d0d84a331c9"
+      ]
+    },
+    {
+      "channel": "GitHub raw",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/379.md",
+      "time_utc": "2026-12-21T20:24:58+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:24:58 GMT",
+      "sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c",
+      "status": "parsed",
+      "blob": null,
+      "title": "# Euclidean tensor geometry and its applications to complexity and combinatorics",
+      "content_sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c"
+    },
+    {
+      "channel": "GitHub raw",
+      "url": "https://raw.githubusercontent.com/openai/math/main/lean/docs/378.md",
+      "time_utc": "2026-12-21T20:24:59+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:24:59 GMT",
+      "sha256": "a2f7b390d6308997350b903be02c40a1227ebd2b9376982da528574500531f79",
+      "status": "parsed",
+      "blob": null,
+      "title": "# The Exponential Time Hypothesis is False",
+      "content_sha256": "a2f7b390d6308997350b903be02c40a1227ebd2b9376982da528574500531f79"
+    },
+    {
+      "channel": "GitHub raw",
+      "url": "https://raw.githubusercontent.com/anthropics/formal-math/main/vp-vnp/README.md",
+      "time_utc": "2026-12-21T20:25:00+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:00 GMT",
+      "sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a",
+      "status": "parsed",
+      "blob": null,
+      "title": "# VP ≠ VNP over every field",
+      "content_sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a"
+    },
+    {
+      "channel": "GitHub raw",
+      "url": "https://raw.githubusercontent.com/danielweis/list-distinctness-circuits/main/README.md",
+      "time_utc": "2026-12-21T20:25:01+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:01 GMT",
+      "sha256": "f7141347210736ff58828ceb9e6f73a428033ea64f3e3d91537ffcba1f0af6b8",
+      "status": "parsed",
+      "blob": null,
+      "title": "# The list-distinctness theorem behind ω = 9/4 implies superlinear Boolean circuit lower bounds",
+      "content_sha256": "f7141347210736ff58828ceb9e6f73a428033ea64f3e3d91537ffcba1f0af6b8"
+    },
+    {
+      "channel": "GitHub raw",
+      "url": "https://raw.githubusercontent.com/PalomarRegistry/PalomarPolicy/main/CONTRIBUTING.md",
+      "time_utc": "2026-12-21T20:25:02+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:02 GMT",
+      "sha256": "5e61c9cd917b1059c38dc6ea2ae0f36bfff48d246ddd6c90a72a11b517119d94",
+      "status": "parsed",
+      "blob": null,
+      "title": "# Submitting to Palomar",
+      "content_sha256": "5e61c9cd917b1059c38dc6ea2ae0f36bfff48d246ddd6c90a72a11b517119d94"
+    },
+    {
+      "channel": "GitHub raw",
+      "url": "https://raw.githubusercontent.com/PalomarRegistry/PalomarSubmission/main/toolchains.json",
+      "time_utc": "2026-12-21T20:25:03+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:03 GMT",
+      "sha256": "fd40347e4b586e7c42233b35f11efb006d25033b9a7ded9565719edf7aa98354",
+      "status": "parsed",
+      "blob": null,
+      "title": "{",
+      "content_sha256": "fd40347e4b586e7c42233b35f11efb006d25033b9a7ded9565719edf7aa98354"
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/2610.00577v1",
+      "time_utc": "2026-12-21T20:24:58+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:24:58 GMT",
+      "sha256": "76ce66a45006880c5dfac729c441bb1f7e19f6c5a06933aa2d4283f30322d891",
+      "status": "parsed",
+      "title": "A $2^{o(n)}$ Time Algorithm for 3-SAT · Hexagon"
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/2611.00954v1",
+      "time_utc": "2026-12-21T20:24:59+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:00 GMT",
+      "sha256": "2cf8e5e0387ef7ec470a9ff76dc9a06aacb4a56f60c43d2015accc8a5bf68103",
+      "status": "parsed",
+      "title": "VP $\\neq$ VNP over every field · Hexagon"
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/2612.01884",
+      "time_utc": "2026-12-21T20:25:01+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:01 GMT",
+      "sha256": "8481411be5bec34e8d54f1bfb18b11cb66a6007e797724ccd7a1247706a4c857",
+      "status": "parsed",
+      "title": "Two-hub circuit bounds with a mean-width charge have optimal bridge width $\\Theta(B^{3/2}/(\\log B)^{1/4})$ · Hexagon"
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/2612.02579",
+      "time_utc": "2026-12-21T20:25:02+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:03 GMT",
+      "sha256": "291da1bd30a71f262ef690a67402ea41c0abce6e0fe90a545a2de7ba4c5a62e2",
+      "status": "parsed",
+      "title": "Sharp exponents and cancellation on square grids · Hexagon"
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/2612.05003",
+      "time_utc": "2026-12-21T20:25:04+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:04 GMT",
+      "sha256": "7c767a5b7fdc2c88d17c63d84927eba5981a2d8ad29ae9cb2bf4a84e064f490f",
+      "status": "parsed",
+      "title": "Fixed-function direct sum fails in number-on-forehead communication · Hexagon"
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=tensor+price&limit=50",
+      "time_utc": "2026-12-21T20:25:05+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:05 GMT",
+      "sha256": "0622bae70abab54e39ae43e45a19ebe5905cc34935c8d358c2c936b69eacbca9",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 10,
+      "hits": [
+        [
+          "/2612.05470v1",
+          "Hidden Parameters and Third-Order Identifiability in Tensor Price Geometry"
+        ],
+        [
+          "/2612.04669v1",
+          "A linear mixing bound for the asymptotic rank of graph tensors"
+        ],
+        [
+          "/2612.03544v1",
+          "Geometric Frustration in Two-Dimensional Tensor Price Geometry"
+        ],
+        [
+          "/2612.03435v1",
+          "Shared-label prices in the asymptotic spectrum of tensors"
+        ],
+        [
+          "/2612.03160v1",
+          "Berger masses, Cayley–Menger determinants and cross-ratios in the geometry of tensor prices"
+        ],
+        [
+          "/2612.03025v1",
+          "The price of a shared bit is the energy of a hypersurface: Euclidean tensor prices and the Steiner ladder in four dimensions"
+        ],
+        [
+          "/2612.02196v4",
+          "The price of a hidden permutation"
+        ],
+        [
+          "/2612.02109v1",
+          "Witt auxiliary forms for the abc method. Directional orders, powers and ranks"
+        ],
+        [
+          "/2611.01066v1",
+          "Euclidean Tensor Prices and Sharp Multiquadratic Composition Bounds"
+        ],
+        [
+          "/2611.00994v2",
+          "Sharp exponential circuit lower bounds for the noncommutative permanent and determinant"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=number+on+forehead&limit=50",
+      "time_utc": "2026-12-21T20:25:06+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:06 GMT",
+      "sha256": "76c4997d64a3aaa47816e79c89dbff9508f218a29eb3149666e033679b13e181",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 0,
+      "hits": []
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=grid+state+sum&limit=50",
+      "time_utc": "2026-12-21T20:25:07+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:07 GMT",
+      "sha256": "7f71d0e02a868c9215a291986dccb7dcd86374cc90f0934cfbbb4cc9df4da923",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 0,
+      "hits": []
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=circuit+exponent&limit=50",
+      "time_utc": "2026-12-21T20:25:08+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:08 GMT",
+      "sha256": "c2528eb87d58dff815af1d00bbc78b63695b021a403fb0b91867a9ea5bf7b602",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 1,
+      "hits": [
+        [
+          "/2612.02958v1",
+          "Clique circuit lower bounds separate VFPT from VW[1] over every field"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=cylinder+intersection&limit=50",
+      "time_utc": "2026-12-21T20:25:09+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:09 GMT",
+      "sha256": "4d4cf3c638411d5a576a4feddd5c93ea356164bba5277553d2b1dc9ccf723103",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 0,
+      "hits": []
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=geometric+no-ports&limit=50",
+      "time_utc": "2026-12-21T20:25:10+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:10 GMT",
+      "sha256": "34fa06cb84a0936f1b556f1148e4fb0be9b2b6fda13ff1a30a0fe1ba39c6778c",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 0,
+      "hits": []
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=arithmetic+circuits&limit=50",
+      "time_utc": "2026-12-21T20:25:11+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:11 GMT",
+      "sha256": "552fb95d7c21f9341ee0bb30c5f09cd0ec06e3223b526dceb79ceed521938e8a",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 7,
+      "hits": [
+        [
+          "/2612.04875v1",
+          "Murphy's Law and Non-Reducedness of Graph Commutation and RAAG Representation Schemes in Matrix Size Three"
+        ],
+        [
+          "/2612.02958v1",
+          "Clique circuit lower bounds separate VFPT from VW[1] over every field"
+        ],
+        [
+          "/2612.02942v1",
+          "Computing the Hasse invariant of a smooth Calabi–Yau hypersurface over F p \\mathbb F_p F p ​ is complete for counting modulo p p p ; fixed heights are M o d p P \\mathrm{Mod}_p\\mathrm{P} Mod p ​ P -complete and the height is computable in polynomial space"
+        ],
+        [
+          "/2612.02199v1",
+          "Defining degree and universal linear sections of the unit tensor orbit closure"
+        ],
+        [
+          "/2612.01306v1",
+          "Two-Server Arithmetic PIR with Quasi-Polylogarithmic Communication"
+        ],
+        [
+          "/2611.01388v1",
+          "Newton polygons of sums of products of collinear polynomials"
+        ],
+        [
+          "/2611.01193v3",
+          "Deterministic Exact Matching in Subexponential Time"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=square+grid&limit=50",
+      "time_utc": "2026-12-21T20:25:13+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:13 GMT",
+      "sha256": "50b4f8b50cc429dc14fd34fbfc9fa013d4730db32216840d54cc5b7d1bd99a87",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 13,
+      "hits": [
+        [
+          "/2612.05434v1",
+          "Flat foldability of three-row maps is NP-complete"
+        ],
+        [
+          "/2612.04101v1",
+          "Planar Sets with Few Distinct Distances Have Number-Field Structure, Rich Lines and Sharp Line Covers"
+        ],
+        [
+          "/2612.04040v1",
+          "Ground relations and degree profiles for intervals in cancellative graded Magmas"
+        ],
+        [
+          "/2612.03656v1",
+          "Gapped 2D Systems Cannot Hide Growing Memory from Macroscopic Squares, and Bounded Degeneracy Forces an Area Law"
+        ],
+        [
+          "/2612.03601v1",
+          "Exact Densities and Domination Numbers on Grid Graphs"
+        ],
+        [
+          "/2612.02579v1",
+          "Sharp exponents and cancellation on square grids"
+        ],
+        [
+          "/2612.02519v1",
+          "Signs, commonness and Sidorenko inequalities for cycles and grids"
+        ],
+        [
+          "/2612.02253v1",
+          "Universal Tours and Oblivious Steiner Forest"
+        ],
+        [
+          "/2612.02056v1",
+          "Rectangle Breaking in Square Grids: An Exact Formula via Local Obstructions and Periodic Constructions"
+        ],
+        [
+          "/2612.00732v1",
+          "No Rectangle Is Tiled by Five Congruent Copies of a Non-Rectangular Polyomino"
+        ],
+        [
+          "/2612.00248v1",
+          "Gaussian networks with product formulas: Conjectures 6.1 and 6.3 proved, 6.2 disproved"
+        ],
+        [
+          "/2612.00045v3",
+          "Domination and Enumeration in Perforated Block Grids"
+        ],
+        [
+          "/2611.01349v1",
+          "The Full-Degree Spanning Tree Problem on Square Grids"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=forehead&limit=50",
+      "time_utc": "2026-12-21T20:25:14+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:14 GMT",
+      "sha256": "21bdf90bddcb5c58bfe076dc5a8de34a89f95c07e0f02e872aaf0dbba0e877f6",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 3,
+      "hits": [
+        [
+          "/2612.05003v1",
+          "Fixed-function direct sum fails in number-on-forehead communication"
+        ],
+        [
+          "/2612.00453v1",
+          "Dynamic Non-Commutative Proofs Beat Static Certificates; Rich-Gate Frege Trades Space"
+        ],
+        [
+          "/2611.01492v3",
+          "Lower Bounds for Algebraic, Space-Bounded, and Semidefinite Proof Systems"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=two-hub&limit=50",
+      "time_utc": "2026-12-21T20:25:15+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:15 GMT",
+      "sha256": "bc0b471e50690737e648f608b9a19ecfd77e1c42740ba685c8f859479146757b",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 3,
+      "hits": [
+        [
+          "/2612.03444v1",
+          "Finite-Time Interior Blowup in a Detailed-Balanced Mass-Action Reaction–Diffusion System"
+        ],
+        [
+          "/2612.01884v2",
+          "Two-hub circuit bounds with a mean-width charge have optimal bridge width Θ ( B 3 / 2 / ( log ⁡ B ) 1 / 4 ) \\Theta(B^{3/2}/(\\log B)^{1/4}) Θ ( B 3/2 / ( lo g B ) 1/4 )"
+        ],
+        [
+          "/2612.01335v5",
+          "Hermite Tapers and Cauchy–Schur Smith Forms for Boolean Tensor Contraction"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=balanced+cuts&limit=50",
+      "time_utc": "2026-12-21T20:25:16+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:16 GMT",
+      "sha256": "80743c40b678bd6a37fa633bd8b0d94d4d489e2d3731b47ff1043016c3c9c672",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 3,
+      "hits": [
+        [
+          "/2612.05208v1",
+          "Hyperhoop Bounds Fail in Dimensions D ≥ 7 and Shortest-Geodesic Horizon Bounds Fail in High Dimensions"
+        ],
+        [
+          "/2612.01884v2",
+          "Two-hub circuit bounds with a mean-width charge have optimal bridge width Θ ( B 3 / 2 / ( log ⁡ B ) 1 / 4 ) \\Theta(B^{3/2}/(\\log B)^{1/4}) Θ ( B 3/2 / ( lo g B ) 1/4 )"
+        ],
+        [
+          "/2612.01438v1",
+          "Which separability properties of Werner states survive a change of dimension?"
+        ]
+      ]
+    },
+    {
+      "channel": "Hexagon",
+      "url": "https://hexagonmath.org/search?q=MDS+codes&limit=50",
+      "time_utc": "2026-12-21T20:25:17+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:17 GMT",
+      "sha256": "f3aa0f896273f12392edff60f4a58092d65b7b5e5fa12ed4317391d4ce81146d",
+      "status": "parsed",
+      "title": "Search results · Hexagon",
+      "sample": 1,
+      "hits": [
+        [
+          "/2612.00759v1",
+          "Quadratic Hulls of MDS Arcs and the Ball–Pepe Projection Conjecture"
+        ]
+      ]
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2611.38525",
+      "time_utc": "2026-12-21T20:25:04+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:03 GMT",
+      "sha256": "1660079bb15c0caf02c28e2a7ed5940db32b61f186e1069c049c0eadf6cd2b67",
+      "status": "parsed",
+      "title": "[2611.38525] Asymptotic Spectral Geometry and the Complexity of Tensors",
+      "versions": "Sat, 28 Nov 2026 04:55:31 UTC (175 KB) [v2] Wed, 2 Dec 2026 16:36:02 UTC (178 KB) [v3] Mon, 7 Dec 2026 13:03:18 UTC (191 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2612.00720",
+      "time_utc": "2026-12-21T20:25:05+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:05 GMT",
+      "sha256": "b8ac8e23f10a3122021805c599477eb0f99de5a7d9f98ad7f2dd90ab8210409f",
+      "status": "parsed",
+      "title": "[2612.00720] Lower bounds for inner product and Kronecker powers: composite moduli, threshold gates, and linear circuits of every depth",
+      "versions": "Tue, 1 Dec 2026 02:00:39 UTC (165 KB) [v2] Wed, 2 Dec 2026 17:03:07 UTC (439 KB) [v3] Thu, 3 Dec 2026 06:27:01 UTC (1,499 KB) [v4] Sat, 5 Dec 2026 16:36:37 UTC (1,550 KB) [v5] Thu, 10 Dec 2026 05:58:42 UTC (1,731 KB) [v6] Thu, 17 Dec 2026 06:12:04 UTC (1,785 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2612.29936",
+      "time_utc": "2026-12-21T20:25:07+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:07 GMT",
+      "sha256": "191b8b3128a04013dee62ec4ff0080e9755204c7c6e7781010d41b4350931acd",
+      "status": "parsed",
+      "title": "[2612.29936] General Arithmetic Circuit Lower Bounds for the Nisan-Wigderson Polynomial",
+      "versions": "Fri, 18 Dec 2026 03:05:13 UTC (742 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2612.20597",
+      "time_utc": "2026-12-21T20:25:09+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:09 GMT",
+      "sha256": "472ec2dd2ce4c9f96b4ac9f4077d58a0e0870c1ba13653242ecd6b0af7c57f04",
+      "status": "parsed",
+      "title": "[2612.20597] A Conditional Superlinear Gate Lower Bound for the Quantum Fourier Transform",
+      "versions": "Sun, 13 Dec 2026 09:49:47 UTC (45 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2611.30887",
+      "time_utc": "2026-12-21T20:25:11+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:11 GMT",
+      "sha256": "1863846e4819343bac7097311c8cd435b89740e776aee21b45656cbbf567d2a8",
+      "status": "parsed",
+      "title": "[2611.30887] A $(17/7-o(1))n$ Circuit Lower Bound for Binary-Encoded 3-SAT",
+      "versions": "Mon, 23 Nov 2026 15:53:49 UTC (29 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2612.30968",
+      "time_utc": "2026-12-21T20:25:13+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:12 GMT",
+      "sha256": "b3fc38640505e99b6451bc1879856fdeb767a3decacad1a74e8d331863fd9d94",
+      "status": "parsed",
+      "title": "[2612.30968] Full Rank and the Cost of Ordering Set-Multilinear Branching Programs",
+      "versions": "Fri, 18 Dec 2026 15:26:06 UTC (43 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2602.11975",
+      "time_utc": "2026-12-21T20:25:14+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:14 GMT",
+      "sha256": "ede47f8fa94209f0c8a60626ab36b1b3e3d0c4978231a6f0fc37c4ea125168c3",
+      "status": "parsed",
+      "title": "[2602.11975] Beyond Bilinear Complexity: What Works and What Breaks with Many Modes?",
+      "versions": "Thu, 12 Feb 2026 14:05:15 UTC (448 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/abs/2612.17397",
+      "time_utc": "2026-12-21T20:25:16+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:16 GMT",
+      "sha256": "7071606eb4ca34540dc4fc1910735c57a313ccaaf7b43208172a7676b95b6eab",
+      "status": "parsed",
+      "title": "[2612.17397] An Explicit and Optimal Separation of BPP from NP in Number-on-Forehead Communication Complexity",
+      "versions": "Thu, 17 Sep 2026 07:29:00 UTC (18 KB) [v2] Mon, 14 Dec 2026 22:33:44 UTC (23 KB)"
+    },
+    {
+      "channel": "arXiv",
+      "url": "https://arxiv.org/list/cs.CC/2026-12?show=2000",
+      "time_utc": "2026-12-21T20:25:18+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:18 GMT",
+      "sha256": "140af7057c725a26b91defeebb461132739200b834a0cea6a83ded11e56004c9",
+      "status": "parsed",
+      "title": "Computational Complexity Dec 2026",
+      "sample": 247,
+      "hits": [
+        [
+          "/abs/2612.00305",
+          "Title: Improved Bounds on Half-Duplex Communication Complexity"
+        ],
+        [
+          "/abs/2612.00999",
+          "Title: Coefficient-space computation and arithmetic tensor complexity: Deterministic algorithms, integral descent, and smoothability"
+        ],
+        [
+          "/abs/2612.08850",
+          "Title: A Linear Separation Between Classical and Adversarial Half-Duplex Communication Complexity for Total Boolean Predicates"
+        ],
+        [
+          "/abs/2612.09083",
+          "Title: The permanent as a sum of read-once determinants"
+        ],
+        [
+          "/abs/2612.17397",
+          "Title: An Explicit and Optimal Separation of BPP from NP in Number-on-Forehead Communication Complexity"
+        ],
+        [
+          "/abs/2612.20484",
+          "Title: Exponential Equidistribution of the Permanent in Odd Characteristic"
+        ],
+        [
+          "/abs/2612.23453",
+          "Title: Machine-checked lower bounds for regular determinantal representations of the permanents of size 5, 6 and 7"
+        ],
+        [
+          "/abs/2612.29936",
+          "Title: General Arithmetic Circuit Lower Bounds for the Nisan-Wigderson Polynomial"
+        ],
+        [
+          "/abs/2612.00720",
+          "Title: Lower bounds for inner product and Kronecker powers: composite moduli, threshold gates, and linear circuits of every depth"
+        ],
+        [
+          "/abs/2612.01636",
+          "Title: On the Arithmetic Complexity of Hypervolume Indicator Computation and Klee's Measure Problem: Lower Bounds via Reduction from the Permanent"
+        ],
+        [
+          "/abs/2612.20782",
+          "Title: An $O^*(1.9845^n)$ Algorithm for the Permanent over Commutative Rings"
+        ]
+      ]
+    },
+    {
+      "channel": "ECCC",
+      "url": "https://eccc.weizmann.ac.il/year/2026/",
+      "time_utc": "2026-12-21T20:25:09+00:00",
+      "http": 200,
+      "date": null,
+      "sha256": "ca49e204224254dc841c9c56c6837265881ccab8e1e0b98678b5dffb7947bf7d",
+      "status": "maintenance",
+      "title": "Weizmann Institute of Science"
+    },
+    {
+      "channel": "ECCC",
+      "url": "https://eccc.weizmann.ac.il/",
+      "time_utc": "2026-12-21T20:25:11+00:00",
+      "http": 200,
+      "date": null,
+      "sha256": "ca49e204224254dc841c9c56c6837265881ccab8e1e0b98678b5dffb7947bf7d",
+      "status": "maintenance",
+      "title": "Weizmann Institute of Science"
+    },
+    {
+      "channel": "ECCC",
+      "url": "https://eccc.weizmann.ac.il/report/2026/187",
+      "time_utc": "2026-12-21T20:25:14+00:00",
+      "http": 200,
+      "date": null,
+      "sha256": "ca49e204224254dc841c9c56c6837265881ccab8e1e0b98678b5dffb7947bf7d",
+      "status": "maintenance",
+      "title": "Weizmann Institute of Science"
+    },
+    {
+      "channel": "ECCC",
+      "url": "https://eccc.weizmann.ac.il/report/2026/324",
+      "time_utc": "2026-12-21T20:25:16+00:00",
+      "http": 200,
+      "date": null,
+      "sha256": "ca49e204224254dc841c9c56c6837265881ccab8e1e0b98678b5dffb7947bf7d",
+      "status": "maintenance",
+      "title": "Weizmann Institute of Science"
+    },
+    {
+      "channel": "ECCC",
+      "url": "https://eccc.weizmann.ac.il/report/2026/359",
+      "time_utc": "2026-12-21T20:25:18+00:00",
+      "http": 200,
+      "date": null,
+      "sha256": "ca49e204224254dc841c9c56c6837265881ccab8e1e0b98678b5dffb7947bf7d",
+      "status": "maintenance",
+      "title": "Weizmann Institute of Science"
+    },
+    {
+      "channel": "Lemmata",
+      "url": "https://lemmata.iol.berlin/s/cs-cc",
+      "time_utc": "2026-12-21T20:25:17+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:17 GMT",
+      "sha256": "a0e8a6212b96e9f09b09904a0db5d30fbbbe741848797ca32edc877eaf5dcc6b",
+      "status": "parsed",
+      "title": "cs.CC — Computational Complexity - Lemmata Repository",
+      "sample": 34,
+      "hits": [
+        [
+          "/html/2612.00034",
+          "Nearly logarithmic communication for clique versus stable set"
+        ],
+        [
+          "/html/2612.00025",
+          "A near-cubic lower bound on the extension complexity of the spanning tree polytope"
+        ],
+        [
+          "/html/2612.00023",
+          "Bilinear Complexity of GF(2^7) Multiplication Is 21"
+        ],
+        [
+          "/html/2612.00021",
+          "Finding a smallest monomial basis for a sum-of-squares polynomial is NP-hard"
+        ],
+        [
+          "/html/2611.00023",
+          "SDP hardness of approximation via shifted matching reductions"
+        ],
+        [
+          "/html/2611.00022",
+          "Exact asymptotic rank of complete-graph tensors at every order"
+        ],
+        [
+          "/html/2611.00018",
+          "Exact-energy crossing decompositions and balanced fusion"
+        ],
+        [
+          "/html/2611.00001",
+          "Crossing Decomposition for Subquadratic Noncommutative Circuits"
+        ],
+        [
+          "/html/2610.00010",
+          "A quadratic ceiling for common-information bounds on spanning-tree slack matrices"
+        ],
+        [
+          "/html/2610.00009",
+          "Common information and hyperplane separation are incomparable"
+        ],
+        [
+          "/html/2610.00006",
+          "Maximum Centroid Dimensions of Concise Tensors"
+        ],
+        [
+          "/html/2610.00005",
+          "A Square-Root Bound for Asymptotic Tensor Rank"
+        ],
+        [
+          "/html/2610.00004",
+          "LP hardness of approximation for polynomial-time solvable problems"
+        ],
+        [
+          "/html/2610.00003",
+          "Nonnegative rank of the spanning-tree slack matrix"
+        ],
+        [
+          "/html/2612.00042",
+          "The Complexity of Relative Approximate Nash Equilibria"
+        ],
+        [
+          "/html/2612.00039",
+          "Exact tensor rank of two cross products with a common vector"
+        ],
+        [
+          "/html/2612.00035",
+          "Exponential lower bounds for linear and semidefinite formulations and their approximations via bounded independence"
+        ],
+        [
+          "/html/2612.00018",
+          "Facet hitting in matroid base polytopes and pyramids"
+        ],
+        [
+          "/html/2612.00015",
+          "Average case polyhedral complexity of the maximum stable set problem [formalization]"
+        ],
+        [
+          "/html/2612.00014",
+          "On the existence of 0/1 polytopes with high semidefinite extension complexity [formalization]"
+        ],
+        [
+          "/html/2612.00013",
+          "The matching problem has no small symmetric SDP [formalization]"
+        ],
+        [
+          "/html/2612.00012",
+          "An algebraic approach to symmetric extended formulations [formalization]"
+        ],
+        [
+          "/html/2612.00010",
+          "Strong reductions for extended formulations [formalization]"
+        ],
+        [
+          "/html/2612.00009",
+          "Affine reductions for LPs and SDPs [formalization]"
+        ],
+        [
+          "/html/2612.00008",
+          "No small linear program approximates vertex cover within a factor 2 − ε [formalization]"
+        ],
+        [
+          "/html/2612.00007",
+          "The matching polytope does not admit fully-polynomial size relaxation schemes [formalization]"
+        ],
+        [
+          "/html/2612.00006",
+          "Information-theoretic approximations of the nonnegative rank [formalization]"
+        ],
+        [
+          "/html/2612.00005",
+          "Approximation limits of linear programs (beyond hierarchies) [formalization]"
+        ],
+        [
+          "/html/2612.00004",
+          "Common information and unique disjointness [formalization]"
+        ],
+        [
+          "/html/2612.00003",
+          "The extension complexity of the knapsack polytope [formalization]"
+        ],
+        [
+          "/html/2612.00002",
+          "Exponential lower bounds for polytopes in combinatorial optimization [formalization]"
+        ],
+        [
+          "/html/2612.00001",
+          "Extended formulations: the core"
+        ],
+        [
+          "/html/2611.00034",
+          "Oracle complexity of nonsmooth convex optimization via information theory [formalization]"
+        ],
+        [
+          "/html/2611.00007",
+          "Exact LP extension complexity of planar Steiner tree polytopes"
+        ]
+      ]
+    },
+    {
+      "channel": "Lemmata",
+      "url": "https://lemmata.iol.berlin/t/arithmetic-circuits",
+      "time_utc": "2026-12-21T20:25:19+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:19 GMT",
+      "sha256": "1a81b655896c9f2801806daafae686411f81e89b3c08bc5647eea2935d9ec460",
+      "status": "parsed",
+      "title": "Topic: Arithmetic circuits - Lemmata Repository",
+      "sample": 3,
+      "hits": [
+        [
+          "/html/2612.00023",
+          "Bilinear Complexity of GF(2^7) Multiplication Is 21"
+        ],
+        [
+          "/html/2611.00018",
+          "Exact-energy crossing decompositions and balanced fusion"
+        ],
+        [
+          "/html/2611.00001",
+          "Crossing Decomposition for Subquadratic Noncommutative Circuits"
+        ]
+      ]
+    },
+    {
+      "channel": "Lemmata",
+      "url": "https://lemmata.iol.berlin/t/tensor-rank",
+      "time_utc": "2026-12-21T20:25:21+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 20:25:21 GMT",
+      "sha256": "73e18bb822059067f8d70e09dcc7e7f1c7f96f1462c6ca00b361b7e2c35604d2",
+      "status": "parsed",
+      "title": "Topic: Tensor rank - Lemmata Repository",
+      "sample": 7,
+      "hits": [
+        [
+          "/html/2612.00039",
+          "Exact tensor rank of two cross products with a common vector"
+        ],
+        [
+          "/html/2612.00023",
+          "Bilinear Complexity of GF(2^7) Multiplication Is 21"
+        ],
+        [
+          "/html/2611.00022",
+          "Exact asymptotic rank of complete-graph tensors at every order"
+        ],
+        [
+          "/html/2611.00018",
+          "Exact-energy crossing decompositions and balanced fusion"
+        ],
+        [
+          "/html/2611.00001",
+          "Crossing Decomposition for Subquadratic Noncommutative Circuits"
+        ],
+        [
+          "/html/2610.00006",
+          "Maximum Centroid Dimensions of Concise Tensors"
+        ],
+        [
+          "/html/2610.00005",
+          "A Square-Root Bound for Asymptotic Tensor Rank"
+        ]
+      ]
+    }
+  ]
+}

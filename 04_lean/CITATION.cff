@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "Please cite this Lean library when using its proofs or checks. Cite the relevant companion manuscript separately for its mathematical claims."
+title: "Integral Boolean orbit maps and finite two-hub inequalities in Lean 4"
+type: software
+repository-code: "https://github.com/u5n/euclidean-tensor-prices"
+authors:
+  - family-names: Huang
+    given-names: Haozun
+    orcid: "https://orcid.org/0009-0001-3656-0400"
+license: MIT
+version: "0.1.0"
+abstract: >-
+  We formalize 27 supporting results in Lean 4 using only Init.
+  Rectangle fibers characterize two-view tests and visible overlap gives a recognition criterion.
+  Integral tag maps and first-leg shears preserve affine encodings and have explicit inverses.
+  Private columns recover the coefficients in an augmented row relation.
+  On the geometric side we prove boundary rigidity, finite weighted split inequalities, a bounded zero-sum partition for labeled integer charges, fixed-cardinality moment identities, a rounding count and scalar inequalities for the two-hub objective.
+  The analytic signing estimates, probabilistic existence arguments and circuit lower bounds remain outside the formalization.
+keywords:
+  - tensor prices
+  - communication complexity
+  - grid tensors
+  - Lean 4
+  - algebraic complexity
+references:
+  - type: unpublished
+    title: "Sharp Two-Hub Euclidean Tensor-Price Ceilings on Planar Lattices"
+    authors:
+      - family-names: Huang
+        given-names: Haozun
+        orcid: "https://orcid.org/0009-0001-3656-0400"
+    year: 2026
+  - type: unpublished
+    title: "Integral Orbits, Halfspace Depth, and Natural-Property Barriers for Euclidean Tensor Prices in NOF and Boolean Complexity"
+    authors:
+      - family-names: Huang
+        given-names: Haozun
+        orcid: "https://orcid.org/0009-0001-3656-0400"
+    year: 2026

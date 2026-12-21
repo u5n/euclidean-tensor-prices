@@ -1,0 +1,38 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "PriceBarrier.twoViewCriterion",
+    "PriceBarrier.overlap",
+    "PriceBarrier.taggedLift",
+    "PriceBarrier.liftObstruction",
+    "PriceBarrier.boundaryRigidity",
+    "PriceBarrier.splitSubmodular",
+    "PriceBarrier.minority_le_star",
+    "PriceBarrier.star_tight_iff",
+    "PriceBarrier.boundedZeroPartition",
+    "PriceBarrier.roundingEndpoint",
+    "PriceBarrier.hubCoercivity",
+    "PriceBarrier.paidBridge",
+    "PriceBarrier.quadraticBridge",
+    "PriceBarrier.tagRoundTrip",
+    "PriceBarrier.tagLinear",
+    "PriceBarrier.tagAffineImage",
+    "PriceBarrier.binaryJointBoundary",
+    "PriceBarrier.disjointExpansion",
+    "PriceBarrier.evalLinear",
+    "PriceBarrier.shearLinear",
+    "PriceBarrier.shearInverse",
+    "PriceBarrier.shearAffineImage",
+    "PriceBarrier.shellMoment",
+    "PriceBarrier.shellPairMass",
+    "PriceBarrier.fixedShell",
+    "PriceBarrier.roundingCount",
+    "PriceBarrier.privateColumns"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

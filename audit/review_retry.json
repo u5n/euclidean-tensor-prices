@@ -1,0 +1,65 @@
+{
+  "start_utc": "2026-12-21T22:16:10+00:00",
+  "end_utc": "2026-12-21T22:16:19+00:00",
+  "checks": [
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/openai/math/contents/lean/docs/379.md",
+      "time_utc": "2026-12-21T22:16:10+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 22:16:10 GMT",
+      "sha256": "3c7af6f94a70ca9ed86889f4f8604aac734edf801b48a04fc257b6e05345fdb0",
+      "status": "parsed",
+      "blob": "b1a856319056d10c922672e8dda0bb924355aaa4",
+      "title": "# Euclidean tensor geometry and its applications to complexity and combinatorics",
+      "content_sha256": "46db2c1905f4687a732cba2eb11f50777fb5b64aefc99b9f5a3b4824cb7e1a8c"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/openai/math/contents/lean/docs/378.md",
+      "time_utc": "2026-12-21T22:16:12+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 22:16:12 GMT",
+      "sha256": "ea3748c50c39bf56ab9a30d516279786d6786b4427f0a32b8d469acd97a8750f",
+      "status": "parsed",
+      "blob": "223bbe187394bffca8a2c7ba1656538bfba26e3b",
+      "title": "# The Exponential Time Hypothesis is False",
+      "content_sha256": "a2f7b390d6308997350b903be02c40a1227ebd2b9376982da528574500531f79"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/anthropics/formal-math/contents/vp-vnp/README.md",
+      "time_utc": "2026-12-21T22:16:14+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 22:16:14 GMT",
+      "sha256": "d2db562c8515bda8e54a916f2b7b95e5143214e5e212ea70339a1630dd5e17d9",
+      "status": "parsed",
+      "blob": "20bb96a82948c9e04ebba09a7b3ee46929cbda8b",
+      "title": "# VP ≠ VNP over every field",
+      "content_sha256": "25ae4c61e91fa1e04cedeecf2ea41a3d5c134d56462d5aa959534d5248c7965a"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/repos/danielweis/list-distinctness-circuits/contents/README.md",
+      "time_utc": "2026-12-21T22:16:16+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 22:16:16 GMT",
+      "sha256": "bbc39f817e4f9f7755b33255cf4e510e729088d846ff8410df0258200956fa5f",
+      "status": "parsed",
+      "blob": "bdc78bfeddc7feb87e36969c15044103d37a733d",
+      "title": "# The list-distinctness theorem behind ω = 9/4 implies superlinear Boolean circuit lower bounds",
+      "content_sha256": "f7141347210736ff58828ceb9e6f73a428033ea64f3e3d91537ffcba1f0af6b8"
+    },
+    {
+      "channel": "GitHub",
+      "url": "https://api.github.com/orgs/PalomarArchive/repos?sort=updated&per_page=100",
+      "time_utc": "2026-12-21T22:16:18+00:00",
+      "http": 200,
+      "date": "Mon, 21 Dec 2026 22:16:13 GMT",
+      "sha256": "ebf0bb0be0bf43b0411372f92c82bb29f0adeff2fc188e7ee477d04b8e5a939d",
+      "status": "parsed",
+      "sample": 100,
+      "hits": []
+    }
+  ]
+}
