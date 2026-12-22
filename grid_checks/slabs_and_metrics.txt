@@ -1,0 +1,16 @@
+HC 2 permutation tests 2 unit multiplicities 1 all words enumerated
+HC 3 permutation tests 6 unit multiplicities 2 all words enumerated
+HC 4 permutation tests 24 unit multiplicities 6 all words enumerated
+HC 5 permutation tests 120 unit multiplicities 24 all words enumerated
+HC 6 permutation tests 720 unit multiplicities 120 cycle consistency
+HC 7 permutation tests 5040 unit multiplicities 720 cycle consistency
+HC 8 permutation tests 40320 unit multiplicities 5040 cycle consistency
+slab 2 2 1 max Green squared 5/16 balanced cuts 3 exact min score squared 13/5
+slab 2 2 2 max Green squared 29/144 balanced cuts 91 exact min score squared 202/29
+slab 3 3 1 max Green squared 11/32 balanced cuts 210 exact min score squared 149/33
+slab 3 3 2 max Green squared 8159/38400 balanced cuts 118456 exact min score squared 309056/24477
+slab 3 3 3 max Green squared 920243/4762800 matrix identity checked
+slab 4 4 3 max Green squared 9327299332486299/44507480146561600 matrix identity checked
+Gaussian segment width 2 and diamond width 2 sqrt(2), Rademacher moments OK
+Non-spectral example 14 points, triangle and sup norm distances OK
+Tree-product admissible directions 36 paired majorants, curvature, sign pattern OK

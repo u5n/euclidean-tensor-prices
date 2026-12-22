@@ -3,6 +3,7 @@ from pathlib import Path
 from hashlib import sha256
 from collections import Counter
 import argparse
+import zipfile
 import json
 import os
 import re
@@ -14,7 +15,7 @@ import pymupdf
 import yaml
 
 ROOT = Path(__file__).resolve().parent
-DIRS = ['01_nof','02_grid','04_lean','audit','paper_grid','paper_nof','release']
+DIRS = ['01_nof','02_grid','04_lean','audit','paper_grid','paper_nof','release','grid_checks']
 HUMAN = 'Haozun Huang'
 ORCID = '0009-0001-3656-0400'
 MIT_SHA256 = 'dc3b2db56856636ef241153c328edee6afa4a868be9e5691c4ecedda92305e73'
@@ -133,8 +134,7 @@ def check_papers():
     coverage = set()
     titles = []
     for folder, required in [
-        ('paper_grid', ('Theorem 1', 'Corollary G1', 'Theorem 2', 'Theorem 3',
-                        'Theorem 4', 'Proposition 5', '(8)', '(11)', '(19)')),
+        ('paper_grid', tuple('Theorem '+x+' (' for x in 'ABCDEFG')),
         ('paper_nof', ('Theorem A', 'Theorem C', 'Theorem D', 'Theorem E ',
                        'Theorem E+', '19,321', '0xdda1494c73cf256d')),
     ]:
@@ -143,7 +143,7 @@ def check_papers():
         assert pdf.stat().st_size > 0 and pdf.read_bytes().startswith(b'%PDF-'), pdf
         assert pdf.read_bytes().rstrip().endswith(b'%%EOF'), pdf
         assert r'\begin{document}' in tex and r'\end{document}' in tex
-        assert r'\disclosure' in tex and ORCID in tex and HUMAN in tex
+        assert 'OpenAI Codex' in tex and ORCID in tex and HUMAN in tex
         keys = re.findall(r'\\bibitem\{([^}]+)\}', tex)
         assert len(keys) == len(set(keys)) > 0
         for group in re.findall(r'\\cite(?:\[[^\]]*\])?\{([^}]+)\}', tex):
@@ -156,7 +156,7 @@ def check_papers():
                 coverage.add(name)
         with pymupdf.open(pdf) as doc:
             assert not doc.is_repaired and not doc.needs_pass, pdf
-            assert 18 <= len(doc) <= 26, (pdf, len(doc))
+            assert len(doc)==(38 if folder=='paper_grid' else 22), (pdf, len(doc))
             assert doc.metadata['author'] == HUMAN and doc.get_toc(), pdf
             title = doc.metadata['title']
             assert title and 'pdftitle={' + title + '}' in tex
@@ -171,7 +171,7 @@ def check_papers():
                 texts.append(body)
             body = ' '.join(' '.join(texts).split())
             assert '??' not in body and '\ufffd' not in body, pdf
-            for tag in (*required, HUMAN, ORCID, 'AI disclosure', 'References'):
+            for tag in (*required, HUMAN, ORCID, 'OpenAI Codex', 'References'):
                 assert tag in body, (pdf, tag)
             print(f'{folder}   {len(doc)} pages, {len(keys)} references, PDF and TeX OK')
     assert coverage == set(targets), sorted(set(targets)-coverage)
@@ -180,6 +180,7 @@ def check_papers():
 
 
 def metadata(titles):
+    historical=['Sharp Two-Hub Euclidean Tensor-Price Ceilings on Planar Lattices', titles[1]]
     lean = ROOT/'04_lean'
     fp = lean/'formalization.yaml'
     assert 0 < fp.stat().st_size <= 256*1024
@@ -204,7 +205,7 @@ def metadata(titles):
         for s in sources)
     assert any(s.get('id','').endswith('/openai/math/blob/main/lean/docs/379.md')
                for s in sources)
-    for folder, title in zip(('paper_grid','paper_nof'), titles):
+    for folder, title in zip(('paper_grid','paper_nof'), historical):
         assert any(s['title'] == title and s['relationship'] == 'formalizes' and
                    (lean/s['id']).resolve() == ROOT/folder/'main.pdf' for s in sources)
     for s in sources:
@@ -223,7 +224,7 @@ def metadata(titles):
         assert cff['cff-version'] == '1.2.0' and cff['license'] == 'MIT'
         assert cff['authors'] == [{'given-names':'Haozun','family-names':'Huang',
                                     'orcid':'https://orcid.org/'+ORCID}]
-        assert [ref['title'] for ref in cff['references']] == titles
+        assert [ref['title'] for ref in cff['references']] == (historical if directory==lean else titles)
         if directory == lean:
             assert cff['title'] == project['name']
     pack = (ROOT/'release/SUBMISSION_PACK.md').read_text('utf8')
@@ -271,6 +272,25 @@ def lean_record():
     print('27 mapped targets, 3 original Lean files and 6-checker log preserved, no Lean run')
 
 
+def grid_checks():
+    report = json.loads((ROOT/'release/build-report.json').read_text('utf8'))
+    assert report['pages']==38 and not any(report['final_log_counts'].values())
+    for name,key in [('main.pdf','pdf_sha256'),('main.tex','source_sha256')]:
+        assert sha256((ROOT/'paper_grid'/name).read_bytes()).hexdigest()==report[key]
+    checks = ROOT/'grid_checks'
+    with zipfile.ZipFile(ROOT/'release/02-Grid-Prices-2.0.0-source.zip') as z:
+        assert z.testzip() is None and z.read('main.tex')==(ROOT/'paper_grid/main.tex').read_bytes()
+        for name in ['real_capacity','lists_trees','slabs_and_metrics','stress']:
+            assert z.read('scripts/'+name+'.py')==(checks/(name+'.py')).read_bytes()
+            expected=checks/(name+'.txt')
+            assert z.read('audit/'+name+'.txt')==expected.read_bytes()
+            run=subprocess.run([sys.executable,'-B',name+'.py'],cwd=checks,check=True,
+                               env=dict(os.environ,PYTHONIOENCODING='utf-8'),
+                               capture_output=True,encoding='utf8')
+            assert run.stdout==expected.read_text('utf8'),name
+            print(name,'PASS')
+
+
 if __name__=='__main__':
     if not __debug__:
         raise SystemExit('Use Python with assertions enabled.')
@@ -288,6 +308,7 @@ if __name__=='__main__':
                          if p.is_file() and p.name != 'MANIFEST.sha256'}, d
     assert global_files == expected, sorted(global_files ^ expected)
     titles = check_papers()
+    grid_checks()
     metadata(titles)
     lean_record()
     for name in DIRS[:3]:

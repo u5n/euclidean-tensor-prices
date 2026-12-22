@@ -1,0 +1,7 @@
+2 by 2 unordered balanced cuts 3 minimax scalar scores t=1,2,unlimited 0 2 2
+3 by 3 unordered balanced cuts 210 minimax scalar scores t=1,2,unlimited 0 2 3
+Walsh and dyadic sums q=4,16. Checked 65536 anchor patterns and all 16 integer routes. Largest observed load 12
+Haar flows exact, balanced Parseval identities 25883
+Linear-list endpoint, all translated fine-scale boundary checks 25883
+Weighted tree identity specializations 864
+Exponent checks OK

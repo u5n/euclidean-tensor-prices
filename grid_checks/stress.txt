@@ -1,0 +1,5 @@
+symbolic critical powers and partial-coloring margins checked
+unequal heavy path instances 1218
+product-tree direction comparisons 38400 largest observed (4) ratio 54/23
+naive orthogonal branch curvature bound rejected on opposite rays
+three-color fixed-shell covariance exact for every shell on seven sites

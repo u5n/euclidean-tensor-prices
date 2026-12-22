@@ -4,19 +4,21 @@ Haozun Huang · [ORCID 0009-0001-3656-0400](https://orcid.org/0009-0001-3656-040
 
 The manuscripts are independent preprints. The companion Lean software formalizes selected supporting lemmas.
 
-## A · Grid geometry and algebraic circuits
+## A · Euclidean Tensor Prices on Planar Lattices — Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits
 
-**Title** — Sharp Two-Hub Euclidean Tensor-Price Ceilings on Planar Lattices
+Haozun Huang (2026). Version 2.0.0. [Zenodo 10.5281/zenodo.25511020](https://doi.org/10.5281/zenodo.25511020) · CC BY 4.0, with the accompanying code under MIT.
 
-**Subtitle** — Adaptive Placement Lists, Zero-Cost Commensurability, and Grid Circuit Lower Bounds
+[38-page PDF](../paper_grid/main.pdf) · [Standalone TeX](../paper_grid/main.tex) · [Source archive](02-Grid-Prices-2.0.0-source.zip) · [Computational checks](../grid_checks/README.md)
 
-**Files** — [Manuscript, 23 pages](../paper_grid/main.pdf) · [Self-contained TeX](../paper_grid/main.tex) · [Exact checks](../02_grid/check.py) · [Recorded results](../02_grid/run.log)
+**Subjects** · cs.CC, math.CO · MSC 68Q17, 05C40, 05D40, 52A40
 
-**Subjects** — cs.CC, math.CO. **Keywords** — Euclidean tensor prices, square grids, two-hub comparison, spectral graph theory, discrepancy, adaptive placements, algebraic circuit complexity, border complexity.
+**Keywords** · Euclidean tensor prices, planar lattices, adaptive placements, Steiner routing trees, grid border circuits, discrepancy, Green functions, Hamiltonian cycle
 
 ### Abstract
 
-How much rank can be excluded by comparing two suppliers across every balanced cut of a square grid? With $w$ bits per edge, the optimal uniform-charge bridge budget is of order $w^{3/2}/(\ln w)^{5/4}$. Summing the individual cut prices improves this by a factor of order $\sqrt{\ln w/\ln\ln w}$. The same optimized orders persist when each cut may choose its preferred geometry from up to $r^{1/16}$ independently fixed placements on a side-$r$ grid. The proof constructs many common cuts by random sign waves, control of directional variances and repeated partial coloring. We also bound the entropy of small-saving cuts at zero bridge cost under a denominator condition, exhibit a rational obstruction without that bound, and determine how deletion changes the thresholds. A lattice energy comparison extends the planar result to sparse sets of sites. The paper derives a direct all-field grid border circuit bound and gives a separate binary projection of directed Hamiltonian cycle, including characteristic two.
+For the grid state sums of OpenAI’s “Paths, trees and grids separate Valiant’s hierarchy”, we determine how much a two-hub Euclidean price comparison gains when each cut may choose its terminal placement from a list. With d vertices and w bits per edge, the critical size among fixed powers is d^(2/3). At that power both selector rules attain a bridge budget of order w^(3/2), and for 2/3 < a < 1 a list of size d^a gives order w^(2/(2−a)). We identify two logarithmic crossover scales and bound the linear endpoint to within iterated logarithms. Fixed supplier trees, including Euclidean Steiner routing, preserve the single-placement orders. For real capacities in [1/2, 2] the least fixed bridge for the small-boundary entropy estimate is 8/3. A slab of logarithmic thickness attains the optimal bounded-load order in the direct common-site comparison, yielding an all-field border circuit lower bound of exp(Ω((ln n)^(3/2)/(ln ln n)^(1/4))) on cubic grids. We also give a unit-multiplicity binary grid projection of directed Hamiltonian cycle of order a with side O(a log a) and a dimension-independent obstruction for products of real trees and Hadamard manifolds.
+
+The [first edition](https://doi.org/10.5281/zenodo.25507740) is preserved at [the original commit](https://github.com/u5n/euclidean-tensor-prices/tree/cd53802bdd28a2d91ee4437666fc1d71663b1b71/paper_grid). Its title appears in the unchanged Lean metadata. The earlier notes under [02_grid](../02_grid/limits.md) use the original equation numbers.
 
 ## B · NOF communication and Boolean complexity
 

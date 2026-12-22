@@ -1,0 +1,7 @@
+9 by 9 core verified on all 144 edges and 81 vertices
+square 100 min capacity 5824/9999 max 2, exact divergence OK
+square 101 min capacity 107059/183600 max 2, exact divergence OK
+square 256 min capacity 117832/196605 max 2, exact divergence OK
+square 257 min capacity 712651/1188864 max 2, exact divergence OK
+oriented path tests 1194
+endpoint and rounding inequalities OK

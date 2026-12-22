@@ -1,0 +1,59 @@
+{
+  "engine": "This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026)",
+  "command": "pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode main.tex",
+  "passes": 3,
+  "source_sha256": "5947cfae582310aed7a6095fdb0195546e34e1fe6ec3a48d4221d9c8377cb48f",
+  "pdf_sha256": "297748e7d0f6e2fc514b1842f892a5b447ed65555cc958df86c08b84fe9599e9",
+  "pages": 38,
+  "bibliography_entries": 15,
+  "final_log_counts": {
+    "errors": 0,
+    "warnings": 0,
+    "undefined_references": 0,
+    "undefined_citations": 0,
+    "overfull": 0,
+    "underfull": 0,
+    "missing_glyphs": 0
+  },
+  "statement_pages": {
+    "thm-square": [
+      "A",
+      2
+    ],
+    "thm-lists": [
+      "B",
+      3
+    ],
+    "thm-trees": [
+      "C",
+      4
+    ],
+    "thm-capacities": [
+      "D",
+      4
+    ],
+    "thm-slabs": [
+      "E",
+      4
+    ],
+    "thm-projection": [
+      "F",
+      5
+    ],
+    "thm-products": [
+      "G",
+      5
+    ]
+  },
+  "section_starts": [
+    1,
+    6,
+    17,
+    24,
+    26,
+    31,
+    33,
+    38
+  ],
+  "all_fonts_embedded": true
+}

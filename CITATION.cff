@@ -10,23 +10,29 @@ authors:
 license: MIT
 abstract: >-
   Companion software, exact finite certificates and Lean 4 lemmas for two
-  independent manuscripts on Euclidean tensor prices, grid circuit lower bounds,
+  independent manuscripts on Euclidean tensor prices, adaptive placements, Steiner routing trees, grid border circuits,
   number-on-forehead communication and Boolean complexity.
 keywords:
-  - tensor prices
+  - Euclidean tensor prices
+  - planar lattices
+  - adaptive placements
+  - Steiner routing trees
+  - grid border circuits
   - communication complexity
-  - grid tensors
   - Lean 4
   - algebraic complexity
 references:
   - type: unpublished
-    title: "Sharp Two-Hub Euclidean Tensor-Price Ceilings on Planar Lattices"
+    title: "Euclidean Tensor Prices on Planar Lattices — Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits"
     authors:
       - family-names: Huang
         given-names: Haozun
         orcid: "https://orcid.org/0009-0001-3656-0400"
+    version: "2.0.0"
+    doi: "10.5281/zenodo.25511020"
     year: 2026
   - type: unpublished
+    doi: "10.5281/zenodo.25507757"
     title: "Integral Orbits, Halfspace Depth, and Natural-Property Barriers for Euclidean Tensor Prices in NOF and Boolean Complexity"
     authors:
       - family-names: Huang
