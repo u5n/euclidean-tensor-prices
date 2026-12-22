@@ -1,24 +1,47 @@
-# Citation and release information
+# Paper A v2.1.0 · Release and citation information
 
-Haozun Huang · [ORCID 0009-0001-3656-0400](https://orcid.org/0009-0001-3656-0400) · [GitHub](https://github.com/u5n/euclidean-tensor-prices) · [MIT](../LICENSE)
+Haozun Huang · [ORCID 0009-0001-3656-0400](https://orcid.org/0009-0001-3656-0400) · [GitHub](https://github.com/u5n/euclidean-tensor-prices) · [Zenodo 10.5281/zenodo.25536683](https://doi.org/10.5281/zenodo.25536683)
 
-The manuscripts are independent preprints. The companion Lean software formalizes selected supporting lemmas.
+## Euclidean Tensor Prices on Planar Lattices — Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits
 
-## A · Euclidean Tensor Prices on Planar Lattices — Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits
+[32-page PDF](01-Grid-Prices-2.1.0.pdf) · [Single-file source](03-Grid-Prices-2.1.0.tex) · [Source and checks](02-Grid-Prices-2.1.0-source.zip) · [Checksums](SHA256SUMS) · [Bibliography review](REFERENCES.md)
 
-Haozun Huang (2026). Version 2.0.0. [Zenodo 10.5281/zenodo.25511020](https://doi.org/10.5281/zenodo.25511020) · CC BY 4.0, with the accompanying code under MIT.
-
-[38-page PDF](../paper_grid/main.pdf) · [Standalone TeX](../paper_grid/main.tex) · [Source archive](02-Grid-Prices-2.0.0-source.zip) · [Computational checks](../grid_checks/README.md)
-
-**Subjects** · cs.CC, math.CO · MSC 68Q17, 05C40, 05D40, 52A40
+**Classification** · cs.CC, math.CO · MSC 2020 68Q17, 05C40, 05D40, 52A40
 
 **Keywords** · Euclidean tensor prices, planar lattices, adaptive placements, Steiner routing trees, grid border circuits, discrepancy, Green functions, Hamiltonian cycle
 
+**Licenses** · CC BY 4.0 for the manuscript and TeX source · MIT for software
+
 ### Abstract
 
-For the grid state sums of OpenAI’s “Paths, trees and grids separate Valiant’s hierarchy”, we determine how much a two-hub Euclidean price comparison gains when each cut may choose its terminal placement from a list. With d vertices and w bits per edge, the critical size among fixed powers is d^(2/3). At that power both selector rules attain a bridge budget of order w^(3/2), and for 2/3 < a < 1 a list of size d^a gives order w^(2/(2−a)). We identify two logarithmic crossover scales and bound the linear endpoint to within iterated logarithms. Fixed supplier trees, including Euclidean Steiner routing, preserve the single-placement orders. For real capacities in [1/2, 2] the least fixed bridge for the small-boundary entropy estimate is 8/3. A slab of logarithmic thickness attains the optimal bounded-load order in the direct common-site comparison, yielding an all-field border circuit lower bound of exp(Ω((ln n)^(3/2)/(ln ln n)^(1/4))) on cubic grids. We also give a unit-multiplicity binary grid projection of directed Hamiltonian cycle of order a with side O(a log a) and a dimension-independent obstruction for products of real trees and Hadamard manifolds.
+For the square-grid state sums of OpenAI’s “Paths, trees and grids separate Valiant’s hierarchy”, we study two-hub Euclidean tensor prices with a choice of terminal placements. On d vertices with w bits per edge, a list of size ⌊d^a⌋ changes the optimal bridge budget at a = 2/3. Both the uniform and direct-sum tests attain Θ(w^(3/2)) there and Θ(w^(2/(2−a))) for 2/3 < a < 1. Their logarithmic crossover scales differ. Any fixed weighted supplier tree with free Steiner sites preserves the single-placement orders. For capacities in [1/2, 2] the least fixed bridge cost guaranteeing our small-saving count uniformly for 1/ln r ≤ p ≤ 1/16 on the r-square is 8/3. A slab of logarithmic thickness attains the bounded-load optimum for the direct sum. The resulting border circuit lower bound on cubic grids is exp(Ω((ln n)^(3/2)/(ln ln n)^(1/4))) over every field. We also project directed Hamiltonian cycle of order a from a binary grid of side O(a log a) with unit multiplicities and bound savings in products of real trees and Hadamard manifolds.
 
-The [first edition](https://doi.org/10.5281/zenodo.25507740) is preserved at [the original commit](https://github.com/u5n/euclidean-tensor-prices/tree/cd53802bdd28a2d91ee4437666fc1d71663b1b71/paper_grid). Its title appears in the unchanged Lean metadata. The earlier notes under [02_grid](../02_grid/limits.md) use the original equation numbers.
+### Citation and version history
+
+~~~bibtex
+@misc{Huang2026GridPrices,
+  author = {Huang, Haozun},
+  title = {{Euclidean Tensor Prices on Planar Lattices} ---
+           Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits},
+  year = {2026},
+  publisher = {Zenodo},
+  version = {2.1.0},
+  doi = {10.5281/zenodo.25536683},
+  url = {https://doi.org/10.5281/zenodo.25536683}
+}
+~~~
+
+Theorem C optimizes over sides admitting a balanced labeled partition. Theorem D makes necessity uniform over capacity assignments and placements. The finite example in Theorem G uses two suppliers, one unit-weight link and the original balance interval. The printed 144-entry flow certificate is on page 24.
+
+Use [the first edition](https://doi.org/10.5281/zenodo.25507740) and [the preceding edition](https://doi.org/10.5281/zenodo.25511020) for historical comparisons. The [concept DOI](https://doi.org/10.5281/zenodo.25507739) covers all versions.
+
+### Relation to OpenAI problem 379
+
+For oai-math-revised, Theorems A and E strengthen the common-site comparison. Theorem B optimizes a geometric test with cut-dependent sites. Theorem F uses an independent projection. Page 5 lists inputs and credits earlier overlapping work. The [comparison](../audit/comparison.md) documents the baseline.
+
+### Hexagon disclosure
+
+OpenAI Codex generated the manuscript and technical derivations. Haozun Huang understood the broad research direction and chose which questions to pursue. Multiple AI agents reviewed the arguments, and four Python suites checked selected finite cases. Huang did not personally verify the technical mathematical derivations. He takes responsibility for the submission.
 
 ## B · NOF communication and Boolean complexity
 
@@ -43,7 +66,3 @@ Information-set tensors can attain a universal Euclidean price bound while their
 ### Scope
 
 We formalize 27 supporting results in Lean 4 using only Init. Rectangle fibers characterize two-view tests and visible overlap gives a recognition criterion. Integral tag maps and first-leg shears preserve affine encodings and have explicit inverses. Private columns recover the coefficients in an augmented row relation. On the geometric side we prove boundary rigidity, finite weighted split inequalities, a bounded zero-sum partition for labeled integer charges, fixed-cardinality moment identities, a rounding count and scalar inequalities for the two-hub objective. The analytic signing estimates, probabilistic existence arguments and circuit lower bounds remain outside the formalization.
-
-## Attribution
-
-Haozun Huang led the problem design and assumes responsibility for the mathematical claims, software and references. OpenAI Codex assisted with derivations, drafting, editing, code and Lean. Each manuscript includes its own disclosure and formalization boundary. The [OpenAI 379 inventory](https://github.com/openai/math/blob/main/lean/docs/379.md) describes the upstream scope.

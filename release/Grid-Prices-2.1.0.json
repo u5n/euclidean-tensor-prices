@@ -1,0 +1,56 @@
+{
+  "title": "Euclidean Tensor Prices on Planar Lattices — Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits",
+  "version": "2.1.0",
+  "language": "en",
+  "type": "preprint",
+  "status": "release",
+  "authors": [
+    {
+      "name": "Haozun Huang",
+      "orcid": "0009-0001-3656-0400"
+    }
+  ],
+  "abstract": "For the square-grid state sums of OpenAI’s “Paths, trees and grids separate Valiant’s hierarchy”, we study two-hub Euclidean tensor prices with a choice of terminal placements. On d vertices with w bits per edge, a list of size ⌊d^a⌋ changes the optimal bridge budget at a = 2/3. Both the uniform and direct-sum tests attain Θ(w^(3/2)) there and Θ(w^(2/(2−a))) for 2/3 < a < 1. Their logarithmic crossover scales differ. Any fixed weighted supplier tree with free Steiner sites preserves the single-placement orders. For capacities in [1/2, 2] the least fixed bridge cost guaranteeing our small-saving count uniformly for 1/ln r ≤ p ≤ 1/16 on the r-square is 8/3. A slab of logarithmic thickness attains the bounded-load optimum for the direct sum. The resulting border circuit lower bound on cubic grids is exp(Ω((ln n)^(3/2)/(ln ln n)^(1/4))) over every field. We also project directed Hamiltonian cycle of order a from a binary grid of side O(a log a) with unit multiplicities and bound savings in products of real trees and Hadamard manifolds.",
+  "keywords": [
+    "Euclidean tensor prices",
+    "planar lattices",
+    "adaptive placements",
+    "Steiner routing trees",
+    "grid border circuits",
+    "discrepancy",
+    "Green functions",
+    "Hamiltonian cycle"
+  ],
+  "msc2020": [
+    "68Q17",
+    "05C40",
+    "05D40",
+    "52A40"
+  ],
+  "subjects": [
+    "cs.CC",
+    "math.CO"
+  ],
+  "license": "CC-BY-4.0",
+  "software_license": "MIT",
+  "related": [
+    {
+      "relation": "isNewVersionOf",
+      "identifier": "10.5281/zenodo.25511020",
+      "scheme": "doi"
+    }
+  ],
+  "files": [
+    "01-Grid-Prices-2.1.0.pdf",
+    "02-Grid-Prices-2.1.0-source.zip"
+  ],
+  "default_preview": "01-Grid-Prices-2.1.0.pdf",
+  "pages": 32,
+  "doi": "10.5281/zenodo.25536683",
+  "record_id": "25536683",
+  "parent_id": "25507739",
+  "publication_date": "2026-12-22",
+  "authorship_mode": "no-human-author-claimed",
+  "human_understanding": "some",
+  "provenance": "OpenAI Codex generated the manuscript and technical derivations. Haozun Huang understood the broad research direction and chose which questions to pursue. Multiple AI agents reviewed the arguments, and four Python suites checked selected finite cases. Huang did not personally verify the technical mathematical derivations. He takes responsibility for the submission."
+}

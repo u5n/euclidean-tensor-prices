@@ -28,8 +28,8 @@ references:
       - family-names: Huang
         given-names: Haozun
         orcid: "https://orcid.org/0009-0001-3656-0400"
-    version: "2.0.0"
-    doi: "10.5281/zenodo.25511020"
+    version: "2.1.0"
+    doi: "10.5281/zenodo.25536683"
     year: 2026
   - type: unpublished
     doi: "10.5281/zenodo.25507757"

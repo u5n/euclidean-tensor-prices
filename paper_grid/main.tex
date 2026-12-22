@@ -1,6 +1,8 @@
 \newcommand{\DoNotLoadEpstopdf}{} % This source requires no external figures.
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=1.14in,headheight=15pt,headsep=19pt,footskip=30pt]{geometry}
+\documentclass[10pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,needspace}
+\usepackage[margin=1.08in,headheight=15pt,headsep=16pt,footskip=27pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,fancyhdr}
 \usepackage[unicode,bookmarksnumbered=true]{hyperref}
 \definecolor{ink}{HTML}{153552}
@@ -28,12 +30,18 @@
 \newcommand{\ip}[2]{\left\langle #1,#2\right\rangle}
 \newcommand{\set}[1]{\left\{#1\right\}}
 \newcommand{\heading}[1]{\par\medskip\noindent\textbf{\color{ink}#1.}\enspace}
-\newcommand{\topmatter}[1]{\thispagestyle{plain}
+\title{Euclidean Tensor Prices on Planar Lattices \textemdash{} Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits}
+\author{Haozun Huang}
+\makeatletter
+\renewcommand{\maketitle}{\thispagestyle{plain}
 \begin{center}
-{\color{ink}\LARGE\bfseries #1\par}
-\vspace{13pt}{\large Haozun Huang}\par
+{\color{ink}\LARGE\bfseries Euclidean Tensor Prices on Planar Lattices\par}
+\vspace{5pt}{\large Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits\par}
+\vspace{11pt}{\large\@author}\par
 \smallskip{\small\href{https://orcid.org/0009-0001-3656-0400}{ORCID 0009-0001-3656-0400}}\par
-\end{center}\vspace{4pt}}
+\end{center}}
+\makeatother
+\newcommand{\subjclass}[2][]{\noindent{\small\textbf{#1 Mathematics Subject Classification.} #2.\par}}
 
 \newtheorem{thm}{Theorem}
 \renewcommand{\thethm}{\Alph{thm}}
@@ -43,25 +51,25 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\shorttitle}{Euclidean tensor prices on planar lattices}
 \newcommand{\keywords}[1]{\par\smallskip\noindent{\small\textbf{Keywords.} #1\par}}
-\hypersetup{pdftitle={Euclidean Tensor Prices on Planar Lattices — Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits},pdfsubject={Adaptive placement phase transitions and all-field bounds for grid state sums. Version 2.0.0.},pdfkeywords={Euclidean tensor prices, planar lattices, adaptive placements, Steiner routing trees, grid border circuits, discrepancy, Green functions, Hamiltonian cycle}}
+\hypersetup{pdftitle={Euclidean Tensor Prices on Planar Lattices \textemdash{} Adaptive Placements, Steiner Routing Trees, and Grid Border Circuits},pdfsubject={Adaptive placements and all-field border circuit bounds for grid state sums. Version 2.1.0.},pdfkeywords={Euclidean tensor prices, planar lattices, adaptive placements, Steiner routing trees, grid border circuits, discrepancy, Green functions, Hamiltonian cycle}}
 \begin{document}
-\topmatter{Euclidean Tensor Prices on Planar Lattices\\[8pt]
-{\large\mdseries Adaptive Placements, Steiner Routing Trees,\\[1pt]
-and Grid Border Circuits}}
+\maketitle
+
+
 \begin{abstract}\normalsize
-For the grid state sums of OpenAI's \emph{Paths, trees and grids separate Valiant's hierarchy}, we determine how much a two-hub Euclidean price comparison gains when each cut may choose its terminal placement from a list. On a planar lattice with $d$ vertices and $w$ bits per edge, the critical list size among fixed powers is $d^{2/3}$. At that power both selector rules attain a bridge budget of order $w^{3/2}$, and lists of size $d^a$ with $2/3<a<1$ attain order $w^{2/(2-a)}$. We determine the two logarithmic crossover scales and bound the linear endpoint to within iterated logarithms. Any fixed number of suppliers joined by a Euclidean Steiner tree preserves the single-placement orders. For real capacities in $[1/2,2]$ the least constant bridge supporting the small-boundary entropy estimate is $8/3$. A slab of logarithmic thickness attains the optimal bounded-load order for the direct comparison, giving an all-field border circuit lower bound of $\exp(\Omega((\ln n)^{3/2}/(\ln\ln n)^{1/4}))$ on cubic grids. We also project directed Hamiltonian cycle of order $a$ from a binary square of side $O(a\log a)$ with unit multiplicities and prove a dimension-independent obstruction for products of real trees and Hadamard manifolds.
+For the square-grid state sums of OpenAI's \emph{Paths, trees and grids separate Valiant's hierarchy}, we study two-hub Euclidean tensor prices with a choice of terminal placements. On $d$ vertices with $w$ bits per edge, a list of size $\lfloor d^a\rfloor$ changes the optimal bridge budget at $a=2/3$. Both the uniform and direct-sum tests attain $\Theta(w^{3/2})$ there and $\Theta(w^{2/(2-a)})$ for $2/3<a<1$. Their logarithmic crossover scales differ. Any fixed weighted supplier tree with free Steiner sites preserves the single-placement orders. For capacities in $[1/2,2]$ the least fixed bridge cost guaranteeing our small-saving count uniformly for $1/\ln r\le p\le1/16$ on the $r$-square is $8/3$. A slab of logarithmic thickness attains the bounded-load optimum for the direct sum. The resulting border circuit lower bound on cubic grids is $\exp(\Omega((\ln n)^{3/2}/(\ln\ln n)^{1/4}))$ over every field. We also project directed Hamiltonian cycle of order $a$ from a binary grid of side $O(a\log a)$ with unit multiplicities and bound savings in products of real trees and Hadamard manifolds.
 
 \end{abstract}
 \keywords{Euclidean tensor prices, planar lattices, adaptive placements, Steiner routing trees, grid border circuits, discrepancy, Green functions, Hamiltonian cycle.}
-{\small\noindent\textbf{2020 Mathematics Subject Classification.} 68Q17, 05C40, 05D40, 52A40.\par}
+\subjclass[2020]{68Q17, 05C40, 05D40, 52A40}
 
-\section{Introduction, phase diagram, and relation to recent work}
-A grid tensor carries an independent equality label on each edge. A circuit for its state sum offers a second way to deliver the labels. For each balanced cut, two suppliers can share a rank index and send the output legs to prescribed terminals. How far apart can one afford to put the suppliers? A long bridge excludes a large rank, but its cost must come out of the savings on the deliveries.
+\section{Introduction and main results}
+An equality label on each grid edge can travel directly between its endpoints or reach them from two suppliers sharing a rank index. A longer link between suppliers excludes larger ranks, but its cost must come from shorter deliveries. Which placements of the endpoints leave enough to pay for the link, for every balanced assignment of vertices to suppliers?
 
-There are two ways to pay for choosing the cut. One charges every cut for all choices. The other charges each cut according to its own saving, then sums the resulting weights. A square grid has unusually cheap interfaces, but very few of them. This separates the two rules by a factor of order $\sqrt{\ln w/\ln\ln w}$ at edge width $w$. We ask which changes to the routing problem remove the loss. Free Steiner sites preserve it. A choice of placements removes it at a precise power of the volume. Adding a third direction removes the planar Green function loss already at logarithmic thickness.
+A square grid has few cheap interfaces. Charging every cut for all choices therefore costs a factor of order $\sqrt{\ln w/\ln\ln w}$ in bridge budget compared with summing the individual weights. Free Steiner sites preserve this gap. A choice of placements closes it at a precise power of the volume. A third direction removes the planar Green function loss already at logarithmic thickness.
 
 \subsection{The geometric problem}
-Write $[r]=\{1,\ldots,r\}$, $G=([r]^2,\mathcal E)$ for the nearest-neighbor grid, $d=r^2$, $m=2r(r-1)$ and $L=\ln r$. All estimates with $L$ in a denominator concern sufficiently large $r$. Use one representative of each unordered cut $\{A,A^c\}$ with $d/3\le |A|\le 2d/3$. Set $\sigma_i=2\one_A(i)-1$. The vertex coordinates describe adjacency only.
+For $r\ge2$ write $[r]=\{1,\ldots,r\}$, $G=([r]^2,\mathcal E)$ for the nearest-neighbor grid, $d=r^2$, $m=2r(r-1)$ and $L=\ln r$. All estimates with $L$ in a denominator concern sufficiently large $r$. Use one representative of each unordered cut $\{A,A^c\}$ with $d/3\le |A|\le 2d/3$. Set $\sigma_i=2\one_A(i)-1$. The vertex coordinates describe adjacency only.
 
 A placement assigns a point $p_a$ to each incidence $a=(e,i)$ in a common finite-dimensional Euclidean space of arbitrary dimension. The points need not coincide at a vertex. For $e=ij$ write $\ell_e=\norm{p_{ei}-p_{ej}}$. For a standard Gaussian $g$ put
 \[
@@ -79,7 +87,7 @@ Projecting both hubs onto the closed convex hull of the terminals decreases dist
  \qquad
  \St:\quad \sum_A 2^{-w D_A(h)/W}<1 .
 \]
-The uniform test implies the direct-sum test. Either requires strictly positive savings everywhere. Counting both orientations leaves all the orders below unchanged. We use $\ln$ for natural logarithms, count bits with $\log_2$, and allow real $w,h$ in the geometry. Constants $C,c$ may change between occurrences.
+The uniform test implies the direct-sum test. Either requires strictly positive savings everywhere. Counting both orientations leaves all the orders below unchanged. Both $w$ and $h$ may be real in the geometric tests.
 
 For a graph $G$ with $d$ vertices the state sum has one slot per vertex and one variable per assignment of labels in $[q]$ to its incident edges,
 \[
@@ -87,6 +95,21 @@ For a graph $G$ with $d$ vertices the state sum has one slot per vertex and one 
 \]
 Write $B_F(G,q)$ for its degree-$d$ component border circuit size over a field $F$ in the model of \cite{grid}. Gates are binary $+,-,\times$, inputs may be affine and coefficient closure is over the algebraic closure of $F$. On the square abbreviate $Z_{G,q},B_F(G,q)$ by $Z_{r,q},B_F(r,q)$. The bridge budget is $wh$.
 
+\begin{center}\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Notation & Meaning throughout the main results\\ \midrule
+$d,m,L$ & Vertex and edge counts, and log side ($\ln r$ on squares, $\ln s$ on slabs)\\
+$W,T,D_A(h)$ & Gaussian width, direct delivery cost and optimized saving\\
+$w,h,wh$ & Bits per unit capacity, normalized bridge cost and bridge budget\\
+$\Ut,\St,\mathcal B_X$ & Uniform test, direct sum and optimal single-placement budget on squares\\
+$t,a,B_X$ & List size, list exponent and optimal list budget for test $X$\\
+$p,H(p),p_*(p)$ & Density, binary entropy in nats and $\max(p,1/3)$\\
+$k,\mathcal T,\Delta$ & Number of suppliers, routing tree and terminal diameter\\
+$q,Z_{G,q},B_F$ & Alphabet size, state sum and degree-component border size\\
+\bottomrule
+\end{tabular*}
+\end{center}
 \subsection{One placement and a list of placements}
 \begin{thm}[The square]\label{thm-square}
 For unit capacities the supremum of $h$ under the sole requirement $D_A(h)>0$ for every balanced cut is $\Theta(r/\sqrt L)$. For every $0\le h\le c r/\sqrt L$ with $c$ sufficiently small, the infima of the feasible edge widths are
@@ -113,6 +136,8 @@ Fix $t$ placements before revealing the cut. Each may have its own dimension and
 \]
 For $X=\Ut,\St$ let $B_X(w;a)$ be the supremum of $wh$ over square sides, $h$ and lists with $t\le\lfloor d^a\rfloor$ passing test $X$. Write $H(p)=-p\ln p-(1-p)\ln(1-p)$, with $0\ln 0=0$.
 
+\Needspace{15\baselineskip}
+\begin{samepage}
 \begin{thm}[Adaptive placements]\label{thm-lists}
 On the square grid with unit capacities, the following table gives $B_X(w;a)$ up to constant factors for fixed $a\ge0$ as $w\to\infty$. Intervals give lower and upper bounds separately.
 \begin{center}\normalfont
@@ -138,34 +163,36 @@ The two contributions match at the respective scales
  t_{\Ut}^*(d)=\frac{d^{2/3}}{(\ln d)^{5/3}},\qquad
  t_{\St}^*(d)=\frac{d^{2/3}}{\ln d\,(\ln\ln d)^{2/3}} .
 \]
-For $0\le a<1$ the positivity threshold remains $\Theta_a(r/\sqrt L)$. Put $\gamma=(1-a)/128$. If $1/L\le p\le1/2$, at least $\exp(dH(p)-O_a(d^{1-\gamma}))$ balanced cuts satisfy
+Return to $0\le a<1$ and $t\le\lfloor d^a\rfloor$. The optimal positivity threshold is $\Theta_a(r/\sqrt L)$. Put $\gamma=(1-a)/128$. For every such list and each $1/L\le p\le1/2$, at least $\exp(dH(p)-O_a(d^{1-\gamma}))$ balanced cuts satisfy
 \[
  F_A(h)\le C_a p/\sqrt L\qquad(h\ge d^{a/2+10\gamma}).
 \]
 Thus the fixed-side width orders in Theorem~\ref{thm-square} persist from that cost up to $cr/\sqrt L$.
 \end{thm}
+\end{samepage}
 
-For $2/3\le a<1$, the gain comes from choosing a shorter bridge on a much larger grid. Section~\ref{lists} realizes this trade by routing from a sparse set of anchors and testing their imbalances with a signed Walsh matrix.
+Above the transition and below the linear endpoint a shorter bridge on a larger grid pays for the gain. A signed Walsh matrix detects imbalances among sparse anchors.
 
 \subsection{Routing topology and edge capacities}
 Fix $k\ge2$ distinct marked vertices in a finite tree $\mathcal T$ with positive edge weights $\alpha_{uv}$. Each mark supplies a class of a labeled partition with sizes in $[d/(2k),3d/(2k)]$. In \eqref{obj} serve each incidence from its class site and charge
 \[
  h\mathcal L_{\mathcal T}=h\sum_{uv\in\mathcal T}\alpha_{uv}\norm{z_u-z_v}.
 \]
-All sites, including unmarked Steiner sites, are free to move. Maximize the saving over these sites. Charge $d\log_2 k$ in $\Ut$ and sum over the partitions in $\St$. For two marks we may also use the original balance window.
+All sites, including unmarked Steiner sites, are free to move. Maximize the saving over these sites. Charge $d\log_2 k$ in $\Ut$ and sum over the partitions in $\St$. For two marks the original balance window is also allowed. A side is admissible if at least one such partition exists. For $d\ge2k$ the floor and ceiling of $d/k$ suffice.
 
 \begin{thm}[Fixed supplier trees]\label{thm-trees}
-On the square grid with unit capacities with one placement, every fixed weighted supplier tree has positivity threshold $\Theta(r/\sqrt L)$ and optimal budgets of orders $\mathcal B_{\Ut}(w)$ and $\mathcal B_{\St}(w)$. The widths in Theorem~\ref{thm-square} apply for $r^{1/3}\le h\le cr/\sqrt L$. Constants may depend on the tree and its weights. The same conclusions hold for a choice from a fixed finite menu of such trees after seeing the partition, in particular for minimum Euclidean Steiner length on the $k$ marked sites.
+On admissible square grids with unit capacities and one placement, every fixed weighted supplier tree has positivity threshold $\Theta(r/\sqrt L)$ and optimal budgets of orders $\mathcal B_{\Ut}(w)$ and $\mathcal B_{\St}(w)$. The widths in Theorem~\ref{thm-square} apply for $r^{1/3}\le h\le cr/\sqrt L$. Constants may depend on the tree and its weights. The same conclusions hold for a choice from a fixed finite menu of such trees after seeing the partition, in particular for minimum Euclidean Steiner length on the $k$ marked sites.
 \end{thm}
 
-For two suppliers with variable capacities the difficult configurations lie nearly on a line. In the extreme case the bridge must pay for the overshoot of a scalar sum. The coefficient eight below is the largest incident capacity, and the factor $1/3$ comes from balance.
+For variable capacities the limiting obstruction is a scalar imbalance. The largest possible incident load is eight, and the smaller class must occupy at least a third of the grid.
 
+\Needspace{10\baselineskip}
 \begin{thm}[Real capacities]\label{thm-capacities}
-On the square let $1/2\le\mu_e\le2$, $1/L\le p\le1/2$ and $q(p)=\max(p,1/3)$. Every placement admits at least $\exp(dH(p)-Cd r^{-1/32})$ balanced cuts satisfying, simultaneously for $h\ge0$,
+On the square let $1/2\le\mu_e\le2$, $1/L\le p\le1/2$ and $p_*(p)=\max(p,1/3)$. Every placement admits at least $\exp(dH(p)-Cd r^{-1/32})$ balanced cuts satisfying, simultaneously for $h\ge0$,
 \begin{equation}\label{threshold}
- D_A(h)/W\le (8q(p)-h)_++Cp/\sqrt L .
+ D_A(h)/W\le (8p_*(p)-h)_++Cp/\sqrt L .
 \end{equation}
-Along any sequence of such parameters with $r\to\infty$, the universal count with exponent loss $O(d r^{-1/32})$ and saving ratio $O(p/\sqrt L)$ holds if and only if $(8q(p)-h)_+=O(p/\sqrt L)$. For $1/L\le p\le1/16$ the least fixed cost is $8/3$, including equality. If there is an integer $1\le D\le r^{1/32}$ with all $D\mu_e$ integral, the same small-saving count holds at $h=0$ throughout $[1/L,1/2]$.
+Along any sequence $(r,p,h)$ in these ranges with $r\to\infty$, the count uniform over all capacity assignments in $[1/2,2]^{\mathcal E}$ and all placements with exponent loss $O(d r^{-1/32})$ and saving ratio $O(p/\sqrt L)$ holds if and only if $(8p_*(p)-h)_+=O(p/\sqrt L)$. For $1/L\le p\le1/16$ the least fixed cost is $8/3$, including equality. If there is an integer $1\le D\le r^{1/32}$ with all $D\mu_e$ integral, the same small-saving count holds at $h=0$ throughout $[1/L,1/2]$.
 
 Allow deletion of at most $\lfloor e^{\kappa d}\rfloor$ cuts, $0\le\kappa\le\kappa_0$ for a small absolute $\kappa_0$, retaining the uniform charge $dW$. Put $u=\max(1/L,\kappa/\ln(1/\kappa))$, with ratio zero at zero. For $8/3\le h\le cr/\sqrt L$ the optimal widths are
 \begin{equation}\label{delrates}
@@ -189,7 +216,7 @@ Thickness $\lceil\ln s\rceil$ attains the optimal bounded-load order for the dir
  \log_2(1+B_F(G_n,n))\ge c w^{3/2}/(\ln w)^{1/4}.
 \]
 
-Optimize over finite subsets of $\Z^j$, all interactions of fixed bounded range allowing nearest neighbors, arbitrary positive capacities of bounded incident load, and all placements. For fixed $j$ the orders of the optimal bridge budgets are
+Fix a range that allows nearest neighbors and an incident load bound $B_0>0$. Optimize over finite subsets of $\Z^j$ with $d\ge2$, nonempty edge sets within that range, positive capacities of incident load at most $B_0$, and placements. For fixed $j$ the orders of the optimal bridge budgets are
 \[
 \begin{array}{c|cc}
  &\Ut&\St\\ \hline
@@ -212,21 +239,28 @@ For every $a\ge2$, $\mathrm{HC}_a$ is a projection of $Z_{r,2}$ for $r=O(a\log a
 with an absolute constant.
 \end{thm}
 
-Replace the norm distances in the tree problem by metric distances, take the supremum of the saving and use any charge $W\ge\Delta>0$, where $\Delta$ is the terminal diameter.
+\Needspace{12\baselineskip}
+Replace the norm distances in the supplier tree problem by metric distances, take the supremum of the saving and use any charge $W\ge\Delta>0$, where $\Delta$ is the terminal diameter.
 
 \begin{thm}[Products of trees and manifolds]\label{thm-products}
-Let the graph have $d$ vertices, bounded degree and $\Theta(d)$ unit edges. Let the terminal space be any finite $\ell_2$ product of complete real trees and finite-dimensional Hadamard manifolds. For each fixed weighted supplier tree there are $\exp(\Omega_k(d))$ balanced partitions with saving at most $C_k\Delta$ at zero cost and nonpositive saving for $h\ge C_{k,\mathcal T}\sqrt d$. Both tests require $w\gtrsim d$ and give $wh=O(w^{3/2})$, uniformly in the number and dimensions of the factors. Constants may depend on the degree and density bounds. On one real tree positivity forces $h=O_{k,\mathcal T}(1)$. In contrast, on a finite subset of $\ell_\infty$ with diameter charge, the square admits $h=r/6$ at $w=Cr$ for $\Ut$ and $w=C\ln r$ for $\St$.
+Let the graph have $d$ vertices, bounded degree and $\Theta(d)$ unit edges. Let the terminal space be any finite $\ell_2$ product of complete real trees and finite-dimensional Hadamard manifolds. For each fixed weighted supplier tree, all sufficiently large $d$ and every placement, there are $\exp(\Omega_k(d))$ balanced partitions with saving at most $C_k\Delta$ at zero cost and nonpositive saving for $h\ge C_{k,\mathcal T}\sqrt d$. Both tests require $w\gtrsim d$ and give $wh=O(w^{3/2})$, uniformly in the number and dimensions of the factors. Constants may depend on the degree and density bounds. On one real tree positivity forces $h=O_{k,\mathcal T}(1)$. For each square there also exists a finite subset of $\ell_\infty$ in which two suppliers with a unit-weight link, diameter charge and $d/3\le |A|\le2d/3$ admit $h=r/6$ at $w=Cr$ for $\Ut$ and $w=C\ln r$ for $\St$.
 \end{thm}
 
-\heading{Scope}
-Theorems~\ref{thm-square} and~\ref{thm-slabs} give direct circuit lower bounds because all summands deliver to the same output sites. Theorem~\ref{thm-lists} lets the chosen placement depend on the cut, so the larger list budgets do not transfer through the common-site inequality. Theorem~\ref{thm-trees} changes the routing cost, and Theorem~\ref{thm-products} bounds that test for the stated products with a diameter-dominating charge. Its finite metric example concerns distances alone. Theorem~\ref{thm-projection} uses a separate polynomial projection.
+\heading{External inputs and conventions}
+We use natural logarithms for entropy and $\log_2$ for bits. Unsubscripted $\log$ in order estimates has any fixed base greater than one. Constants $c,C$ may vary. The spectral normalization and closed sublevels of \cite[Theorem 1.1, Lemma 2.1]{price} and the balanced decomposition of \cite[Lemma 4.2]{grid} give the circuit implications in Theorems~\ref{thm-square} and~\ref{thm-slabs} at common output sites. Theorems~\ref{thm-lists}--\ref{thm-capacities} and~\ref{thm-products} concern the specified geometric tests. In particular a cut-dependent output placement changes the spectral comparison. Theorem~\ref{thm-projection} uses \cite[Theorem 1.1]{hc} after an explicit substitution.
 
 \subsection{Relation to recent work}
-OpenAI's three papers on problem~379 supply the price normalization and closed sublevels \cite[Theorem 1.1 and Lemma 2.1]{price}, the balanced decomposition and the original square bound \cite[Theorems 3.1 and 4.1, Lemmas 3.2 and 4.2]{grid}, and the Hamiltonian-cycle lower bound \cite[Theorem 1.1]{hc}. The square bound there is $n^{\Omega((\log n)^{1/12})}$. Section~\ref{circuits} traces the improvement to the Green function and the distribution of boundaries. The complete-polynomial separation of \cite[Theorem 1.1 and Corollary 1.2]{anth} uses a different quantitative estimate.
+OpenAI's square-grid bound for problem~379 is $n^{\Omega((\log n)^{1/12})}$ \cite[Lemma 3.2, Theorems 3.1 and 4.1]{grid}. Theorem~\ref{thm-square} uses the grid Green function for the score and the distribution of boundaries for the cost of selecting a cut. The separation in \cite[Theorem 1.1 and Corollary 1.2]{anth} proceeds through complete polynomials.
 
-Zhou \cite[Sections 3--6, especially Theorem 6.22]{zhou} develops log-sum pricing, network elimination, graph-format rank and simultaneous two-supplier bounds with freely chosen edge directions. Weisz \cite{weisz} obtains a quasi-polynomial ceiling on arbitrary grid placements. The sharp all-graph order and a uniform indirect consequence appear in \cite[Theorems 1--2]{twohub}. Its Lemmas 4--6 use a span, quadratic rounding and a covering argument. Here controlling the mass remaining after each partial coloring lets us treat many unrelated placements simultaneously. For hereditary partial discrepancy and rounding in general norms see Ercan \cite{ercan}.
+Zhou \cite[Sections 3--6, especially Theorem 6.22]{zhou} develops log-sum pricing, network elimination and simultaneous cut geometry with free edge directions. Weisz \cite{weisz} gives a quasi-polynomial ceiling for arbitrary grid placements. The sharp bounded-load order over all graphs and a uniform indirect consequence appear in \cite[Theorems 1--2]{twohub}. Lemmas 4--6 there use a span, quadratic rounding and a covering argument. We control the mass left in each placement after every partial coloring. This gives the simultaneous estimates for growing lists. For hereditary partial discrepancy in general norms see Ercan \cite{ercan}.
 
-Le Blanc \cite[Appendix A and Proposition B.3]{leblanc} studies many cuts and the grid Green function, with a linear-in-side exponent under a no-ports hypothesis. We quantify the effect of thickness and the selector charge. Notik \cite{notik} imposes planarity on terminal sites, whereas our lattice specifies adjacency. Higuchi \cite{higuchi} studies Gaussian norms for the square cluster state. Brand et al.\ \cite[Lemma 25]{brand} project the permanent with linear side overhead. Section~\ref{cycle} encodes a directed cycle by uniquely determined counter words. Work on real hyperbolic prices \cite{motavalli} and shared labels \cite{grenfell} motivates separating the cost of a network from the geometry of the terminal space in Section~\ref{products}.
+Le Blanc \cite[Theorem A.1]{leblanc} already bounds the actual two-supplier saving on exponentially many cuts of prescribed size in every complete CAT(0) space. Theorem~\ref{thm-products} treats fixed supplier trees and controls the bridge threshold in the stated products. Le Blanc also obtains a linear-in-side exponent under a no-ports hypothesis and uses the grid Green function for crossing trees \cite[Proposition B.3]{leblanc}. Notik \cite{notik} constrains the terminal plane, whereas here the lattice specifies adjacency. Higuchi \cite{higuchi} studies the square cluster state in Gaussian norm. Brand et al.\ \cite[Lemma 25]{brand} project the permanent with linear side overhead. Our cycle projection uses unique counter words. Hyperbolic prices \cite{motavalli} and shared-label prices \cite{grenfell} motivate the distinction between the routing tree and the terminal metric.
+
+\heading{Version note}
+The \href{https://doi.org/10.5281/zenodo.25507740}{original square estimates} appear in Theorem~\ref{thm-square}. Relative to \href{https://doi.org/10.5281/zenodo.25511020}{the preceding edition}, Theorem~\ref{thm-trees} excludes empty partition families, Theorem~\ref{thm-capacities} takes necessity uniformly over capacities, and the finite example in Theorem~\ref{thm-products} specifies its unit link and balance window.
+
+\heading{Proof architecture}
+The Green function supplies one placement for all cuts. For the converse, signed divergences control the linear gain, and transverse curvature controls displacement even at zero bridge cost (Section~\ref{hubs}). For lists, covariance truncation leaves enough entropy to shrink all remaining masses together (Section~\ref{sublinear}). For real capacities, a coupled path bounds the last scalar imbalance and an explicit flow attains the obstruction (Section~\ref{real}). The projection and metric arguments in Sections~\ref{cycle} and~\ref{products} are independent of the spectral estimates.
 
 \section{Sharp two-hub budgets and the slab thickness law}
 \label{construction}
@@ -283,7 +317,7 @@ Ties have probability zero. The mean vanishes, and the second moments have a sta
  F(\xi)\le \frac C{\ln b}\min(b,|\xi|^{-2}).
 \end{equation}
 
-Indeed, write $p_0$ for the density of $\theta$. Radial integration bounds its normalizing multiplier by $C/\ln b$. The scalar square wave has Fourier coefficients $c_0=0$, $|c_j|\le C/|j|$ by integration on the two half-periods. Phase averaging by Parseval makes the covariance a mixture with weights $|c_j|^2$ of the Fourier transforms of the laws of $j\theta$ modulo one. For $j\ne0$ that law has density
+Indeed, write $p_0$ for the density of $\theta$. Radial integration bounds its normalizing multiplier by $C/\ln b$. The scalar square wave has Fourier coefficients $c_0=0$, $|c_j|\le C/|j|$ by integration on the two half-periods. Averaging over the uniform shift and applying Parseval's identity makes the covariance a mixture with weights $|c_j|^2$ of the Fourier transforms of the laws of $j\theta$ modulo one. For $j\ne0$ that law has density
 \[
  \sum_{n\in\Z^2}|j|^{-2}p_0((\xi+n)/j).
 \]
@@ -339,7 +373,7 @@ Reveal the variables in order. Each conditional-mean increment is centered given
 \end{proof}
 
 \subsection{From signed vectors to hub savings}\label{hubs}
-Two hubs can move almost freely along a common wire direction. The remaining directions generate a quadratic loss. We isolate one possible weak direction before estimating the displacement. In these estimates let $r=\sqrt d$, $L=\ln r$, and assume bounded incident load and total capacity $m_\mu$.
+Two hubs can move almost freely in one common wire direction. We first choose the width cutoff and a span that contains the weakest direction. The signing estimates then control the mixed term for every midpoint at once. A paid bridge absorbs the low coordinates in \eqref{bridge-bound}. At zero cost the same estimate in \eqref{mixed} recovers curvature unless the wires are nearly parallel, the case treated in Section~\ref{parallel}. Here $r=\sqrt d$, $L=\ln r$, the incident load is bounded and $m_\mu=\sum_e\mu_e$.
 
 \subsubsection{First variation and a low-dimensional span}
 For each edge let $u_e$ point from its head terminal to its tail terminal, normalized to length one. At a collapsed edge choose any unit vector, enlarging the space if necessary. In all cases take $u_a=B_{ie}u_e$ at incidence $a=(e,i)$. In particular the two directions on a collapsed edge must be opposite. Define
@@ -517,9 +551,9 @@ For $j\ge3$ the upper bound is the all-graph order of \cite[Theorem 1]{twohub}. 
 Cubes ($b=s$) attain this order by \eqref{green}--\eqref{binom}, taking $s$ of order $(w/\sqrt{\ln w})^{1/3}$ with a small constant. They embed in every higher lattice dimension. Rescaling as in the planar case handles the prescribed load.
 
 \subsection{Transfer to border circuits}\label{circuits}
-All the cuts in \eqref{binom} use exactly the same output sites. This lets their costs enter a single spectral sum before taking the coefficient closure.
+Take the output sites together with one optimizing hub pair for each oriented cut, a single finite set. Convex projection in \eqref{obj} keeps all hubs in the terminal hull, so adding them preserves $W$. Give unused sites one-dimensional legs.
 
-By \cite[Theorem 3.1]{grid} and \cite[Theorem 1.1]{price} the price is $W\log_2\varphi$ for a common spectral point $\varphi$. Output legs have prescribed positions. Independent equality labels of sizes $q_e$ between pairs of positions have price $\sum_e\ell_e\log_2q_e$. Local linear maps can only decrease price. Independent labels therefore cost at most the sum of their individual prices. For terms $T_i$ at the same sites, the direct sum followed by sitewise addition has upper bound
+On this set the price is $W\log_2\varphi$ for one common spectral point $\varphi$ \cite[Theorem 3.1]{grid}. Independent equality labels of sizes $q_e$ between pairs of positions have price $\sum_e\ell_e\log_2q_e$. Local linear maps can only decrease price. Independent labels therefore cost at most the sum of their individual prices. For terms $T_i$ at the same sites, the direct sum followed by sitewise addition has upper bound
 \[
  W\log_2\left(\sum_i2^{\operatorname{price}(T_i)/W}\right)
 \]
@@ -546,37 +580,37 @@ The earlier $1/12$ in \cite[Lemma 3.2 and Theorem 4.1]{grid} can be traced to tw
 
 \section{Adaptive placement lists}\label{lists}
 \subsection{Line placements and integer flows}\label{anchors}
-A line placement converts the saving into an absolute cut sum. The bent phase in the Walsh matrix below preserves orthogonality while controlling the charge of every dyadic square. This second property is what keeps the congestion bounded.
+A line placement converts the saving into an absolute cut sum. Signing the Walsh columns by a bent function preserves orthogonality and bounds the charge of each dyadic square, hence the congestion.
 
 For an edge vector $f\in\{-1,1\}^{\mathcal E}$ place the tail at $f_e$ and head at $-f_e$. Width is 2 and
 \begin{equation}\label{lineprice}
  D_A(h)/W=(|\one_A^*B f|-h)_+ .
 \end{equation}
-Indeed, inside the segment every wire has zero slack in the first-variation identity of Section~\ref{hubs}. The signed difference of the hubs can have either sign and magnitude up to 2. Here $B$ takes outgoing minus incoming flow for the fixed edge orientation. Any integer flow $g$ with $|g_e|\le C$ for an integer $C$ is $C$ times the mean of $2C$ sign vectors. On edge $e$ give exactly $C+g_e$ of them the value $+1$. A real flow of the same bound is within $2C\,2^{-m}$ per edge of $C$ times a convex combination of $m+1$ sign vectors. Use $m$ binary digits of $(1+g_e/C)/2$ and a final all-negative row for unused weight. Taking $m=O(\log d)$ gives absolute error at most $1/100$ in every cut score. At least one sign vector attains the absolute average score divided by the scaling factor.
+Inside the segment every wire has zero slack in the first-variation identity of Section~\ref{hubs}. The hub difference ranges over $[-2,2]$, and $B$ gives outgoing minus incoming flow. For an integer $C\ge1$, an integer flow with $|g_e|\le C$ is $C$ times the mean of $2C$ sign vectors. Give exactly $C+g_e$ entries in column $e$ the value $+1$. For a real flow of the same bound, take the first $J$ binary digits of $(1+g_e/C)/2$, using trailing ones at the endpoint $1$. Replace bits by signs and assign the remaining weight $2^{-J}$ to the all-negative row. After scaling by $C$ the cut error is at most $2C|\partial A|2^{-J}\le1/100$ for $J=\lceil\log_2(400Cd)\rceil$. Some row attains at least the absolute mean score.
 
 \begin{lem}[Sparse anchors]\label{walsh}
-Let $r=bq$ with $q=4^j$ and $b\ge 1+\log_2 q$. Put $n=q^2$. For all sufficiently large $n$ there is a deterministic list of $O(n+\log d)$ line placements with
+Let $r=bq_0$ with $q_0=4^j$ and $b\ge 1+\log_2 q_0$. Put $n=q_0^2$. For all sufficiently large $n$ there is a deterministic list of $O(n+\log d)$ line placements with
 \[
  \min_A\max_f |\one_A^*B f|\ge c\sqrt n .
 \]
 \end{lem}
 \begin{proof}
-Tile the square by $n$ disjoint $b$-squares and select the same relative anchor in each. Write $x_i$ for membership of these anchors in $A$. A flow from each anchor to uniform mass in its own tile, averaging paths from that anchor, has congestion at most one. Its score is $\sum_i x_i-n|A|/d$. The digit implementation above suffices if $|\bar x-|A|/d|\ge1/12$.
+Tile the square by $n$ disjoint $b$-squares, indexed in each coordinate from $0$ to $q_0-1$. Choose the same relative anchor in each. Write $x_i$ for membership of these anchors in $A$. A flow from each anchor to uniform mass in its own tile, averaging paths from that anchor, has congestion at most one. Its score is $\sum_i x_i-n|A|/d$. The digit implementation above suffices if $|\bar x-|A|/d|\ge1/12$.
 
 For the other case construct an $n\times n$ signed orthogonal matrix $U$ (rows of norm $\sqrt n$). Write each tile coordinate in $2j$ binary digits, starting with the least significant. Multiply each column of the Walsh matrix by
 \[
  (-1)^{\psi(x)+\psi(y)},\qquad \psi(x)=\sum_{i=0}^{j-1}x_{2i}x_{2i+1},
 \]
-where $x$ and $y$ are the two coordinates and subscripts here denote bits. For every row, the sum on an aligned dyadic square of side $s$ has magnitude at most $2s$, and on the full square exactly $q$. Indeed an adjacent pair of free bits contributes a factor of magnitude 2 by summing $(-1)^{uv+\alpha u+\beta v}$, while one unpaired free bit contributes at most 2. The two coordinates factor. Write the row sum as $\epsilon q$.
+where $x$ and $y$ are the two coordinates and subscripts here denote bits. For every row, the sum on an aligned dyadic square of side $s$ has magnitude at most $2s$, and on the full square exactly $q_0$. Indeed an adjacent pair of free bits contributes a factor of magnitude 2 by summing $(-1)^{uv+\alpha u+\beta v}$, while one unpaired free bit contributes at most 2. The two coordinates factor. Write the row sum as $\epsilon q_0$.
 
-Choose $S$ consisting of one fixed-corner tile per aligned $\sqrt q$-square, so $|S|=q$. Subtract $\epsilon\one_S$ from the row. The new charges $c_i$ sum to zero, satisfy $|c_i|\le2$, and satisfy $|\sum_{i\in Q} c_i|\le 3s$ on each aligned dyadic $s$-square $Q$ because the number from $S$ is at most one for $s<\sqrt q$ and $s^2/q\le s$ otherwise.
+Choose $S$ consisting of one fixed-corner tile per aligned $\sqrt{q_0}$-square, so $|S|=q_0$. Subtract $\epsilon\one_S$ from the row. The new charges $c_i$ sum to zero, satisfy $|c_i|\le2$, and satisfy $|\sum_{i\in Q} c_i|\le 3s$ on each aligned dyadic $s$-square $Q$ because the number from $S$ is at most one for $s<\sqrt{q_0}$ and $s^2/q_0\le s$ otherwise.
 
-These integer charges at the anchors can be routed with absolute congestion bounded by a constant. First spread them uniformly inside each tile at cost at most 2 per edge. At scale $s=1,2,\ldots,q/2$ through powers of two, replace the four uniform child densities in every parent by the parent density. The signed difference has zero total and absolute value at most $5/(b^2s)$ per site. In a square of side $N=2bs$ route any such difference of maximum magnitude $M$ by subtracting row means using row prefixes and then routing the row means using column prefixes. The horizontal cost is at most $2NM$ and vertical at most $NM$. Thus each scale costs at most $20/b$. The final mean is zero. The resulting real flow has integer divergence and absolute bound 22. To make it integral, look at edges of nonintegral value. No vertex is incident to exactly one, by integer divergence. Whenever any remain there is a cycle. Push around it up to the first adjacent integer in the signed direction on any edge, preserving divergence and the integer bounds. This terminates after at most the original number of edges. Fixed lexicographic choices make the construction deterministic.
+These integer charges at the anchors can be routed with absolute congestion bounded by a constant. First spread them uniformly inside each tile at cost at most 2 per edge. At scale $s=1,2,\ldots,q_0/2$ through powers of two, replace the four uniform child densities in every parent by the parent density. The signed difference has zero total and absolute value at most $5/(b^2s)$ per site. In a square of side $N=2bs$ route any such difference of maximum magnitude $M$ by subtracting row means using row prefixes and then routing the row means using column prefixes. The horizontal cost is at most $2NM$ and vertical at most $NM$. Thus each scale costs at most $20/b$. The final mean is zero. The resulting real flow has integer divergence and absolute bound 22. To make it integral, look at edges of nonintegral value. No vertex is incident to exactly one, by integer divergence. Whenever any remain there is a cycle. Push around it up to the first adjacent integer in the signed direction on any edge, preserving divergence and the integer bounds. This terminates after at most the original number of edges. Fixed lexicographic choices make the construction deterministic.
 
-Write $\bar x_S$ for the mean over $S$. The vector of scores of the corrected rows is $U(x-\bar x_S\one)$, since $U\one=q(\epsilon_{\rm row})_{\rm row}$. Hence the largest absolute score is at least $\|x-\bar x_S\one\|_2\ge\sqrt{n\bar x(1-\bar x)}$. In the second case $\bar x\in[1/4,3/4]$. Implement each flow by at most 44 line placements and apply \eqref{lineprice}.
+Write $\bar x_S$ for the mean over $S$. The vector of scores of the corrected rows is $U(x-\bar x_S\one)$, since $U\one=q_0(\epsilon_{\rm row})_{\rm row}$. Hence the largest absolute score is at least $\|x-\bar x_S\one\|_2\ge\sqrt{n\bar x(1-\bar x)}$. In the second case $\bar x\in[1/4,3/4]$. Implement each flow by at most 44 line placements and apply \eqref{lineprice}.
 \end{proof}
 
-For fixed $0<a<1$ choose $r$ a power of two, $q$ the largest power of four below $c_0r^a$, and $b=r/q$. Taking $c_0$ small puts the list within $d^a$ for large $r$. Both tests pass with $h=c_1 r^a$ and $w\ge C r^{2-a}$. Rounding $r$ down to a power of two gives $wh\gtrsim_a w^{2/(2-a)}$. The single placement in Section~\ref{construction} supplies the other term, also at $a=0$.
+For fixed $0<a<1$ choose $r$ a power of two, $q_0$ the largest power of four below $c_0r^a$, and $b=r/q_0$. Taking $c_0$ small puts the list within $d^a$ for large $r$. Both tests pass with $h=c_1 r^a$ and $w\ge C r^{2-a}$. Rounding $r$ down to a power of two gives $wh\gtrsim_a w^{2/(2-a)}$. The single placement in Section~\ref{construction} supplies the other term, also at $a=0$.
 
 \subsection{Small bridges and scalar rounding}
 One weak direction per placement needs an error of order $\sqrt t$. The entropy of discretized scalar sums controls those directions, leaving enough choices to bound the perpendicular components by concentration.
@@ -593,7 +627,7 @@ At a stage with $N$ remaining variables, take independent fair signs. Round each
  C_1\sqrt t\,t/N,&N>t .
  \end{cases}
 \]
-For $X$ a scalar sum, $\Pr(|X|\ge x\sqrt N)\le2e^{-x^2/2}$ by $\cosh u\le e^{u^2/2}$. Write $K$ for its rounded integer index, $u=\Delta_N/\sqrt N$. The entropy of $K$ is at most $C e^{-cu^2}$ if $u\ge1$ and at most $C+\ln(1/u)$ otherwise. Indeed for the first case $\mathbb E|K|\le\sum_{j\ge1}2e^{-(j-1/2)^2u^2/2}\le C e^{-u^2/8}$. Compare its law to weights proportional to $e^{-u^2|j|/16}$ on integers, using nonnegativity of relative entropy. In the second case use weights $e^{-u|j|}$ and $\mathbb E|K|\le1+1/u$. These estimates give joint entropy below $N/100$ for $C_1$ sufficiently large. For $N\le t$ use $t(2t/N)^{-c C_1^2}$. For $x=N/t>1$ the entropy per row divided by $x$ tends uniformly to zero by first bounding the tail by $(C+1.5\ln x)/x$ and then taking $C_1$ large on the remaining compact interval.
+For $X$ a scalar sum, $\Pr(|X|\ge x\sqrt N)\le2e^{-x^2/2}$ by $\cosh u\le e^{u^2/2}$. Write $K$ for its rounded integer index, $u=\Delta_N/\sqrt N$. The entropy of $K$ is at most $C e^{-cu^2}$ if $u\ge1$ and at most $C+\ln(1/u)$ otherwise. Indeed for the first case $\mathbb E|K|\le\sum_{j\ge1}2e^{-(j-1/2)^2u^2/2}\le C e^{-u^2/8}$. Compare its law to weights proportional to $e^{-u^2|j|/16}$ on integers, using nonnegativity of relative entropy. In the second case use weights $e^{-u|j|}$ and $\mathbb E|K|\le1+1/u$. These estimates give joint entropy below $N/100$ for $C_1$ sufficiently large. For $N\le t$ use $t(2t/N)^{-c C_1^2}$. For $x=N/t>1$ the entropy per row divided by $x$ tends uniformly to zero by first bounding the tail by $(C+\tfrac32\ln x)/x$ and then taking $C_1$ large on the remaining compact interval.
 
 By the second moment and Lemma~\ref{bd}, with probability at least $3/4$ all Hilbert sums have norm at most $C_2\sqrt{N\ln(2d)}$. Conditional on success, the entropy of the rounded vector is at most $N/75$ because conditioning on the binary event cannot increase the average entropy. Some successful cell therefore contains at least $(3/4)2^N e^{-N/75}$ signings. For sufficiently large $N$ this exceeds a Hamming ball of radius $N/4$, whose size is at most $e^{NH(1/4)}$. Half the difference of two such signings at distance greater than $N/4$ colors their disagreements at cost at most $\Delta_N$ per scalar and the same Hilbert bound. Repeat on the agreements. The sums of the displayed budgets are $O(\sqrt t)$ and $O(\sqrt{d\ln(2d)})$ by geometric decrease (below $t$, sum $\sqrt{(j+1)(3/4)^j}$ after grouping by size). Finish boundedly many variables arbitrarily.
 \end{proof}
@@ -619,13 +653,13 @@ In $\langle R,y\rangle-hs-S_0$ complete the square in $\|Py\|$ and use $s\le1$. 
 The same argument applies to every bounded-degree graph with $\Theta(d)$ edges.
 
 \subsection{Common waves for sublinear lists}\label{sublinear}
-When $h$ can absorb more low coordinates, a second argument recovers the planar logarithm. We remove the top covariance directions, then use a Gaussian exponential moment to control all the residual sums at each coloring step. Fix $0\le a<1$, $\gamma=(1-a)/128$, $1/L\le p\le1/2$ and set
+The gap $1-a$ must pay twice. Removing large covariance directions must leave few enough coordinates for a common entropy cell, and rounding the last boxes must cost less than the bridge. For $0\le a<1$ take $\gamma=(1-a)/128$. The respective margins are $1-5\gamma-(a+8\gamma)=115\gamma$ and $(a/2+10\gamma)-(a/2+7\gamma)=3\gamma$. Fix $1/L\le p\le1/2$ and set
 \[
  b=\lfloor d^\gamma\rfloor,\quad J_*=\lceil d^{8\gamma}\rceil,\quad
  T_*=d^{1-\gamma},\quad n_0=\lceil d^{a+9\gamma}\rceil.
 \]
 
-Normalize each placement to width one. With $\rho=C_\gamma/\sqrt L$, use $\omega_e=\min(1,\rho^2/\ell_e^2)$ (one on collapsed wires) and $U=2\sum_e\omega_e\gtrsim_\gamma d/L$. The span argument of Section~\ref{hubs} works with dimension $O_\gamma(d^{8\gamma})$ by choosing $C_\gamma$ sufficiently large. Successive differences at distance above $\rho$ from the preceding span give conditional Gaussian standard deviations above $\rho$, and $J_*$ such projections force expected range at least $(1-o(1))\rho\sqrt{\ln J_*}$, exceeding $\sqrt{2/\pi}$. Adjoin the bottom direction of $\sum_a\omega_eP_a$ and the first $J_*$ eigenvectors of $\sum_e u_e u_e^*$. Call the resulting space $E$. Then $v_e=\Pi_{E^\perp}u_e$ satisfies $\sum_e\|v_e\|^2\le U$ and $a_i=\sum_e B_{ie}v_e$ satisfies $\sum_i a_i a_i^*\preceq C(d/J_*) I$ by the eigenvalue tail and degree four. Low coordinates consist of the $E$ components of the original divergence in each placement and the vertex count. Total dimension is $k=O_a(d^{a+8\gamma})$.
+Normalize each placement to width one. With $\rho=C_\gamma/\sqrt L$, use $\omega_e=\min(1,\rho^2/\ell_e^2)$ (one on collapsed wires) and $U=2\sum_e\omega_e\gtrsim_\gamma d/L$. The span argument of Section~\ref{hubs} works with dimension $O_\gamma(d^{8\gamma})$ by choosing $C_\gamma$ sufficiently large. Successive differences at distance above $\rho$ from the preceding span give conditional Gaussian standard deviations above $\rho$, and $J_*$ such projections force expected range at least $(1-o(1))\rho\sqrt{\ln J_*}$, exceeding $\sqrt{2/\pi}$. Adjoin the bottom direction of $\sum_a\omega_eP_a$ and eigenvectors of $\sum_e u_e u_e^*$ for its largest $\min(J_*,n)$ eigenvalues, where $n$ is the ambient dimension. Call the resulting space $E$. Then $v_e=\Pi_{E^\perp}u_e$ satisfies $\sum_e\|v_e\|^2\le U$ and $a_i=\sum_e B_{ie}v_e$ satisfies $\sum_i a_i a_i^*\preceq C(d/J_*) I$ by the eigenvalue tail and degree four. Low coordinates consist of the $E$ components of the original divergence in each placement and the vertex count. Total dimension is $k=O_a(d^{a+8\gamma})$.
 
 Tile by outer squares of side $b^2$, independently translating a clipped side-$b$ tiling inside each. Give each small square an independent sign wave as in \eqref{wave} and flip sites independently at rate $p$. For each placement let $V_i$ denote the signed high-dimensional sum in the $i$th small box and let $M=\sum_i\|V_i\|^2$. Expected crossing squared mass is $O(U/b+d/b^2)=O(U/b)$. For internal divergence the estimate \eqref{wave} has factor $C/\ln b$ and for crossing endpoints the vertex estimate has factor $Cb/\ln b$. Their sum after squaring costs $O_a(U/L)$. Flips add at most $4p\sum\|a_i\|^2=O(pU)$ in expectation. Thus $\mathbb EM\le C_a pU$. Contributions from distinct outer squares are independent and each is at most $16b^6$. For independent nonnegative $X_i\le D$, convexity gives $\mathbb E\exp(\sum X_i/D)\le\exp((e-1)\sum\mathbb E X_i/D)$. Consequently the probability of $M>4C_a pU$ is at most $\exp(-c_a pU/b^6)$, summable over the entire list. With probability $1-o(1)$ the flip count also differs from $pd$ by at most $d^{2/3}$. Fix tilings and waves for which at least half the conditional mass of flip patterns succeeds. Each retained pattern has probability at most $\exp(-dH(p)+O(d^{2/3}\ln d))$.
 
@@ -652,7 +686,7 @@ On the last at most $n_0$ boxes use independent signs. Each low or high sum in e
 \]
 at a positive optimum. All terms in parentheses except $-h$ are $o(d^{a/2+10\gamma})$. Recording one bit per box and the orientation recovers the flip pattern, at a total cost of $O(d/b^2)$ bits. This proves the count of Theorem~\ref{thm-lists}. Taking $p=1/L$ also gives $\max_j\|R_j\|\le C_a r/\sqrt L$ on some balanced cut, proving the positivity ceiling by the first-variation identity. The placement in Section~\ref{construction} attains it.
 
-In particular, for $t\le r^{1/16}$ take $a=1/32$. The losses $O(d/b^2+d^{2/3}\ln d)$ are $O(d r^{-1/64})$, and $h\ge r^{1/3}$ suffices. If every placement has $\lambda_{\min}(\sum_aP_a)\ge r^{1/2}$, then $\lambda\gtrsim r^{1/2}/L$ and $K_r=O(r^{0.14})$. Now $A_0^2=o(\lambda)$ and the error in \eqref{quad} is $o(L^{-3/2})$ in width-one units, so the same count holds even at zero cost.
+In particular, for $t\le r^{1/16}$ take $a=1/32$. The losses $O(d/b^2+d^{2/3}\ln d)$ are $O(d r^{-1/64})$, and $h\ge r^{1/3}$ suffices. If every placement has $\lambda_{\min}(\sum_aP_a)\ge r^{1/2}$, then $\lambda\gtrsim r^{1/2}/L$ and $K_r=O(r^{7/50})$. Now $A_0^2=o(\lambda)$ and the error in \eqref{quad} is $o(L^{-3/2})$ in width-one units, so the same count holds even at zero cost.
 
 \subsection{The power transition and the logarithmic window}
 For $a<1$ consider three ranges. For $h\ge d^{a/2+10\gamma}$ use the simultaneous count with $p=1/L$. The count and score force $w\gtrsim dL^{3/2}$ for $\Ut$ and $w\gtrsim d\sqrt L\ln L$ for $\St$. Together with positivity these give the two single-placement orders (if $d<w^{1/2}$ the trivial $wh\le wr$ suffices). If $C\sqrt t<h<d^{a/2+10\gamma}$, \eqref{smallbridge} gives $w\gtrsim d/\ln^3(2d)$, hence $wh=O_a(w^{1+a/2+10\gamma}\ln^3(2w))$, below both orders. Finally at $h\le C\sqrt t$, \eqref{smallbridge} forces $w\gtrsim d/(d^{a/2}+\ln^3(2d))$. For fixed $a>0$ this gives $wh\lesssim_a w^{2/(2-a)}$, for $a=0$ the bridge is bounded. Bounded sides cause no issue by a straight cut with $r$ boundary edges. Equating $2/(2-a)$ to $3/2$ gives $a=2/3$. At equality the list removes both logarithmic losses.
@@ -689,7 +723,7 @@ For the lower bounds take $r$ dyadic. At the Haar scale $l=2^j$ there are $N=d/l
 $C d\sum_{j\ge j_0} j^2 4^{-j} e^{C K_j}<d/2$
 by taking $c_0$ small and then $j_0$ large, both absolute.
 
-Put $B_0=2^{j_0-1}$. To control finer scales, tile by squares of side $B_0$ and include the three other translates obtained by shifting by $B_0/2$ in one or both coordinates, clipping at the boundary. For each tiling use one anchor per tile and the flow to its tile mean as in Lemma~\ref{walsh}. Its value on each edge is a multiple of $1/B_0^2$ since the clipped side lengths are $B_0$ or $B_0/2$. Scale by $1/2$ if necessary for exact digits. Combine tile flows with the rows of a Walsh matrix of the next power-of-two order, padding the tile vector with zeros. This uses $O(d j_0/4^{j_0})$ sign placements including all four tilings, which fits the remaining half for large fixed $j_0$. If $\delta_I$ denotes anchor membership minus tile mean, orthogonality gives maximum score at least $\frac12(\sum_I\delta_I^2)^{1/2}$. Every mixed tile has $|\delta_I|\ge B_0^{-2}$ and at most $2B_0^2$ internal edges. Every edge is internal in at least one tiling. Consequently the maximum score $P$ over the whole list satisfies $P\gtrsim\sqrt{m_A}$, with a constant depending only on the fixed $j_0$. The sum of squared Haar coefficients at $j<j_0$ is also $O(P^2)$ by Parseval within the unshifted tiles, since only mixed tiles contribute and each contributes at most $B_0^2$.
+Put $B_0=2^{j_0-1}$. To control finer scales, tile by squares of side $B_0$ and include the three other translates obtained by shifting by $B_0/2$ in one or both coordinates, clipping at the boundary. For each tiling use one anchor per tile and the flow to its tile mean as in Lemma~\ref{walsh}. Send each destination's share along one fixed simple path. The flow on each edge is a multiple of $1/B_0^2$ since the clipped side lengths are $B_0$ or $B_0/2$. Scale by $1/2$ if necessary for exact digits. Combine tile flows with the rows of a Walsh matrix of the next power-of-two order, padding the tile vector with zeros. This uses $O(d j_0/4^{j_0})$ sign placements including all four tilings, which fits the remaining half for large fixed $j_0$. If $\delta_I$ denotes anchor membership minus tile mean, orthogonality gives maximum score at least $\frac12(\sum_I\delta_I^2)^{1/2}$. Every mixed tile has $|\delta_I|\ge B_0^{-2}$ and at most $2B_0^2$ internal edges. Every edge is internal in at least one tiling. Consequently the maximum score $P$ over the whole list satisfies $P\gtrsim\sqrt{m_A}$, with a constant depending only on the fixed $j_0$. The sum of squared Haar coefficients at $j<j_0$ is also $O(P^2)$ by Parseval within the unshifted tiles, since only mixed tiles contribute and each contributes at most $B_0^2$.
 
 At a coarser scale the head and tail bounds of Section~\ref{haar} give squared mass $O(lP+P^2/K_j)$ per type. Summing, the balanced variance forces
 \[
@@ -718,7 +752,7 @@ $A=\sum_c\|R_c\|^2\ge c_k(d/L+t)$ where $t$ counts edges joining unequal colors.
 \end{equation}
 We also require $O_k(b\sqrt Z)$ bounds on the four auxiliary sums of Section~\ref{hubs} in each class centered by $1/k$ of the total, where $Z$ denotes the listed mass bound. Centered class counts are to be $O_k(K_r)$.
 
-To prove this, choose the translated small boxes by crossing mass as in Lemma~\ref{sign}. In each box draw an independent frequency and phase as in Section~\ref{signing}, and label a vertex by the one of $k$ equal intervals containing its phase modulo one. For any fixed label, the centered interval indicator has zero mean and Fourier coefficients bounded by $1/(\pi|j|)$ for $j\ne0$. The alias calculation in \eqref{alias}--\eqref{wave} therefore gives the same difference and vertex bounds. Summed over labels and boxes, expected squared centered high sums are $O_k(U/L)$. Fix good waves and independently of the waves increment the color modulo $k$ at exactly $\lfloor pd\rfloor$ uniformly chosen sites. The new centered box sum has expectation a convex mixture of two old centered sums. Its variance is at most $2p\sum_{i\text{ in box}}\|a_i\|^2$, where $a_i$ is the high divergence. Indeed the covariance matrix for fixed-size inclusion is $\theta(1-\theta)d/(d-1)$ times the mean-zero projection, $\theta=\lfloor pd\rfloor/d$. The multiplier (difference of the two membership indicators) is at most one in magnitude. Thus at least half the patterns have total squared high mass $O_k(pU)$ by Markov. Each auxiliary array has squared box mass $O_k(b^2 Z)$ by Cauchy--Schwarz.
+To prove this, choose the translated small boxes by crossing mass as in Lemma~\ref{sign}. In each box draw an independent frequency and uniform shift as in Section~\ref{signing}, and label a vertex by the one of $k$ equal intervals containing its shifted argument modulo one. For any fixed label, the centered interval indicator has zero mean and Fourier coefficients bounded by $1/(\pi|j|)$ for $j\ne0$. The alias calculation in \eqref{alias}--\eqref{wave} therefore gives the same difference and vertex bounds. Summed over labels and boxes, expected squared centered high sums are $O_k(U/L)$. Fix good waves and independently of the waves increment the color modulo $k$ at exactly $\lfloor pd\rfloor$ uniformly chosen sites. The new centered box sum has expectation a convex mixture of two old centered sums. Its variance is at most $2p\sum_{i\text{ in box}}\|a_i\|^2$, where $a_i$ is the high divergence. Indeed the covariance matrix for fixed-size inclusion is $\theta(1-\theta)d/(d-1)$ times the mean-zero projection, $\theta=\lfloor pd\rfloor/d$. The multiplier (difference of the two membership indicators) is at most one in magnitude. Thus at least half the patterns have total squared high mass $O_k(pU)$ by Markov. Each auxiliary array has squared box mass $O_k(b^2 Z)$ by Cauchy--Schwarz.
 
 For each pattern rotate every box by a shift in $\mathbb Z/k$. For box $i$ and shift $s$ let $P_{is}$ contain all centered counts and centered low sums, with total dimension $D=O_k(r^{1/16})$ and column norms $O_k(b^2)$. Let $V_{is}$ stack all centered high and auxiliary sums divided respectively by $\sqrt{pU}$ and $b\sqrt Z$, omitting zero masses. We have $\sum_{is}\|V_{is}\|^2=O_k(1)$ since shifts permute classes. Both types of columns average to zero over shifts for each box. Start at $x_{is}=1/k$ in the product of probability simplices. Maintain $\sum x_{is}P_{is}=0$. When the dimension $f=\sum_i(|\operatorname{supp}x_i|-1)$ of the current face exceeds $2D$, there are at most $2f$ active columns in the nonsingleton boxes. Normalize nonzero active $V$ columns to unit length and keep zero columns zero. The Gram matrix has trace at most $2f$, hence strictly fewer than $f/2$ eigenvalues above four. In the face tangent space require, in addition to the $D$ low equations, that $(c_{is}\|V_{is}\|)_{is}$ be orthogonal to these eigenspaces. There is a nonzero direction $c$ with
 $\|\sum c_{is}V_{is}\|^2\le4\sum c_{is}^2\|V_{is}\|^2$.
@@ -747,55 +781,55 @@ absorbing $b\sqrt{S_0}$ by $b^2\le U\rho$. Insert this and \eqref{colors} in the
 \]
 For $h\ge r^{1/3}$ the first term is nonpositive. The bound and count yield the fixed-side necessities by the entropy comparison in Section~\ref{opt}. Equation \eqref{colors} and the tree identity also give $h=O_{\mathcal T}(r/\sqrt L)$ without the paid condition.
 
-For $h<r^{1/3}$, independent uniform colors give $\mathbb E\sum_c\|R_c\|^2=O_k(d)$ by degree four and cancellation of the total. A constant fraction are balanced with this sum $O_k(d)$. On them normalized saving is $O_k(r)$ by the tree identity or the supplier sum. Thus either test forces $r=O_k(w)$ and $wh=O_k(w^{4/3})$. The coloring was independent of topology, so the same obstruction works for every member of any fixed finite menu. For Euclidean Steiner length prune unmarked leaves and suppress unmarked degree-two sites. Since every remaining unmarked vertex has degree at least three, the degree sum leaves at most $k-2$ of them. There are only finitely many such unit-weight trees, including those with internal marks. This proves Theorem~\ref{thm-trees}.
+On the finitely many admissible sides with $d<2k$, the tree identity on one partition forces $h=O_{\mathcal T}(1)$ for positive saving, since every edge imbalance is bounded by $m$. On large sides with $h<r^{1/3}$, independent uniform colors give $\mathbb E\sum_c\|R_c\|^2=O_k(d)$ by degree four and cancellation of the total. A constant fraction are balanced with this sum $O_k(d)$. On them normalized saving is $O_k(r)$ by the tree identity or the supplier sum. Thus either test forces $r=O_k(w)$ and $wh=O_k(w^{4/3})$. The coloring was independent of topology, so the same obstruction works for every member of any fixed finite menu. For Euclidean Steiner length prune unmarked leaves and suppress unmarked degree-two sites. Since every remaining unmarked vertex has degree at least three, the degree sum leaves at most $k-2$ of them. There are only finitely many such unit-weight trees, including those with internal marks. This proves Theorem~\ref{thm-trees}.
 
 \section{The sharp bridge threshold for real capacities}\label{real}
-In the almost parallel case a single scalar charge can dominate the saving. Toggling a heavy negative change together with a heavy positive one keeps every downward jump at most $2B/3$ for charges bounded by $B$. The first crossing of a symmetric interval then costs only $B/3$, which is $8/3$ at the maximum incidence load.
+For charges bounded by $B$, pair each heavy negative change with a heavy positive one. The remaining downward jumps are at most $2B/3$, so the crossing argument in Lemma~\ref{pathlemma} needs half-width $B(\theta+\eta)$ at sampling density $\theta$, with limiting value $B/3$ for small $p$. We choose the cut before optimizing the hubs. The geometric estimate then takes $B=8$, and the source flow in \eqref{extreme} proves sharpness.
 
 \subsection{A coupled path through balanced cuts}
 \begin{lem}\label{pathlemma}
-Suppose $\sum_i x_i=0$, $|x_i|\le B$ with $B>0$. Also fix a bounded number of zero-sum Hilbert arrays $z_i$ with squared masses $Z=\sum_i\|z_i\|^2$, using a separate $Z$ for each. Put $\eta=r^{-1/16}$ and $q=\min(1/2,\max(p,1/3)+\eta)$. At least $\exp(dH(q)-O(\sqrt d\log^2 d))$ unordered balanced cuts satisfy
+Suppose $\sum_i x_i=0$, $|x_i|\le B$ with $B>0$. Also fix a bounded number of zero-sum Hilbert arrays $z_i$ with squared masses $Z=\sum_i\|z_i\|^2$, using a separate $Z$ for each. Put $\eta=r^{-1/16}$ and $\theta=\min(1/2,p_*(p)+\eta)$. At least $\exp(dH(\theta)-O(\sqrt d\log^2 d))$ unordered balanced cuts satisfy
 \[
- \left|\sum_{i\in A}x_i\right|\le B(q+\eta),\qquad
+ \left|\sum_{i\in A}x_i\right|\le B(\theta+\eta),\qquad
  \left\|\sum_{i\in A}z_i\right\|\le C\sqrt{Z\log d}.
 \]
 \end{lem}
 \begin{proof}
-Partition the indices into positive heavy, negative heavy and light according to $x_i>2B/3$, $x_i<-2B/3$ and the rest. Negate all $x_i$ if needed so the heavy populations $a,b$ obey $l=a-b\ge0$. Set $\delta=(ql-\lfloor l/2\rfloor)_+\le q$ (for odd $l=2j+1$, use $j(2q-1)\le0$). Prescribe mean selected counts $qa-\delta,qb$ and $q(d-a-b)$. They are feasible, including when $a=0$. Add the same uniform $U\in[0,1)$ to the two heavy means and take floors. Their difference is at most $\lfloor l/2\rfloor$ since the difference of the means is at most that integer. Round the light mean without bias as well. In each class sample a uniform subset of that size, independently given the counts.
+Partition the indices into positive heavy, negative heavy and light according to $x_i>2B/3$, $x_i<-2B/3$ and the rest. Negate all $x_i$ if needed so the heavy populations $a,b$ obey $l=a-b\ge0$. Set $\delta=(\theta l-\lfloor l/2\rfloor)_+\le \theta$ (for odd $l=2j+1$, use $j(2\theta-1)\le0$). Prescribe mean selected counts $\theta a-\delta,\theta b$ and $\theta(d-a-b)$. They are feasible, including when $a=0$. Add the same uniform $U\in[0,1)$ to the two heavy means and take floors. Their difference is at most $\lfloor l/2\rfloor$ since the difference of the means is at most that integer. Round the light mean without bias as well. In each class sample a uniform subset of that size, independently given the counts.
 
-For the resulting set $A_0$ and $Y=\sum_{A_0}x_i$, the equal-fraction contribution cancels, so $\mathbb EY\ge-B\delta\ge-Bq$. Since $Y\le Bd$,
-$\Pr(Y\ge-B(q+\eta))\ge\eta/(d+q+\eta)$. No conditional independence after this event will be needed.
+For the resulting set $A_0$ and $Y=\sum_{A_0}x_i$, the equal-fraction contribution cancels, so $\mathbb EY\ge-B\delta\ge-B\theta$. Since $Y\le Bd$,
+$\Pr(Y\ge-B(\theta+\eta))\ge\eta/(d+\theta+\eta)$. No conditional independence after this event will be needed.
 
-Plan to toggle every membership once. The signed change associated to an index is $-x_i$ inside $A_0$ and $x_i$ outside it. Among heavy changes, positive ones outnumber or equal negative ones by the count difference condition. Match every negative heavy change to a distinct positive one uniformly at random. Each matched pair is a single step. Other changes are single steps. Permute the steps uniformly. Every downward jump is at most $2B/3$, since a matched pair has net magnitude at most $B/3$. On the displayed event, either the starting value already qualifies or the path goes from above $B(q+\eta)$ to below its negative. The first crossing into or below that interval lands in it.
+Plan to toggle every membership once. The signed change associated to an index is $-x_i$ inside $A_0$ and $x_i$ outside it. Among heavy changes, positive ones outnumber or equal negative ones by the count difference condition. Match every negative heavy change to a distinct positive one uniformly at random. Each matched pair is a single step. Other changes are single steps. Permute the steps uniformly. Every downward jump is at most $2B/3$, since a matched pair has net magnitude at most $B/3$. On the displayed event, either the starting value already qualifies or the path goes from above $B(\theta+\eta)$ to below its negative. The first crossing into or below that interval lands in it.
 
 \heading{Control along the entire path} With probability $1-O(d^{-6})$ all the following estimates hold at all steps. To see the count estimates, first condition on the starting set and matching. The number $N$ of steps lies in $[d/2,d]$. At time $s$ the executed steps form a uniform $s$-subset. For a class of size $n$ the count changes are a sample of a list of numbers in $[-2,2]$ with sum of squares at most $2n$. Equivalently take independent Bernoulli selectors of parameter $s/N$ and condition on their total being $s$, an event of probability at least $1/(N+1)$ since $s$ is a mode. Lemma~\ref{bd} gives every class count
 \[
- n q_s+O(1+\sqrt{n\ln d}),\qquad q_s=q+(1-2q)s/N.
+ n \theta_s+O(1+\sqrt{n\ln d}),\qquad \theta_s=\theta+(1-2\theta)s/N.
 \]
-Indeed the unconditional mean interpolates between the initial and complementary counts. Thus all sets are balanced for large $r$, including when $q=1/2$.
+Indeed the unconditional mean interpolates between the initial and complementary counts. Thus all sets are balanced for large $r$, including when $\theta=1/2$.
 
-For the arrays, condition only on $N$ and the class counts at a given step. Permuting indices inside each class preserves the full sampling rule, including matching. The current set is uniform over the product of the three subset families. For a class of positive size $n$ and count $k$, the sum of its $z_i$ differs from $(k/n)\sum_{\rm class}z_i$ by $O(\sqrt{Z\ln d})$ except with probability $O(d^{-10})$. Indeed use independent Bernoulli selectors of mean $k/n$. The expectation of the norm of the centered sum is at most $\sqrt Z$ by its second moment. Changing selector $i$ changes that norm by at most $\|z_i\|$. Apply Lemma~\ref{bd}. Conditioning on the count costs at most $n+1$. A sufficiently large absolute multiple of $\sqrt{\ln d}$ absorbs this and all the union bounds. The count estimate and $\|\sum_{\rm class}z_i\|\le\sqrt{nZ}$ allow $k/n$ to be replaced by $q_s$ at the same cost. Sum and use the zero total. The concentration events are applied before conditioning on $Y$.
+For the arrays, condition only on $N$ and the class counts at a given step. Permuting indices inside each class preserves the full sampling rule, including matching. The current set is uniform over the product of the three subset families. For a class of positive size $n$ and count $k$, the sum of its $z_i$ differs from $(k/n)\sum_{\rm class}z_i$ by $O(\sqrt{Z\ln d})$ except with probability $O(d^{-10})$. Indeed use independent Bernoulli selectors of mean $k/n$. The expectation of the norm of the centered sum is at most $\sqrt Z$ by its second moment. Changing selector $i$ changes that norm by at most $\|z_i\|$. Apply Lemma~\ref{bd}. Conditioning on the count costs at most $n+1$. A sufficiently large absolute multiple of $\sqrt{\ln d}$ absorbs this and all the union bounds. The count estimate and $\|\sum_{\rm class}z_i\|\le\sqrt{nZ}$ allow $k/n$ to be replaced by $\theta_s$ at the same cost. Sum and use the zero total. The concentration events are applied before conditioning on $Y$.
 
-The successful event therefore has probability at least $\eta/(3d)$. At every step satisfying the count estimates a specified set has probability at most $\exp(-dH(q)+O(\sqrt d\log^2d))$, by the same permutation invariance. Indeed $\binom nk\ge e^{nH(k/n)}/(n+1)$, and $|H(u)-H(v)|\le H(|u-v|)$ by concavity and symmetry. Summing the entropy errors over three classes gives the stated loss, also for small classes by the trivial $n\ln2$ bound. Use $H(q_s)\ge H(q)$. Taking a union over at most $d+1$ steps and dividing by two for complements proves the lemma.
+The successful event therefore has probability at least $\eta/(3d)$. At every step satisfying the count estimates a specified set has probability at most $\exp(-dH(\theta)+O(\sqrt d\log^2d))$, by the same permutation invariance. Indeed $\binom nk\ge e^{nH(k/n)}/(n+1)$, and $|H(u)-H(v)|\le H(|u-v|)$ by concavity and symmetry. Summing the entropy errors over three classes gives the stated loss, also for small classes by the trivial $n\ln2$ bound. Use $H(\theta_s)\ge H(\theta)$. Taking a union over at most $d+1$ steps and dividing by two for complements proves the lemma.
 \end{proof}
 
 \subsection{From the path to the placement}\label{classmean}
 Recall $Q_*=\sum_a P_a$ and $\Lambda=\lambda_{\min}(Q_*)$ from Section~\ref{hubs}. When $\Lambda\ge r^{1/6}$, \eqref{quad} gives the desired count at zero cost for all the allowed real capacities and $p$, so monotonicity proves \eqref{threshold}.
 
 Otherwise use its bottom direction $v$, write $P=I-vv^*$ and take
-$x_i=\langle v,\sum_e B_{ie}\mu_e u_e\rangle$. These charges sum to zero and are bounded by 8. Take as Hilbert arrays the perpendicular parts of those same vertex sums and $\sum_{a\text{ at }i}P(p_a-\bar p)$, with the unweighted terminal mean $\bar p$. They have zero totals and squared masses at most $16\Lambda$ and $CdW^2$ by degree four. Lemma~\ref{pathlemma} gives $|\langle v,R\rangle|\le8(q+\eta)$, $\|PR\|\le C\sqrt{\Lambda\ln d}$ and a signed centered terminal sum of norm $O(W\sqrt{d\ln d})$.
+$x_i=\langle v,\sum_e B_{ie}\mu_e u_e\rangle$. These charges sum to zero and are bounded by 8. Take as Hilbert arrays the perpendicular parts of those same vertex sums and $\sum_{a\text{ at }i}P(p_a-\bar p)$, with the unweighted terminal mean $\bar p$. They have zero totals and squared masses at most $16\Lambda$ and $CdW^2$ by degree four. Lemma~\ref{pathlemma} gives $|\langle v,R\rangle|\le8(\theta+\eta)$, $\|PR\|\le C\sqrt{\Lambda\ln d}$ and a signed centered terminal sum of norm $O(W\sqrt{d\ln d})$.
 
 For the optimizing hubs let $y=z_+-z_-$ and $S_0$ be the slack in Section~\ref{hubs}. Each projected class mean lies within $O(W\sqrt{\ln d/d})$ of $P\bar p$ since each side has at least $2d/3$ incidences. With $r_a$ the terminal minus its assigned hub and $P_a$ perpendicular to the wire,
 $\|P_a r_a\|^2\le2W s_a$, $\sum_a\|P-P_a\|_{\rm op}^2=\Lambda$ and $\mu_e\ge1/2$. Therefore $\sum_a\|P r_a\|^2\le8WS_0+2W^2\Lambda$. Taking root-mean-squares within both classes bounds
 \[
  \|Py\|\le C(W\sqrt{\ln d/d}+\sqrt{WS_0/d}+W\sqrt{\Lambda/d}).
 \]
-In $\langle R,y\rangle-h\|y\|-S_0$, the longitudinal contribution including the bridge is at most $W(8(q+\eta)-h)_+$. Multiply the last display by the transverse bound and complete the square against $-S_0$. The extra normalized cost is at most
+In $\langle R,y\rangle-h\|y\|-S_0$, the longitudinal contribution including the bridge is at most $W(8(\theta+\eta)-h)_+$. Multiply the last display by the transverse bound and complete the square against $-S_0$. The extra normalized cost is at most
 $C(\sqrt{\Lambda/d}\ln d+\Lambda\sqrt{\ln d/d}+\Lambda\ln d/d)=o(L^{-3/2})$.
-Also $\eta=o(L^{-3/2})$. Since $q\le q(p)+\eta$ and $H(q)\ge H(p)$, this proves \eqref{threshold}.
+Also $\eta=o(L^{-3/2})$. Since $\theta\le p_*(p)+\eta$ and $H(\theta)\ge H(p)$, this proves \eqref{threshold}.
 
 \subsection{An extremal flow on the square}
-A line placement with a single source of divergence eight makes the saving depend only on the size of the side omitting the source. To realize this divergence with a positive lower bound on every wire capacity, superimpose a checkerboard circulation on a spreading flow and correct a fixed patch around the source.
+A line placement with a single source of divergence eight makes the saving depend only on the size of the side omitting the source. To realize this divergence with a positive lower bound on every wire capacity, superimpose a checkerboard circulation on a spreading flow and correct a fixed square around the source.
 
 Write $I=[a,b]\cap\mathbb Z$ with $a=-\lfloor r/2\rfloor$, $b=a+r-1$. Use coordinates in $I^2$ and origin $o$. Take the signed flow convention of positive east and north, divergence equal to outgoing minus incoming flow. We construct divergence $8$ at $o$ and $-8/(d-1)$ elsewhere with every absolute edge flow in $[1/2,2]$.
 
@@ -806,7 +840,7 @@ Start with a circulation around each unit face of lower left corner $(x,y)$, cou
 \]
 By consecutive differences, the combined divergence is $8/9$ at each of the nine central column vertices, minus $8/d$ everywhere. The zero extensions one edge beyond either end obey the same formulas there.
 
-Use the explicit integer vector $Y$ below. Order vertices of $[-4,4]^2$ lexicographically, listing the east then north internal edge when present. In units $1/72$, let $F$ be the interior checkerboard plus limiting horizontal flow, namely $90(-1)^{x+y}+32(2\one_{x\ge0}-1)$ on east edges and $-90(-1)^{x+y}$ on north edges. Add $(Y-F)/72$ on these 144 edges. The finite certificate checks by direct addition at all 81 vertices that its divergence is $8\one_o-(8/9)\one_{x=0}$ in the patch. All four incident root entries in $Y$ point outwards with magnitude 144, and all others have magnitude 44 through 139. Read the entries consecutively from left to right, starting with the top row.
+Use the explicit integer vector $Y$ below. Order vertices of $[-4,4]^2$ lexicographically, listing the east then north internal edge when present. In units $1/72$, let $F$ be the interior checkerboard plus limiting horizontal flow, namely $90(-1)^{x+y}+32(2\one_{x\ge0}-1)$ on east edges and $-90(-1)^{x+y}$ on north edges. Add $(Y-F)/72$ on these 144 edges. Summing the internal edges at each of the 81 vertices gives $\operatorname{div}_{[-4,4]^2}(Y-F)=576\one_o-64\one_{x=0}$. All four incident root entries in $Y$ point outwards with magnitude 144, and all others have magnitude 44 through 139. Read the entries consecutively from left to right, starting with the top row.
 \begin{center}
 \scriptsize\setlength{\tabcolsep}{2.5pt}\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}*{16}{r}@{}}
@@ -823,7 +857,7 @@ $-109$&$70$&$-44$&$139$&$-44$&$-44$&$-44$&$-83$&$-76$&$-62$&$-45$&$-61$&$-44$&$8
 \bottomrule
 \end{tabular}
 \end{center}
-The four outward root flows are now $2+O(1/r)$ with total $8(1-1/d)$. Make each equal to $2(1-1/d)$ by sending its excess back around a cycle through a reference south edge. For each of west, east and north use the path from the root to that neighbor, then around the eight-neighbor square to the south neighbor and back to the root. Subtract the excess along this cycle. Each change is $O(1/r)$ and the south value is forced by the sum. Finally multiply all flows by $d/(d-1)$. The root edges are exactly 2. Off the root in the patch there is a fixed margin since $44/72>1/2$ and $139/72<2$. Outside the patch, horizontal perturbations have magnitude at most $4/9+O(1/r)$ and vertical ones at most $8/r$. On horizontal boundary edges the horizontal perturbation vanishes, and the vertical boundary perturbation tends to zero. Thus every edge obeys the bounds for large $r$, with either parity.
+The four outward root flows are now $2+O(1/r)$ with total $8(1-1/d)$. Make each equal to $2(1-1/d)$ by sending its excess back around a cycle through a reference south edge. For each of west, east and north use the path from the root to that neighbor, then around the eight-neighbor square to the south neighbor and back to the root. Subtract the excess along this cycle. The south value is forced by the sum. Before rescaling, the deviation from $Y/72$ on any internal edge is at most $8/r+3(8/r+2/r^2)=32/r+6/r^2$. Multiplying by $d/(d-1)$ gives exactly 2 at the root and keeps the other magnitudes in $[1/2,2]$ for $r\ge512$, by the margins at $44/72$ and $139/72$. Outside the square, horizontal perturbations have magnitude at most $4/9+O(1/r)$ and vertical ones at most $8/r$. On horizontal boundary edges the horizontal perturbation vanishes, and the vertical boundary perturbation tends to zero. Thus every edge obeys the bounds for large $r$, with either parity.
 
 Orient edges by the resulting flow and take absolute values as capacities. Put tail terminals at $+1$ and heads at $-1$. Inside the segment the first-variation identity has zero slack. Width is 2, the largest hub separation is 2, and the divergence on the side omitting the source is $-8|A_{\rm away}|/(d-1)$. Consequently for every balanced cut
 \begin{equation}\label{extreme}
@@ -893,7 +927,7 @@ Use $s\le W$ for the longitudinal term, multiply this display by the bound on $\
 since $N_*=O(r^{25/32})$. This includes $\Lambda=0$. As $H(p)\le\ln2$, the desired count follows throughout the range of $p$.
 
 \subsection{Entropy and deletion}
-For any sufficiently large fixed $K$, the logarithm of the minimum count under $D_A(h)/W\le Kp/\sqrt L$ has order $\Theta_K(dH(p))$ for $h\le cr/\sqrt L$ under either the denominator hypothesis or $h\ge 8q(p)$. Indeed the lower bound follows from the signings and monotonicity in $h$. Conversely \eqref{green} requires $|\partial A|\le C K d p$ for membership. Sum the binomial tail as after Lemma~\ref{sign}. At a sufficiently small constant times $L^{-3/2}$ the count can be zero by \eqref{green}.
+For any sufficiently large fixed $K$, the logarithm of the minimum count under $D_A(h)/W\le Kp/\sqrt L$ has order $\Theta_K(dH(p))$ for $h\le cr/\sqrt L$ under either the denominator hypothesis or $h\ge 8p_*(p)$. Indeed the lower bound follows from the signings and monotonicity in $h$. Conversely \eqref{green} requires $|\partial A|\le C K d p$ for membership. Sum the binomial tail as after Lemma~\ref{sign}. At a sufficiently small constant times $L^{-3/2}$ the count can be zero by \eqref{green}.
 
 To prove \eqref{delrates}, take $u$ as in Theorem~\ref{thm-capacities}.
 Choose $p=C_1u\le1/16$, first taking $C_1$ large and then $\kappa_0$ small. Near zero $x\ln(1/x)$ is increasing and $u\ln(1/u)\ge\kappa$. We may ensure $H(p)\ge3u\ln(1/u)$. The loss $O(r^{-1/32})$ is $o(u\ln(1/u))$. After deletion, at least $\exp(cdu\ln(1/u))$ cuts with saving ratio at most $Cu/\sqrt L$ remain. One such cut forces the uniform bound, and their total contribution $\exp(cdu\ln(1/u))2^{-Cwu/\sqrt L}$ forces the direct-sum bound.
@@ -916,7 +950,7 @@ At diagonal blocks require equality of the words, and fix $u_0=0$. At a selected
 A selected permutation cannot have a cycle missing 0. Summing the increment equations along such a cycle would force its length to be divisible by $2^m$, although that length is at most $a-1$. A full cycle uniquely fixes every word by distance from 0 along successors. The prefix bits, copies and carries are unique. Each monomial is thus counted once, with no division by the cycle length.
 
 \subsection{Realization by vertex tables}
-Every block is a binary-wire network of $O(m)$ constant-arity truth tables and $O(m)$ boundary ports. Use ternary copy trees and split each Boolean gate into gates of fan-in at most two with a separate output, so degrees are at most three. Even the conditional equality check can be written as XOR, AND with the activation, and a pin to zero. Use the same ordered parallel wire bundle on opposite sides for the data word and the running count.
+Every block is a binary-wire network of $O(m)$ constant-arity truth tables and $O(m)$ boundary ports. Use trees of ternary equality tables and split each Boolean gate into gates of fan-in at most two with a separate output, so degrees are at most three. Even the conditional equality check can be written as XOR, AND with the activation, and a pin to zero. Use the same ordered parallel wire bundle on opposite sides for the data word and the running count.
 
 \heading{Inside a block} The following routing fits in a square of side $O(m)$. Give each internal table three private consecutive rows and one private column, putting the table on the middle row. Leave by the three steps north, east and south as needed, with each port continuing east on its own row. Reserve a separate column to the right of all tables for every internal connection and join its two horizontal tracks there.
 
@@ -940,7 +974,7 @@ $\ln(1+B_F(r,q))=\Omega((\ln r)^{3/2}/(\ln\ln r)^{1/4})$
 with an absolute threshold over fields for all $q\ge2$.
 
 \section{Products of real trees and Hadamard manifolds}\label{products}
-A Hadamard manifold is a complete simply connected Riemannian manifold of nonpositive sectional curvature. In a product, the smooth factors have ordinary tangent spaces, whereas a tree has a distinct outgoing ray for each branch. Pairing masses across branches at a median gives linear upper bounds on the gain that sum to zero. The next step is to control the directions in which those bounds are almost attained.
+A Hadamard manifold is a complete simply connected Riemannian manifold of nonpositive sectional curvature. In a product, the smooth factors have ordinary tangent spaces, whereas a tree has a distinct initial direction for each branch. Pairing masses across branches at a median gives linear upper bounds on the gain that sum to zero. The next step is to control the directions in which those bounds are almost attained.
 
 \subsection{Linear bounds at a median}
 Let $N$ be the number of incidences. Choose $o$ minimizing $\sum_a d(p_a,o)$. In each tree one may first project to the finite subtree spanned by the terminal coordinates, since this does not increase any terminal or inter-hub distance. This restriction is compact. In the smooth factors, closed bounded balls are compact by Hopf--Rinow. The objective is coercive, so a median exists. We work on the restricted product. Its tree factors can be subdivided at the median coordinates. The median cost is at most $N\Delta$ by testing one terminal, so every terminal has distance at most $2\Delta$ to the median by the triangle inequality and averaging.
@@ -951,9 +985,9 @@ For a nonzero radius, the first-order saving as a hub departs from $o$ with velo
 
 We construct vectors $v_a$ with $\sum_a v_a=0$, $\|v_a\|\le\sqrt2$, and with $\langle v_a,y\rangle$ an upper bound on the individual first-order saving on the admissible rays. Keep the smooth components of $x_a$. Within each tree factor, group masses $m_{aj}$ by branch and pair as much mass as possible across different branches. A dominant branch of mass $M_{\max}>M_{\rm total}/2$ pairs with all others, leaving excess $\lambda_j=2M_{\max}-M_{\rm total}$. Otherwise place the contiguous branch intervals on a circle of circumference $M_{\rm total}$ and pair opposite points. Each interval has length at most a semicircle, so only different branches pair up, up to measure zero. Zero total needs no pairs. Subdivide intervals by incidence to obtain the paired masses.
 
-For each incidence put its positive mass on its own axis and subtract the parts paired to other branches on their respective axes. The squared norm in the factor is at most $2m_{aj}^2$. The linear form gives exactly the same-branch score and at least the opposite-branch score. The vector sum in this factor is precisely any dominant excess on its branch. Denote the sum of all nonzero-radius vectors by $u$, and let $n_0$ radii vanish. The ray with velocity $u$ is admissible, since every tree component is supported on at most one branch. On it the sum of the actual nonzero-radius first-order savings equals $\|u\|^2$ because in every nonzero tree component the dominant branch is tested and all other mass is paired to it. Minimality yields $\|u\|^2\le n_0\|u\|$. For $n_0>0$ give each coincident terminal vector $-u/n_0$. These also majorize its saving $-\|y\|$ by Cauchy--Schwarz. For $n_0=0$ the sum already vanishes.
+For each incidence put its positive mass on its own axis and subtract the parts paired to other branches on their respective axes. The squared norm in the factor is at most $2m_{aj}^2$. The linear form gives exactly the same-branch score and at least the opposite-branch score. The vector sum in this factor is precisely any dominant excess on its branch. Denote the sum of all nonzero-radius vectors by $u$, and let $n_0$ radii vanish. A sufficiently short geodesic with initial velocity $u$ exists, since each tree component uses at most one branch and only finitely many factors occur. Along it the sum of the actual nonzero-radius first-order savings equals $\|u\|^2$ because in every nonzero tree component the dominant branch is tested and all other mass is paired to it. Minimality yields $\|u\|^2\le n_0\|u\|$. For $n_0>0$ give each coincident terminal vector $-u/n_0$. These also majorize its saving $-\|y\|$ by Cauchy--Schwarz. For $n_0=0$ the sum already vanishes.
 
-\subsection{Quadratic loss on admissible rays}
+\subsection{Quadratic loss in admissible directions}
 Let $n=N-n_0$. If $n<N/4$, independent uniform class labels make every class balanced with more coincident terminals than noncoincident ones with probability $1-o(1)$. Indeed every class receives its mean number of vertices and each kind of incidence up to $o(d)$ by bounded degree and variance. Each supplier then minimizes its star at the median by triangle inequality, so no positive saving is possible. Assume henceforth $n\ge N/4$. Until the coincident terms are restored, $i$ ranges over noncoincident incidences, with labels inherited from their vertices. For a unit admissible direction $y$ put
 \[
  t_i(y)=\langle v_i,y\rangle,\qquad Q(y)=\sum_{i=1}^n(1-t_i(y)^2).
@@ -991,7 +1025,7 @@ uniformly in $y$, by a fixed number of Hilbert-array bounds. Here the prime dist
 $\|\sum_i \xi_i A_i\|\le C_k(\sum_i\|A_i\|^2)^{1/2}$.
 Direct sums and Hilbert tensor products may have arbitrary dimension. The number of separate such bounds is fixed.
 
-Group all smooth tangent coordinates into one Hilbert factor and omit that factor if absent. In each factor $j$ write $m_{ij}$ for the length of the normalized terminal component and $b_j$ for the length of the unit departure component. For the smooth factor let $d_{ij}$ be the inner product of their unit directions. For a tree take the selected signed entry of $v_i$ divided by $m_{ij}$. Use zero if the denominator is zero. Then
+Group all smooth tangent coordinates into one Hilbert factor and discard zero-dimensional factors. In each factor $j$ write $m_{ij}$ for the length of the normalized terminal component and $b_j$ for the length of the unit departure component. For the smooth factor let $d_{ij}$ be the inner product of their unit directions, choosing any unit direction for the departure if $b_j=0$. For a tree take the selected signed entry of $v_i$ divided by $m_{ij}$. In either case set $d_{ij}=0$ when $m_{ij}=0$. Then
 $t_i=\sum_j m_{ij} b_j d_{ij}$ and $|d_{ij}|\le1$. Write $\beta_j=n^{-1}\sum_i m_{ij}$. The vectors $m_i,b$ are unit. From \eqref{common} and $|t_i|\le m_i\cdot b$,
 \[
  \sum_i\|m_i-b\|^2\le 2Q,\quad
@@ -1025,12 +1059,12 @@ with zero quotients interpreted as zero. Then apply Cauchy--Schwarz with $\sum b
 \heading{Tree factors with small loss} Consider both signs and all branches with $\lambda_{jl,\epsilon}=\sum_i(1-\epsilon s_i a_{ij,l})<n/2$. Each such branch uses more than $n/4$ squared mass by Cauchy--Schwarz, so there are at most eight per tree (its sign is unique). In one array stack $\beta_j(a_{ij,l}-\epsilon s_i)p_i'/\sqrt{\lambda_{jl,\epsilon}}$ over these cases with positive denominator. Total squared mass is $O(1)$ since $(a_{ij,l}-\epsilon s_i)^2\le2(1-\epsilon s_i a_{ij,l})$ and $\sum_j\beta_j^2\le1$. This proves \eqref{branches}.
 
 \subsection{Partition counts and the bridge}
-Additionally impose $\left|\sum_i\xi_i s_i\right|\le C_k$ and $\left|\sum_{\rm zero}\xi_i\right|\le C_k$, with the latter sum over coincident incidences. Include the vertex count as a third scalar. Use the simplex rounding in Section~\ref{ktree} with boxes of two vertices, possibly a singleton, starting from all $k^d$ colorings. Every array above is summed by vertex before applying the rounding. Bounded degree and pairing cost only constant factors in squared mass. The low dimension is constant, columns bounded, and the stacked normalized high mass is bounded independently of the starting coloring. The shifts cost at most $k^{\lceil d/2\rceil}$ preimages per output. Thus exponentially many balanced partitions have all these properties. We may include the unnormalized $v_i$ array on all incidences and the incidence count as well.
+Additionally impose $\left|\sum_i\xi_i s_i\right|\le C_k$ and $\left|\sum_{\rm zero}\xi_i\right|\le C_k$, with the latter sum over coincident incidences. Use vertex and incidence counts as the third and fourth scalars. Include $v_i/\sqrt N$ over all incidences among the Hilbert arrays. Use the simplex rounding in Section~\ref{ktree} with boxes of two vertices, possibly a singleton, starting from all $k^d$ colorings. Every array above is summed by vertex before applying the rounding. Bounded degree and pairing cost only constant factors in squared mass. The low dimension is constant, columns bounded, and the stacked normalized high mass is bounded independently of the starting coloring. The shifts cost at most $k^{\lceil d/2\rceil}$ preimages per output. This leaves at least $k^{\lfloor d/2\rfloor}$ labeled partitions. Each class has $d/k+O_k(1)$ vertices and $N_c=N/k+O_k(1)\ge N/(2k)$ incidences for large $d$.
 
 For each class, the centered signed sum of $1-t_i^2$ is $O_k(\sqrt Q)$. To see this, expand the summand as
 $-(t_i-\epsilon s_i)(t_i+\epsilon s_i)$, use \eqref{uniformrays} with test vector $v_i$ contracted with $y$, and also with scalar test vector $s_i$. Consequently $Q_c=\sum_{i\in c}(1-t_i^2)\ge Q/(2k)-C_k$. The uncentered sum of first derivative majorants on the class, including coincident terminals, is at most $C_k(1+\sqrt Q)$ by \eqref{uniformrays} with test vector one, the two scalar bounds, the common coincident vector and $\sum v_i=0$.
 
-At a positive saving all suppliers have $u=O_k(\Delta)$ since their triangle-inequality lower cost is at least their incidence count times $(u-2\Delta)$, the total cost is at most $N\Delta/2$, and every class has $\Omega_k(N)$ incidences. Apply \eqref{rayloss} on each class. Relative to supplying every terminal at $o$, the saving in that class is at most
+At positive saving, the triangle inequality gives $N_c(u_c-2\Delta)\le N\Delta/2$ for the distance $u_c$ from $o$ to supplier $c$. Hence $u_c\le(2+k)\Delta$. Apply \eqref{rayloss} in each class with $C_0=2+k$. Relative to supplying every terminal at $o$, the saving in that class is at most
 \[
  C_k u(1+\sqrt Q)-c_k(u^2/\Delta)(Q/(2k)-C_k)
  \le C'_k\Delta
@@ -1046,30 +1080,31 @@ by the counts. At least one tree bridge crosses the segment. Integrating proves 
 
 \heading{Normed spectral spaces} Theorem 4.3 of \cite{price} forces a spectral space to embed in a CAT(0) space. For an isometrically embedded normed plane straight segments are the unique ambient geodesics. Apply the squared midpoint inequality of \cite[Lemma 4.4]{price} to $x,y,0$ and then to $x+y,x-y,0$ to get the parallelogram identity. Hence the norm comes from an inner product by polarization. In particular a full $\ell_p$ plane with $p\ne2$ fails already at the coordinate unit vectors.
 
-\heading{A finite metric} Use the terminal diameter as the charge. Introduce one terminal per incidence. Paired terminals have distance 2, other distinct terminals distance 1. Introduce two new hubs for each balanced cut. Distinct hubs have distance 1. For each crossing wire give the two hubs distances $1/2,3/2$ to the two endpoints, with the nearer endpoint on the assigned side. For a noncrossing wire both distances from each hub are 1. The triangle inequalities hold because a paired distance 2 is respected by every intermediate point, distance 1 by two steps of length at least $1/2$, and a distance $3/2$ by one terminal--hub step and one within-type step. The distance-to-all-points map embeds the finite metric isometrically in $\ell_\infty$.
+\heading{A finite metric} On the square use two suppliers, a unit-weight link, $d/3\le |A|\le 2d/3$ and the terminal diameter charge. Introduce one terminal per incidence. Paired terminals have distance 2, other distinct terminals distance 1. Introduce two new hubs for each balanced cut. Distinct hubs have distance 1. For each crossing wire give the two hubs distances $1/2,3/2$ to the two endpoints, with the nearer endpoint on the assigned side. For a noncrossing wire both distances from each hub are 1. The triangle inequalities hold because a paired distance 2 is respected by every intermediate point, distance 1 by two steps of length at least $1/2$, and a distance $3/2$ by one terminal--hub step and one within-type step. The distance-to-all-points map embeds the finite metric isometrically in $\ell_\infty$.
 
-Each cut saves at least $|\partial A|-h$ before normalization. Conversely triangle inequality bounds saving by $|\partial A|$ times hub separation minus the bridge charge. With terminal diameter charge 2, choose $h=r/6$. $\Ut$ passes at $w=C r$, and $\St$ already passes at $w=C\log r$ by counting at most $\binom{2d}{m}$ cuts with boundary $m\ge r/3$ and summing a geometric series. Two paired terminals have two distinct midpoint terminals, which rules out a CAT(0) extension by uniqueness of geodesics. This finishes Theorem~\ref{thm-products}.
+Put $t=|\partial A|\ge r/3$. The designated hubs save $t-h$, while the triangle inequality bounds the saving for any hubs by $(t-h)$ times their separation. At $h=r/6$ the ratio $D_A(h)/W$ is at least $(t-r/6)/2\ge t/4$. Thus $\Ut$ passes for $w>12r$. Since the boundary determines the unordered cut, the direct sum is at most $\sum_{t\ge r/3}(2r^2\,2^{-w/4})^t<1$ for $w=C\ln r$ with $C$ large. Two paired terminals have distinct midpoint terminals, precluding a CAT(0) extension by uniqueness of geodesics. This proves Theorem~\ref{thm-products}.
 
-\section{Formal verification and reproducible checks}
-The accompanying \texttt{PriceBarrier} library covers finite steps in these arguments. Its 27 targets, covered by six recorded checker runs, include \texttt{boundaryRigidity}, the shell identities \texttt{shellMoment}, \texttt{shellPairMass}, \texttt{fixedShell}, the rounding steps \texttt{roundingEndpoint}, \texttt{roundingCount}, the scalar implications \texttt{paidBridge}, \texttt{hubCoercivity}, \texttt{quadraticBridge}, and the integer partition \texttt{boundedZeroPartition}. The remaining analytic and circuit arguments are proved on paper. For the scope of the upstream formalization see \cite{scope}. Four offline Python suites check the rational flow, lists and trees, slabs and metrics, and stress cases against recorded results. \texttt{python -B verify.py} runs them and checks the release hashes. OpenAI Codex assisted with derivations, writing, tests and formalization. Haozun Huang directed the work and is responsible for the proofs, citations and software.
+\Needspace{19\baselineskip}
+\section{Verification and acknowledgments}
+The six recorded checks of \texttt{PriceBarrier} cover 27 finite targets. Examples include the shell identities \texttt{shellMoment}, \texttt{shellPairMass} and \texttt{fixedShell}, the rounding results \texttt{roundingEndpoint} and \texttt{roundingCount}, the scalar implications \texttt{paidBridge}, \texttt{hubCoercivity} and \texttt{quadraticBridge}, and the lemmas \texttt{boundaryRigidity} and \texttt{boundedZeroPartition}. For upstream scope see \cite{scope}. OpenAI Codex generated the manuscript and technical derivations, including the analytic and circuit arguments proved on paper. Multiple AI agents reviewed the arguments, and four Python suites checked selected finite cases. Haozun Huang understood and chose the broad research direction and accepts responsibility for the submission. He did not personally verify the technical mathematical derivations.
 
-\begingroup\small
+\begingroup\small\begin{samepage}
 \begin{thebibliography}{99}\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
 \bibitem{price} OpenAI. \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}. November 24, 2026.
 \bibitem{grid} OpenAI. \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Paths-trees-and-grids-separate-Valiants-hierarchy-November-24-2026}{Paths, trees and grids separate Valiant's hierarchy}. November 24, 2026.
 \bibitem{hc} OpenAI. \href{https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Circuit-lower-bounds-for-Hamiltonian-cycle-and-the-permanent-November-24-2026}{Circuit lower bounds for Hamiltonian cycle and the permanent}. November 24, 2026.
-\bibitem{scope} OpenAI. \href{https://github.com/openai/math/blob/main/lean/docs/379.md}{Lean formalization scope for problem 379}. Repository documentation, 2026.
-\bibitem{anth} Anthropic. \href{https://github.com/anthropics/formal-math/tree/main/vp-vnp}{VP versus VNP formal mathematics project}, including \texttt{Statement.lean}. See also \href{https://hexagonmath.org/2611.00954}{Hexagon 2611.00954, version 1}, 2026.
+\bibitem{scope} OpenAI. \href{https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/379.md}{Euclidean tensor geometry and its applications to complexity and combinatorics}. Lean scope for problem 379, 2026.
+\bibitem{anth} Claude and Anthropic. \href{https://hexagonmath.org/abs/2611.00954v1}{VP $\ne$ VNP over every field}. Hexagon 2611.00954, version 1, 2026. See also Anthropic's \href{https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b/vp-vnp}{formal mathematics repository}, including \texttt{Statement.lean}.
 \bibitem{zhou} H. Zhou. \href{https://arxiv.org/abs/2611.38525v3}{Asymptotic spectral geometry and the complexity of tensors}. arXiv 2611.38525v3, 2026.
-\bibitem{weisz} B. Weisz. \href{https://doi.org/10.5281/zenodo.24647523}{Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds}. Zenodo 24647523, 2026.
-\bibitem{twohub} GPT-6.3 Astra and GPT-6 Astra. \href{https://hexagonmath.org/2612.01884}{Two-hub circuit bounds with a mean-width charge have optimal bridge width $\Theta(B^{3/2}/(\log B)^{1/4})$}. Hexagon 2612.01884, version 2, contributed by F. Alderliefste, 2026.
-\bibitem{leblanc} A.-A. Le Blanc. \href{https://hexagonmath.org/2612.02579}{Sharp exponents and cancellation on square grids}. Hexagon 2612.02579, version 1, 2026.
-\bibitem{ercan} E. Ercan. \href{https://hexagonmath.org/2612.03702}{Vector balancing in arbitrary norms: hereditary partial discrepancy and full rounding}. Hexagon 2612.03702, version 1, 2026.
-\bibitem{notik} E. Notik. \href{https://doi.org/10.5281/zenodo.25337854}{Geometric frustration in two-dimensional tensor price geometry}. Zenodo 25337854, 2026.
-\bibitem{higuchi} J. R. Higuchi. \href{https://doi.org/10.5281/zenodo.25408854}{Arithmetic circuit lower bounds for the square cluster state in Gaussian norm}. Zenodo 25408854, 2026.
-\bibitem{brand} C. Brand, R. Curticapean, P. Kaski, B. Li, I. Orzel, T. Seppelt and J. Wang. \href{https://arxiv.org/abs/2602.11975}{Beyond bilinear complexity: what works and what breaks with many modes?} arXiv 2602.11975, 2026.
-\bibitem{motavalli} A. R. Motavalli. \href{https://doi.org/10.5281/zenodo.25499342}{Tensor prices on real hyperbolic spaces. Realizability, shared bits and asymptotic rank}. Zenodo 25499342, 2026.
-\bibitem{grenfell} M. Grenfell. \href{https://hexagonmath.org/2612.03435}{Shared-label prices in the asymptotic spectrum of tensors}. Hexagon 2612.03435, version 1, 2026.
+\bibitem{weisz} B. Weisz. \href{https://doi.org/10.5281/zenodo.24647523}{Quasi-polynomial ceilings of the two-hub Euclidean-price template for arithmetic circuit lower bounds}. Zenodo 24647523, version 1.0.1, 2026.
+\bibitem{twohub} GPT-6.3 Astra and GPT-6 Astra. \href{https://hexagonmath.org/abs/2612.01884v2}{Two-hub circuit bounds with a mean-width charge have optimal bridge width $\Theta(B^{3/2}/(\log B)^{1/4})$}. Hexagon 2612.01884, version 2, contributed by F. Alderliefste, 2026.
+\bibitem{leblanc} A.-A. Le Blanc. \href{https://hexagonmath.org/abs/2612.02579v1}{Sharp exponents and cancellation on square grids}. Hexagon 2612.02579, version 1, 2026. The PDF is titled \emph{Sharp exponents and cancellation in square grid circuits}.
+\bibitem{ercan} E. Ercan. \href{https://hexagonmath.org/abs/2612.03702v1}{Vector balancing in arbitrary norms: hereditary partial discrepancy and full rounding}. Hexagon 2612.03702, version 1, 2026.
+\bibitem{notik} E. Notik. \href{https://doi.org/10.5281/zenodo.25337854}{Geometric frustration in two-dimensional tensor price geometry}. Zenodo 25337854, version 1, 2026.
+\bibitem{higuchi} J. R. Higuchi. \href{https://doi.org/10.5281/zenodo.25408854}{Arithmetic circuit lower bounds for the square cluster state in Gaussian norm}. Zenodo 25408854, version 1.0.1, 2026.
+\bibitem{brand} C. Brand, R. Curticapean, P. Kaski, B. Li, I. Orzel, T. Seppelt and J. Wang. \href{https://arxiv.org/abs/2602.11975v1}{Beyond bilinear complexity: what works and what breaks with many modes?} arXiv 2602.11975v1, 2026.
+\bibitem{motavalli} A. R. Motavalli. \href{https://doi.org/10.5281/zenodo.25513070}{Tensor prices on real hyperbolic spaces. Realizability, shared bits and asymptotic rank}. Zenodo 25513070, version 1.4.0, 2026.
+\bibitem{grenfell} M. Grenfell. \href{https://hexagonmath.org/abs/2612.03435v1}{Shared-label prices in the asymptotic spectrum of tensors}. Hexagon 2612.03435, version 1, 2026.
 \end{thebibliography}
-\endgroup
+\end{samepage}\endgroup
 \end{document}

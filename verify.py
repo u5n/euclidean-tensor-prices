@@ -156,10 +156,10 @@ def check_papers():
                 coverage.add(name)
         with pymupdf.open(pdf) as doc:
             assert not doc.is_repaired and not doc.needs_pass, pdf
-            assert len(doc)==(38 if folder=='paper_grid' else 22), (pdf, len(doc))
+            assert len(doc)==(32 if folder=='paper_grid' else 22), (pdf, len(doc))
             assert doc.metadata['author'] == HUMAN and doc.get_toc(), pdf
             title = doc.metadata['title']
-            assert title and 'pdftitle={' + title + '}' in tex
+            assert title and 'pdftitle={' + title + '}' in tex.replace(r'\textemdash{}','—')
             titles.append(title)
             texts = []
             for page in doc:
@@ -272,13 +272,66 @@ def lean_record():
     print('27 mapped targets, 3 original Lean files and 6-checker log preserved, no Lean run')
 
 
+
+def edition_checks():
+    rel = ROOT/'release'
+    paper = ROOT/'paper_grid'
+    names = ['01-Grid-Prices-2.1.0.pdf','02-Grid-Prices-2.1.0-source.zip',
+             '03-Grid-Prices-2.1.0.tex','Grid-Prices-2.1.0.json','build-report.json',
+             'SUBMISSION_PACK.md','ACCEPTANCE.md','REFERENCES.md']
+    assert (ROOT/'SHA256SUMS').read_bytes() == (ROOT/'MANIFEST.sha256').read_bytes()
+    checks = (rel/'SHA256SUMS').read_text('ascii').splitlines()
+    assert checks == [sha256((rel/n).read_bytes()).hexdigest()+'  '+n for n in names]
+    for i, f in [(0,'main.pdf'),(2,'main.tex')]:
+        assert (rel/names[i]).read_bytes() == (paper/f).read_bytes()
+    tex=(paper/'main.tex').read_text('ascii')
+    assert all(tex.count(s)==1 for s in (r'\usepackage[T1]{fontenc}',r'\subjclass[2020]',
+        r'\heading{External inputs and conventions}',r'\heading{Proof architecture}',
+        r'\section{Verification and acknowledgments}',r'\heading{Version note}'))
+    assert not re.search(r'\\(?:input|include|includegraphics|bibliography)\b|fontspec|unicode-math',tex)
+    assert not re.search(r'\b(?:round [1-5]|v[123]|D[124]|track|pillar|sprint|phase|audit|patch|TODO|FIXME)\b',tex,re.I)
+    bib=tex.split(r'\begin{thebibliography}')[1]
+    urls=re.findall(r'\\href\{([^}]+)\}',bib)
+    assert len(set(urls))==len(urls)==16 and bib.count(r'\bibitem{')==15
+    assert sum(bool(re.fullmatch(r'https://hexagonmath\.org/abs/\d{4}\.\d{5}v\d+',u)) for u in urls)==5
+    assert sum(bool(re.fullmatch(r'https://arxiv\.org/abs/\d{4}\.\d{5}v\d+',u)) for u in urls)==2
+    assert sum(bool(re.search(r'github\.com/.+/(tree|blob)/[0-9a-f]{40}/',u)) for u in urls)==5
+    assert {u.split('.')[-1] for u in urls if 'doi.org' in u}=={'24647523','25337854','25408854','25513070'}
+    assert all(u in (rel/'REFERENCES.md').read_text('utf8') for u in urls)
+    report=json.loads((rel/'build-report.json').read_text('utf8'))
+    meta=json.loads((rel/names[3]).read_text('utf8'))
+    assert meta['doi']=='10.5281/zenodo.25536683' and meta['version']=='2.1.0'
+    assert meta['human_understanding']=='some' and meta['authorship_mode']=='no-human-author-claimed'
+    assert meta['files']==names[:2] and meta['default_preview']==names[0]
+    assert meta['doi'] in (ROOT/'README.md').read_text('utf8') and meta['doi'] in (ROOT/'CITATION.cff').read_text('utf8')
+    with pymupdf.open(paper/'main.pdf') as doc:
+        assert set(re.findall(r'\\href\{([^}]+)\}',tex))=={l['uri'] for p in doc for l in p.get_links() if 'uri' in l}
+        assert len(doc)==report['pages']==32 and len(report['statement_pages'])==7
+        for k,p in report['statement_pages'].values():
+            dest = 'thm.'+str(ord(k)-64)
+            assert 'Theorem '+k+' (' in doc[p-1].get_text() and doc.resolve_names()[dest]['page']==p-1
+    with zipfile.ZipFile(rel/names[1]) as z:
+        entries=z.namelist()
+        assert len(entries)==len(set(entries))==17 and entries[:2]==['main.pdf','main.tex']
+        assert all(re.fullmatch(r'(?:scripts/|audit/)?[A-Za-z0-9_.-]+',n)
+                   and '..' not in n and '.git' not in n and not n.lower().endswith('.zip') for n in entries)
+        assert z.read('main.pdf')==(paper/'main.pdf').read_bytes()
+        assert z.read('main.tex')==(paper/'main.tex').read_bytes()
+        assert z.read('build-report.json')==(rel/'build-report.json').read_bytes()
+        assert z.read('MANIFEST.sha256').decode('ascii').splitlines()==[
+            sha256(z.read(n)).hexdigest()+'  '+n for n in entries if n!='MANIFEST.sha256']
+        assert json.loads(z.read('metadata.json'))==dict(
+            {k:v for k,v in meta.items() if k not in ('github_commit','github_url')},status='release')
+    print('Grid 2.1.0 PDF, source, theorem destinations, bibliography and both checksum lists OK')
+
+
 def grid_checks():
     report = json.loads((ROOT/'release/build-report.json').read_text('utf8'))
-    assert report['pages']==38 and not any(report['final_log_counts'].values())
+    assert report['pages']==32 and not any(report['final_log_counts'].values())
     for name,key in [('main.pdf','pdf_sha256'),('main.tex','source_sha256')]:
         assert sha256((ROOT/'paper_grid'/name).read_bytes()).hexdigest()==report[key]
     checks = ROOT/'grid_checks'
-    with zipfile.ZipFile(ROOT/'release/02-Grid-Prices-2.0.0-source.zip') as z:
+    with zipfile.ZipFile(ROOT/'release/02-Grid-Prices-2.1.0-source.zip') as z:
         assert z.testzip() is None and z.read('main.tex')==(ROOT/'paper_grid/main.tex').read_bytes()
         for name in ['real_capacity','lists_trees','slabs_and_metrics','stress']:
             assert z.read('scripts/'+name+'.py')==(checks/(name+'.py')).read_bytes()
@@ -296,6 +349,7 @@ if __name__=='__main__':
         raise SystemExit('Use Python with assertions enabled.')
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replay',action='store_true')
+    parser.add_argument('--require-zip',action='store_true',help='The source ZIP is checked even when this option is omitted.')
     options=parser.parse_args()
     global_files=hashes(ROOT)
     expected = {'README.md','verify.py','LICENSE','CITATION.cff','.gitattributes',
@@ -309,6 +363,7 @@ if __name__=='__main__':
     assert global_files == expected, sorted(global_files ^ expected)
     titles = check_papers()
     grid_checks()
+    edition_checks()
     metadata(titles)
     lean_record()
     for name in DIRS[:3]:
